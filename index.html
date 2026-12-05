@@ -179,12 +179,12 @@
                 </div>
 
                 <!-- Titre Principal -->
-                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+                <h1 id="site-hero-title" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
                     Une famille ancrée dans la <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 italic">Foi</span>, l'Amour et la Grâce.
                 </h1>
 
                 <!-- Sous-titre chaleureux -->
-                <p class="text-cream-100/85 text-base sm:text-xl leading-relaxed mb-8 font-light max-w-2xl">
+                <p id="site-hero-subtitle" class="text-cream-100/85 text-base sm:text-xl leading-relaxed mb-8 font-light max-w-2xl">
                     Au <strong>Centre Œuvre Évangélique</strong>, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole de Dieu transforme les cœurs et restaure les familles.
                 </p>
 
@@ -243,18 +243,18 @@
                         <div class="absolute top-0 right-0 w-32 h-32 bg-gold-400/10 rounded-bl-full"></div>
                         
                         <div class="flex items-center gap-4 mb-6">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" 
+                            <img id="site-pastor-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" 
                                  onerror="this.src='https://placehold.co/300x300/0F1C36/E5BE67?text=Pasteur'" 
                                  alt="Pasteur Principal" 
                                  class="w-20 h-20 rounded-2xl object-cover border-2 border-gold-400 shadow-md">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Mot de bienvenue</span>
-                                <h3 class="font-serif text-2xl font-bold text-navy-900">Pasteur Samuel Konan</h3>
+                                <h3 id="site-pastor-name" class="font-serif text-2xl font-bold text-navy-900">Pasteur Samuel Konan</h3>
                                 <p class="text-sm text-slate-500">Pasteur Principal & Fondateur</p>
                             </div>
                         </div>
 
-                        <blockquote class="text-slate-700 leading-relaxed space-y-4 text-sm sm:text-base italic">
+                        <blockquote id="site-pastor-quote" class="text-slate-700 leading-relaxed space-y-4 text-sm sm:text-base italic">
                             <p>
                                 « Bien-aimé(e), quelle que soit l'étape de votre parcours spirituel, sachez que Dieu vous aime d'un amour éternel. Notre désir le plus profond est que vous puissiez expérimenter Sa présence vivante. »
                             </p>
@@ -746,7 +746,7 @@
                                         </div>
                                         <div>
                                             <span class="text-xs font-bold uppercase text-sky-700 block">Wave Mobile Money</span>
-                                            <span class="font-mono font-bold text-navy-900 text-sm sm:text-base">+225 07 08 45 12 90</span>
+                                            <span id="site-don-wave" class="font-mono font-bold text-navy-900 text-sm sm:text-base">+225 07 08 45 12 90</span>
                                         </div>
                                     </div>
                                     <button onclick="copyToClipboard('+2250708451290', 'Numéro Wave')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-500 text-navy-900 hover:text-white border border-sky-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
@@ -763,7 +763,7 @@
                                         </div>
                                         <div>
                                             <span class="text-xs font-bold uppercase text-orange-700 block">Orange Money</span>
-                                            <span class="font-mono font-bold text-navy-900 text-sm sm:text-base">+225 07 59 30 88 14</span>
+                                            <span id="site-don-om" class="font-mono font-bold text-navy-900 text-sm sm:text-base">+225 07 59 30 88 14</span>
                                         </div>
                                     </div>
                                     <button onclick="copyToClipboard('+2250759308814', 'Numéro Orange Money')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-orange-500 text-navy-900 hover:text-white border border-orange-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
@@ -780,7 +780,7 @@
                                         </div>
                                         <div>
                                             <span class="text-xs font-bold uppercase text-blue-800 block">Moov Money</span>
-                                            <span class="font-mono font-bold text-navy-900 text-sm sm:text-base">+225 01 42 77 19 05</span>
+                                            <span id="site-don-moov" class="font-mono font-bold text-navy-900 text-sm sm:text-base">+225 01 42 77 19 05</span>
                                         </div>
                                     </div>
                                     <button onclick="copyToClipboard('+2250142771905', 'Numéro Moov Money')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-blue-700 text-navy-900 hover:text-white border border-blue-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
@@ -792,7 +792,7 @@
                                 <!-- Option Virement Bancaire -->
                                 <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200">
                                     <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-bold uppercase text-navy-800 flex items-center gap-1.5">
+                                        <span id="site-don-iban class="text-xs font-bold uppercase text-navy-800 flex items-center gap-1.5">
                                             <i data-lucide="landmark" class="w-4 h-4 text-gold-600"></i>
                                             Virement Bancaire (IBAN)
                                         </span>
