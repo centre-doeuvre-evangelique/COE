@@ -1321,31 +1321,28 @@
 
   let isEditing = false;
   let activeTextEl = null;
-  let activeImageTarget = null;
-  let currentPastorPhotoUrl = "";
-  let currentLogoUrl = "";
+  let activeBgEl = null;
+  let activeImgEl = null;
+  let savedImages = {};
+  let customSermons = [];
+  let audioPlayer = new Audio();
+  let currentPlayingUrl = "";
 
-  // Détection automatique de la photo du pasteur et du logo
-  const pastorPhotoEl =
-    document.getElementById("site-pastor-photo") ||
-    document.querySelector("img[data-editable='pastor-photo']");
-
-  const logoImgEl =
-    document.getElementById("site-logo-img") ||
-    document.querySelector("header img") ||
-    document.querySelector("nav img");
-
-  // Barre flottante d'édition
   const bar = document.createElement("div");
   bar.id = "coe-live-edit-bar";
   bar.style.cssText =
-    "position:fixed;bottom:16px;right:16px;z-index:9999;display:none;gap:8px;align-items:center;flex-wrap:wrap;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.4)";
+    "position:fixed;bottom:16px;right:16px;z-index:9999;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:95vw;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.45)";
   bar.innerHTML = `
     <span id="live-edit-status" style="color:#fbbf24;"></span>
-    <label id="color-picker-wrap" style="display:none;align-items:center;gap:6px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
-      <span>Couleur</span>
-      <input id="live-color-picker" type="color" value="#ffffff" style="width:24px;height:24px;border:none;background:transparent;cursor:pointer;" />
+    <label id="text-color-wrap" style="display:none;align-items:center;gap:5px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
+      <span>Texte</span>
+      <input id="live-text-color" type="color" value="#ffffff" style="width:22px;height:22px;border:none;background:transparent;cursor:pointer;" />
     </label>
+    <label id="bg-color-wrap" style="display:none;align-items:center;gap:5px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
+      <span>Fond</span>
+      <input id="live-bg-color" type="color" value="#0f172a" style="width:22px;height:22px;border:none;background:transparent;cursor:pointer;" />
+    </label>
+    <button id="btn-add-sermon" type="button" style="display:none;background:#38bdf8;color:#0f172a;font-weight:700;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;">+ Prédication</button>
     <button id="btn-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Mode édition</button>
     <button id="btn-live-save" type="button" style="display:none;background:#10b981;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Enregistrer</button>
   `;
@@ -1359,14 +1356,17 @@
 
   const btnToggleEdit = document.getElementById("btn-toggle-edit");
   const btnLiveSave = document.getElementById("btn-live-save");
+  const btnAddSermon = document.getElementById("btn-add-sermon");
   const liveStatus = document.getElementById("live-edit-status");
-  const colorPickerWrap = document.getElementById("color-picker-wrap");
-  const colorPicker = document.getElementById("live-color-picker");
+  const textColorWrap = document.getElementById("text-color-wrap");
+  const bgColorWrap = document.getElementById("bg-color-wrap");
+  const textColorPicker = document.getElementById("live-text-color");
+  const bgColorPicker = document.getElementById("live-bg-color");
 
   function rgbToHex(rgb) {
-    if (!rgb || !rgb.startsWith("rgb")) return "#ffffff";
+    if (!rgb || !rgb.startsWith("rgb")) return "#0f172a";
     const nums = rgb.match(/\d+/g);
-    if (!nums || nums.length < 3) return "#ffffff";
+    if (!nums || nums.length < 3) return "#0f172a";
     return (
       "#" +
       nums
@@ -1376,14 +1376,79 @@
     );
   }
 
-  function getEditableTextElements() {
-    const candidates = Array.from(
-      document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label")
+  function playAudioUrl(url, titleText = "") {
+    if (!url) {
+      liveStatus.textContent = "Aucun lien audio sur cet élément";
+      return;
+    }
+    if (currentPlayingUrl === url && !audioPlayer.paused) {
+      audioPlayer.pause();
+      liveStatus.textContent = "Audio en pause";
+      return;
+    }
+    audioPlayer.src = url;
+    currentPlayingUrl = url;
+    audioPlayer
+      .play()
+      .then(() => {
+        liveStatus.textContent = "Lecture : " + (titleText || "Prédication");
+      })
+      .catch(() => {
+        liveStatus.textContent = "Impossible de lire l'audio (vérifie le lien MP3)";
+      });
+  }
+
+  function findSermonsContainer() {
+    return (
+      document.getElementById("coe-custom-sermons-grid") ||
+      document.querySelector("[data-coe-sermons]") ||
+      Array.from(document.querySelectorAll("section, div")).find((el) =>
+        el.textContent?.includes("Prédications & Médias")
+      )
     );
-    return candidates.filter((el) => {
-      if (bar.contains(el)) return false;
-      if (el.closest("#coe-live-edit-bar")) return false;
-      // Garde les éléments qui ont du texte direct et pas d'autres sous-éléments texte imbriqués majeurs
+  }
+
+  function renderCustomSermons(list) {
+    customSermons = Array.isArray(list) ? list : [];
+    let grid = document.getElementById("coe-custom-sermons-grid");
+    if (!grid) {
+      const anchor = findSermonsContainer();
+      if (!anchor) return;
+      grid = document.createElement("div");
+      grid.id = "coe-custom-sermons-grid";
+      grid.style.cssText =
+        "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px;";
+      anchor.appendChild(grid);
+    }
+
+    grid.innerHTML = "";
+    customSermons.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:#0f172a;color:#f8fafc;border-radius:14px;overflow:hidden;border:1px solid #1e293b;display:flex;flex-direction:column;";
+      card.innerHTML = `
+        <img src="${item.imageUrl || ""}" alt="${item.title || "Prédication"}" style="width:100%;height:140px;object-fit:cover;background:#1e293b;" />
+        <div style="padding:12px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11px;color:#fbbf24;font-weight:700;">${item.category || "Prédication"}</span>
+          <strong style="font-size:15px;">${item.title || "Nouveau message"}</strong>
+          <span style="font-size:12px;color:#cbd5e1;">${item.speaker || ""}</span>
+          <button type="button" data-play-idx="${idx}" style="margin-top:6px;background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;">▶ Écouter</button>
+        </div>
+      `;
+      card.querySelector("[data-play-idx]")?.addEventListener("click", (e) => {
+        if (isEditing) return;
+        e.preventDefault();
+        playAudioUrl(item.audioUrl, item.title);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function getEditableTextElements() {
+    return Array.from(
+      document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label, strong")
+    ).filter((el) => {
+      if (bar.contains(el) || el.closest("#coe-live-edit-bar")) return false;
       const hasDirectText = Array.from(el.childNodes).some(
         (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0
       );
@@ -1392,42 +1457,73 @@
     });
   }
 
-  function applySavedVisuals(data) {
-    if (!data) return;
+  function getEditableBgElements() {
+    return Array.from(document.querySelectorAll("section, header, footer, article")).filter(
+      (el) => !bar.contains(el) && !el.closest("#coe-live-edit-bar")
+    );
+  }
 
-    if (data.pastorPhotoUrl && pastorPhotoEl) {
-      pastorPhotoEl.src = data.pastorPhotoUrl;
-      currentPastorPhotoUrl = data.pastorPhotoUrl;
-    }
-
-    if (data.logoUrl && logoImgEl) {
-      logoImgEl.src = data.logoUrl;
-      currentLogoUrl = data.logoUrl;
-    }
-
-    if (data.textColors && typeof data.textColors === "object") {
-      Object.entries(data.textColors).forEach(([key, color]) => {
-        const el = document.querySelector(`[data-coe-key="${key}"]`) || document.getElementById(key);
-        if (el && color) el.style.color = color;
-      });
-    }
-
-    if (data.texts && typeof data.texts === "object") {
-      Object.entries(data.texts).forEach(([key, value]) => {
-        const el = document.querySelector(`[data-coe-key="${key}"]`) || document.getElementById(key);
-        if (el && typeof value === "string") el.textContent = value;
-      });
-    }
+  function getEditableImages() {
+    return Array.from(document.querySelectorAll("img")).filter(
+      (img) => !bar.contains(img) && !img.closest("#coe-live-edit-bar")
+    );
   }
 
   function ensureKeys() {
-    const els = getEditableTextElements();
-    els.forEach((el, index) => {
-      if (!el.dataset.coeKey) {
-        el.dataset.coeKey = el.id || `coe_txt_${index}`;
-      }
+    const textEls = getEditableTextElements();
+    textEls.forEach((el, i) => {
+      if (!el.dataset.coeKey) el.dataset.coeKey = el.id || `coe_txt_${i}`;
     });
-    return els;
+
+    const bgEls = getEditableBgElements();
+    bgEls.forEach((el, i) => {
+      if (!el.dataset.coeBgKey) el.dataset.coeBgKey = el.id || `coe_bg_${i}`;
+    });
+
+    const imgEls = getEditableImages();
+    imgEls.forEach((img, i) => {
+      if (!img.dataset.coeImgKey) img.dataset.coeImgKey = img.id || `coe_img_${i}`;
+    });
+
+    return { textEls, bgEls, imgEls };
+  }
+
+  function applySavedVisuals(data) {
+    if (!data) return;
+    const { textEls, bgEls, imgEls } = ensureKeys();
+
+    if (data.texts && typeof data.texts === "object") {
+      textEls.forEach((el) => {
+        const val = data.texts[el.dataset.coeKey];
+        if (typeof val === "string" && val.length > 0) el.textContent = val;
+      });
+    }
+
+    if (data.textColors && typeof data.textColors === "object") {
+      textEls.forEach((el) => {
+        const col = data.textColors[el.dataset.coeKey];
+        if (col) el.style.color = col;
+      });
+    }
+
+    if (data.bgColors && typeof data.bgColors === "object") {
+      bgEls.forEach((el) => {
+        const bg = data.bgColors[el.dataset.coeBgKey];
+        if (bg) el.style.backgroundColor = bg;
+      });
+    }
+
+    if (data.images && typeof data.images === "object") {
+      savedImages = { ...data.images };
+      imgEls.forEach((img) => {
+        const url = data.images[img.dataset.coeImgKey];
+        if (url) img.src = url;
+      });
+    }
+
+    if (Array.isArray(data.sermons)) {
+      renderCustomSermons(data.sermons);
+    }
   }
 
   async function uploadToCloudinary(file) {
@@ -1444,13 +1540,20 @@
     return data.secure_url;
   }
 
+  function blockActionInEditMode(e) {
+    if (isEditing) e.preventDefault();
+  }
+
   function setEditMode(active) {
     isEditing = active;
     btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
     btnLiveSave.style.display = active ? "inline-block" : "none";
-    colorPickerWrap.style.display = active ? "inline-flex" : "none";
+    btnAddSermon.style.display = active ? "inline-block" : "none";
+    textColorWrap.style.display = active ? "inline-flex" : "none";
+    bgColorWrap.style.display = active ? "inline-flex" : "none";
 
-    const textEls = ensureKeys();
+    const { textEls, bgEls, imgEls } = ensureKeys();
+
     textEls.forEach((el) => {
       el.contentEditable = active ? "true" : "false";
       el.style.outline = active ? "2px dashed #f59e0b" : "";
@@ -1458,70 +1561,90 @@
       el.style.cursor = active ? "text" : "";
 
       if (active) {
+        el.addEventListener("click", blockActionInEditMode);
         el.onfocus = () => {
           activeTextEl = el;
-          colorPicker.value = rgbToHex(getComputedStyle(el).color);
+          textColorPicker.value = rgbToHex(getComputedStyle(el).color);
+          const sectionParent = el.closest("section, header, footer");
+          if (sectionParent) {
+            activeBgEl = sectionParent;
+            bgColorPicker.value = rgbToHex(getComputedStyle(sectionParent).backgroundColor);
+          }
         };
       } else {
+        el.removeEventListener("click", blockActionInEditMode);
         el.onfocus = null;
       }
     });
 
-    [pastorPhotoEl, logoImgEl].forEach((img) => {
-      if (img) {
-        img.style.outline = active ? "3px dashed #10b981" : "";
-        img.style.cursor = active ? "pointer" : "";
-      }
+    bgEls.forEach((sec) => {
+      sec.onclick = active
+        ? () => {
+            activeBgEl = sec;
+            bgColorPicker.value = rgbToHex(getComputedStyle(sec).backgroundColor);
+          }
+        : null;
     });
 
-    if (!active) activeTextEl = null;
-    liveStatus.textContent = active ? "Clique un texte, une couleur ou une image" : "";
+    imgEls.forEach((img) => {
+      img.style.outline = active ? "3px dashed #10b981" : "";
+      img.style.cursor = active ? "pointer" : "";
+      img.onclick = active
+        ? (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            activeImgEl = img;
+            fileInput.click();
+          }
+        : null;
+    });
+
+    if (!active) {
+      activeTextEl = null;
+      activeBgEl = null;
+    }
+    liveStatus.textContent = active ? "Édition active" : "";
   }
 
-  colorPicker.addEventListener("input", () => {
+  textColorPicker.addEventListener("input", () => {
     if (isEditing && activeTextEl) {
-      activeTextEl.style.color = colorPicker.value;
+      activeTextEl.style.color = textColorPicker.value;
     }
   });
 
-  if (pastorPhotoEl) {
-    pastorPhotoEl.addEventListener("click", (e) => {
-      if (!isEditing) return;
-      e.preventDefault();
-      activeImageTarget = "pastor";
-      fileInput.click();
-    });
-  }
+  bgColorPicker.addEventListener("input", () => {
+    if (isEditing && activeBgEl) {
+      activeBgEl.style.backgroundColor = bgColorPicker.value;
+    }
+  });
 
-  if (logoImgEl) {
-    logoImgEl.addEventListener("click", (e) => {
-      if (!isEditing) return;
-      e.preventDefault();
-      e.stopPropagation();
-      activeImageTarget = "logo";
-      fileInput.click();
-    });
-  }
+  btnAddSermon.addEventListener("click", () => {
+    const title = prompt("Titre de la prédication / média :");
+    if (!title) return;
+    const speaker = prompt("Orateur / Prédicateur :", "Évangéliste Marc Kouassi") || "";
+    const category = prompt("Catégorie / Série :", "Prédication") || "Prédication";
+    const audioUrl = prompt("Lien direct du fichier audio (MP3 / Cloudinary URL, optionnel) :") || "";
+    const imageUrl = prompt("Lien de l'image (optionnel) :") || "";
+
+    customSermons.push({ title, speaker, category, audioUrl, imageUrl });
+    renderCustomSermons(customSermons);
+    liveStatus.textContent = "Prédication ajoutée, clique Enregistrer";
+  });
 
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
-    if (!file || !activeImageTarget) return;
+    if (!file || !activeImgEl) return;
 
     liveStatus.textContent = "Envoi image...";
     try {
       const url = await uploadToCloudinary(file);
-      if (activeImageTarget === "pastor" && pastorPhotoEl) {
-        currentPastorPhotoUrl = url;
-        pastorPhotoEl.src = url;
-      } else if (activeImageTarget === "logo" && logoImgEl) {
-        currentLogoUrl = url;
-        logoImgEl.src = url;
-      }
+      activeImgEl.src = url;
+      savedImages[activeImgEl.dataset.coeImgKey] = url;
       liveStatus.textContent = "Image prête, clique Enregistrer";
     } catch (err) {
       liveStatus.textContent = err.message;
     } finally {
-      activeImageTarget = null;
+      activeImgEl = null;
       fileInput.value = "";
     }
   });
@@ -1530,9 +1653,11 @@
 
   btnLiveSave.addEventListener("click", async () => {
     liveStatus.textContent = "Enregistrement...";
-    const textEls = ensureKeys();
+    const { textEls, bgEls, imgEls } = ensureKeys();
     const texts = {};
     const textColors = {};
+    const bgColors = {};
+    const images = { ...savedImages };
 
     textEls.forEach((el) => {
       const key = el.dataset.coeKey;
@@ -1540,14 +1665,22 @@
       textColors[key] = rgbToHex(getComputedStyle(el).color);
     });
 
+    bgEls.forEach((sec) => {
+      bgColors[sec.dataset.coeBgKey] = rgbToHex(getComputedStyle(sec).backgroundColor);
+    });
+
+    imgEls.forEach((img) => {
+      images[img.dataset.coeImgKey] = img.src;
+    });
+
     const payload = {
       texts,
       textColors,
+      bgColors,
+      images,
+      sermons: customSermons,
       updatedAt: new Date().toISOString()
     };
-
-    if (currentPastorPhotoUrl) payload.pastorPhotoUrl = currentPastorPhotoUrl;
-    if (currentLogoUrl) payload.logoUrl = currentLogoUrl;
 
     try {
       await setDoc(siteDocRef, payload, { merge: true });
@@ -1566,9 +1699,6 @@
       const snap = await getDoc(siteDocRef);
       if (snap.exists()) {
         applySavedVisuals(snap.data());
-        if (typeof applyCoeContent === "function") {
-          applyCoeContent(snap.data());
-        }
       }
     } catch (_) {}
   });
