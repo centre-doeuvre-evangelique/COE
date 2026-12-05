@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration — Centre Œuvre Évangélique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-4 md:p-8">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <header class="border-b border-slate-800 pb-4">
+      <h1 class="text-2xl font-bold text-amber-400">Panneau d'administration — COE</h1>
+      <p class="text-sm text-slate-400 mt-1">
+        Modifie les informations du site puis clique sur Enregistrer pour envoyer vers Firestore.
+      </p>
+    </header>
+
+    <section id="login-box" class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+      <h2 class="text-lg font-semibold">Connexion administrateur</h2>
+      <div class="space-y-3">
+        <input id="email" type="email" placeholder="Adresse e-mail admin"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+        <input id="password" type="password" placeholder="Mot de passe"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+        <button id="btn-login" type="button"
+          class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition">
+          Se connecter
+        </button>
+      </div>
+      <p id="auth-status" class="text-sm text-slate-400"></p>
+    </section>
+
+    <section id="editor-box" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-amber-300">Contenu du site</h2>
+        <button id="btn-logout" type="button"
+          class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-300">
+          Déconnexion
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Titre principal / Accroche</label>
+          <input id="site-hero-title" type="text"
+            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Message ou annonce importante</label>
+          <textarea id="site-announcement" rows="3"
+            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Horaires des cultes / programmes</label>
+          <textarea id="site-schedule" rows="3"
+            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Numéros / Infos dons & contact</label>
+          <textarea id="site-donations" rows="3"
+            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-2">
+        <button id="btn-save" type="button"
+          class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-5 py-2 rounded-lg text-sm transition">
+          Enregistrer les modifications
+        </button>
+        <span id="save-status" class="text-sm text-slate-400"></span>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // --- COLLE TA CONFIGURATION FIREBASE ICI ---
+    const firebaseConfig = {
+      apiKey: "TON_API_KEY",
+      authDomain: "TON_AUTH_DOMAIN",
+      projectId: "TON_PROJECT_ID",
+      storageBucket: "TON_STORAGE_BUCKET",
+      messagingSenderId: "TON_MESSAGING_SENDER_ID",
+      appId: "TON_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const siteDocRef = doc(db, "coe_site", "main_content");
+
+    const loginBox = document.getElementById("login-box");
+    const editorBox = document.getElementById("editor-box");
+    const authStatus = document.getElementById("auth-status");
+    const saveStatus = document.getElementById("save-status");
+
+    const heroTitleInput = document.getElementById("site-hero-title");
+    const announcementInput = document.getElementById("site-announcement");
+    const scheduleInput = document.getElementById("site-schedule");
+    const donationsInput = document.getElementById("site-donations");
+
+    async function loadContent() {
+      saveStatus.textContent = "Chargement...";
+      const snap = await getDoc(siteDocRef);
+      if (snap.exists()) {
+        const data = snap.data();
+        heroTitleInput.value = data.heroTitle || "";
+        announcementInput.value = data.announcement || "";
+        scheduleInput.value = data.schedule || "";
+        donationsInput.value = data.donations || "";
+      }
+      saveStatus.textContent = "";
+    }
+
+    document.getElementById("btn-login").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      authStatus.textContent = "Connexion en cours...";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        authStatus.textContent = "";
+      } catch (err) {
+        authStatus.textContent = "Erreur de connexion : " + err.message;
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    document.getElementById("btn-save").addEventListener("click", async () => {
+      saveStatus.textContent = "Enregistrement...";
+      try {
+        await setDoc(siteDocRef, {
+          heroTitle: heroTitleInput.value,
+          announcement: announcementInput.value,
+          schedule: scheduleInput.value,
+          donations: donationsInput.value,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        saveStatus.textContent = "Modifications enregistrées avec succès !";
+      } catch (err) {
+        saveStatus.textContent = "Erreur : " + err.message;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        loginBox.classList.add("hidden");
+        editorBox.classList.remove("hidden");
+        await loadContent();
+      } else {
+        editorBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
