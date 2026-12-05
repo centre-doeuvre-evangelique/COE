@@ -1296,75 +1296,7 @@
             if (e.target === eventModal) closeEventModal();
         });
     </script>
-    <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
-  authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
-  projectId: "centre-oeuvre-evangelique",
-  storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
-  messagingSenderId: "364452640963",
-  appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
-  measurementId: "G-J6SJYD4BYV"
-};
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const siteDocRef = doc(db, "coe_site", "main_content");
-
-  const snap = await getDoc(siteDocRef);
-  if (snap.exists()) {
-    const data = snap.data();
-    const heroEl = document.getElementById("site-hero-title");
-    const annEl = document.getElementById("site-announcement");
-    const schedEl = document.getElementById("site-schedule");
-    const donEl = document.getElementById("site-donations");
-
-    if (heroEl && data.heroTitle) heroEl.textContent = data.heroTitle;
-    if (annEl && data.announcement) annEl.textContent = data.announcement;
-    if (schedEl && data.schedule) schedEl.textContent = data.schedule;
-    if (donEl && data.donations) donEl.textContent = data.donations;
-    }
-
-    applyCoeContent(data);
-
-    function applyCoeContent(data) {
-  if (!data) return;
-
-  const setText = (id, value) => {
-    const el = document.getElementById(id);
-    if (el && typeof value === "string" && value.trim() !== "") {
-      el.textContent = value;
-    }
-  };
-
-  // Hero & Pasteur
-  setText("site-hero-title", data.heroTitle);
-  setText("site-hero-subtitle", data.heroSubtitle);
-  setText("site-pastor-name", data.pastorName);
-  setText("site-pastor-quote", data.pastorQuote);
-
-  // Dons
-  setText("site-don-wave", data.donWave);
-  setText("site-don-om", data.donOm);
-  setText("site-don-moov", data.donMoov);
-  setText("site-don-iban", data.donIban);
-
-  // Contact
-  setText("site-contact-address", data.contactAddress);
-  setText("site-contact-phone", data.contactPhone);
-  setText("site-contact-email", data.contactEmail);
-
-  // Photo du pasteur (Cloudinary)
-  if (data.pastorPhotoUrl) {
-    const pastorImg = document.getElementById("site-pastor-photo");
-    if (pastorImg) pastorImg.src = data.pastorPhotoUrl;
-  }
-}  </script>
-    <script type="module">
+   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1387,35 +1319,33 @@ const firebaseConfig = {
   const db = getFirestore(app);
   const siteDocRef = doc(db, "coe_site", "main_content");
 
-  // Liste des id de texte modifiables sur index.html
-  const editableTextIds = [
-    "site-hero-title",
-    "site-announcement",
-    "site-schedule",
-    "site-donations",
-    "site-hero-subtitle",
-    "site-pastor-name",
-    "site-pastor-quote",
-    "site-don-wave",
-    "site-don-om",
-    "site-don-moov",
-    "site-don-iban",
-    "site-contact-address",
-    "site-contact-phone",
-    "site-contact-email"
-  ];
-
-  // Id de la photo du pasteur sur index.html (adapte si ton <img> a un autre id)
-  const pastorPhotoEl = document.getElementById("site-pastor-photo") || document.querySelector("img[data-editable='pastor-photo']");
-
   let isEditing = false;
-  let currentPastorPhotoUrl = pastorPhotoEl?.src || "";
+  let activeTextEl = null;
+  let activeImageTarget = null;
+  let currentPastorPhotoUrl = "";
+  let currentLogoUrl = "";
 
-  // Barre flottante visible uniquement si l'admin est connecté
+  // Détection automatique de la photo du pasteur et du logo
+  const pastorPhotoEl =
+    document.getElementById("site-pastor-photo") ||
+    document.querySelector("img[data-editable='pastor-photo']");
+
+  const logoImgEl =
+    document.getElementById("site-logo-img") ||
+    document.querySelector("header img") ||
+    document.querySelector("nav img");
+
+  // Barre flottante d'édition
   const bar = document.createElement("div");
-  bar.style.cssText = "position:fixed;bottom:16px;right:16px;z-index:9999;display:none;gap:8px;align-items:center;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.4)";
+  bar.id = "coe-live-edit-bar";
+  bar.style.cssText =
+    "position:fixed;bottom:16px;right:16px;z-index:9999;display:none;gap:8px;align-items:center;flex-wrap:wrap;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.4)";
   bar.innerHTML = `
     <span id="live-edit-status" style="color:#fbbf24;"></span>
+    <label id="color-picker-wrap" style="display:none;align-items:center;gap:6px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
+      <span>Couleur</span>
+      <input id="live-color-picker" type="color" value="#ffffff" style="width:24px;height:24px;border:none;background:transparent;cursor:pointer;" />
+    </label>
     <button id="btn-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Mode édition</button>
     <button id="btn-live-save" type="button" style="display:none;background:#10b981;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Enregistrer</button>
   `;
@@ -1430,6 +1360,75 @@ const firebaseConfig = {
   const btnToggleEdit = document.getElementById("btn-toggle-edit");
   const btnLiveSave = document.getElementById("btn-live-save");
   const liveStatus = document.getElementById("live-edit-status");
+  const colorPickerWrap = document.getElementById("color-picker-wrap");
+  const colorPicker = document.getElementById("live-color-picker");
+
+  function rgbToHex(rgb) {
+    if (!rgb || !rgb.startsWith("rgb")) return "#ffffff";
+    const nums = rgb.match(/\d+/g);
+    if (!nums || nums.length < 3) return "#ffffff";
+    return (
+      "#" +
+      nums
+        .slice(0, 3)
+        .map((n) => Number(n).toString(16).padStart(2, "0"))
+        .join("")
+    );
+  }
+
+  function getEditableTextElements() {
+    const candidates = Array.from(
+      document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label")
+    );
+    return candidates.filter((el) => {
+      if (bar.contains(el)) return false;
+      if (el.closest("#coe-live-edit-bar")) return false;
+      // Garde les éléments qui ont du texte direct et pas d'autres sous-éléments texte imbriqués majeurs
+      const hasDirectText = Array.from(el.childNodes).some(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0
+      );
+      const childTextContainers = el.querySelectorAll("h1, h2, h3, h4, p, a, button, li");
+      return hasDirectText && childTextContainers.length === 0;
+    });
+  }
+
+  function applySavedVisuals(data) {
+    if (!data) return;
+
+    if (data.pastorPhotoUrl && pastorPhotoEl) {
+      pastorPhotoEl.src = data.pastorPhotoUrl;
+      currentPastorPhotoUrl = data.pastorPhotoUrl;
+    }
+
+    if (data.logoUrl && logoImgEl) {
+      logoImgEl.src = data.logoUrl;
+      currentLogoUrl = data.logoUrl;
+    }
+
+    if (data.textColors && typeof data.textColors === "object") {
+      Object.entries(data.textColors).forEach(([key, color]) => {
+        const el = document.querySelector(`[data-coe-key="${key}"]`) || document.getElementById(key);
+        if (el && color) el.style.color = color;
+      });
+    }
+
+    if (data.texts && typeof data.texts === "object") {
+      Object.entries(data.texts).forEach(([key, value]) => {
+        const el = document.querySelector(`[data-coe-key="${key}"]`) || document.getElementById(key);
+        if (el && typeof value === "string") el.textContent = value;
+      });
+    }
+  }
+
+  function ensureKeys() {
+    const els = getEditableTextElements();
+    els.forEach((el, index) => {
+      if (!el.dataset.coeKey) {
+        el.dataset.coeKey = el.id || `coe_txt_${index}`;
+      }
+    });
+    return els;
+  }
 
   async function uploadToCloudinary(file) {
     const formData = new FormData();
@@ -1449,84 +1448,109 @@ const firebaseConfig = {
     isEditing = active;
     btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
     btnLiveSave.style.display = active ? "inline-block" : "none";
+    colorPickerWrap.style.display = active ? "inline-flex" : "none";
 
-    editableTextIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.contentEditable = active ? "true" : "false";
-        el.style.outline = active ? "2px dashed #f59e0b" : "";
-        el.style.outlineOffset = active ? "3px" : "";
-        el.style.cursor = active ? "text" : "";
+    const textEls = ensureKeys();
+    textEls.forEach((el) => {
+      el.contentEditable = active ? "true" : "false";
+      el.style.outline = active ? "2px dashed #f59e0b" : "";
+      el.style.outlineOffset = active ? "3px" : "";
+      el.style.cursor = active ? "text" : "";
+
+      if (active) {
+        el.onfocus = () => {
+          activeTextEl = el;
+          colorPicker.value = rgbToHex(getComputedStyle(el).color);
+        };
+      } else {
+        el.onfocus = null;
       }
     });
 
-    if (pastorPhotoEl) {
-      pastorPhotoEl.style.outline = active ? "3px dashed #10b981" : "";
-      pastorPhotoEl.style.cursor = active ? "pointer" : "";
-    }
+    [pastorPhotoEl, logoImgEl].forEach((img) => {
+      if (img) {
+        img.style.outline = active ? "3px dashed #10b981" : "";
+        img.style.cursor = active ? "pointer" : "";
+      }
+    });
 
-    liveStatus.textContent = active ? "Clique sur un texte ou la photo" : "";
+    if (!active) activeTextEl = null;
+    liveStatus.textContent = active ? "Clique un texte, une couleur ou une image" : "";
   }
 
+  colorPicker.addEventListener("input", () => {
+    if (isEditing && activeTextEl) {
+      activeTextEl.style.color = colorPicker.value;
+    }
+  });
+
   if (pastorPhotoEl) {
-    pastorPhotoEl.addEventListener("click", () => {
-      if (isEditing) fileInput.click();
+    pastorPhotoEl.addEventListener("click", (e) => {
+      if (!isEditing) return;
+      e.preventDefault();
+      activeImageTarget = "pastor";
+      fileInput.click();
+    });
+  }
+
+  if (logoImgEl) {
+    logoImgEl.addEventListener("click", (e) => {
+      if (!isEditing) return;
+      e.preventDefault();
+      e.stopPropagation();
+      activeImageTarget = "logo";
+      fileInput.click();
     });
   }
 
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
-    if (!file || !pastorPhotoEl) return;
-    liveStatus.textContent = "Envoi photo...";
+    if (!file || !activeImageTarget) return;
+
+    liveStatus.textContent = "Envoi image...";
     try {
       const url = await uploadToCloudinary(file);
-      currentPastorPhotoUrl = url;
-      pastorPhotoEl.src = url;
-      liveStatus.textContent = "Photo prête, clique Enregistrer";
+      if (activeImageTarget === "pastor" && pastorPhotoEl) {
+        currentPastorPhotoUrl = url;
+        pastorPhotoEl.src = url;
+      } else if (activeImageTarget === "logo" && logoImgEl) {
+        currentLogoUrl = url;
+        logoImgEl.src = url;
+      }
+      liveStatus.textContent = "Image prête, clique Enregistrer";
     } catch (err) {
       liveStatus.textContent = err.message;
+    } finally {
+      activeImageTarget = null;
+      fileInput.value = "";
     }
-    fileInput.value = "";
   });
 
   btnToggleEdit.addEventListener("click", () => setEditMode(!isEditing));
 
   btnLiveSave.addEventListener("click", async () => {
     liveStatus.textContent = "Enregistrement...";
-    const payload = { updatedAt: new Date().toISOString() };
+    const textEls = ensureKeys();
+    const texts = {};
+    const textColors = {};
 
-    const keyMap = {
-      "site-hero-title": "heroTitle",
-      "site-announcement": "announcement",
-      "site-schedule": "schedule",
-      "site-donations": "donations",
-      "site-hero-subtitle": "heroSubtitle",
-      "site-pastor-name": "pastorName",
-      "site-pastor-quote": "pastorQuote",
-      "site-don-wave": "donWave",
-      "site-don-om": "donOm",
-      "site-don-moov": "donMoov",
-      "site-don-iban": "donIban",
-      "site-contact-address": "contactAddress",
-      "site-contact-phone": "contactPhone",
-      "site-contact-email": "contactEmail"
-    };
-
-    Object.entries(keyMap).forEach(([id, field]) => {
-      const el = document.getElementById(id);
-      if (el) payload[field] = el.textContent.trim();
+    textEls.forEach((el) => {
+      const key = el.dataset.coeKey;
+      texts[key] = el.textContent.trim();
+      textColors[key] = rgbToHex(getComputedStyle(el).color);
     });
 
-    if (currentPastorPhotoUrl) {
-      payload.pastorPhotoUrl = currentPastorPhotoUrl;
-    }
+    const payload = {
+      texts,
+      textColors,
+      updatedAt: new Date().toISOString()
+    };
+
+    if (currentPastorPhotoUrl) payload.pastorPhotoUrl = currentPastorPhotoUrl;
+    if (currentLogoUrl) payload.logoUrl = currentLogoUrl;
 
     try {
       await setDoc(siteDocRef, payload, { merge: true });
-      if (typeof applyCoeContent === "function") {
-        const snap = await getDoc(siteDocRef);
-        if (snap.exists()) applyCoeContent(snap.data());
-      }
       setEditMode(false);
       liveStatus.textContent = "Enregistré !";
     } catch (err) {
@@ -1534,9 +1558,19 @@ const firebaseConfig = {
     }
   });
 
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     bar.style.display = user ? "flex" : "none";
     if (!user && isEditing) setEditMode(false);
+
+    try {
+      const snap = await getDoc(siteDocRef);
+      if (snap.exists()) {
+        applySavedVisuals(snap.data());
+        if (typeof applyCoeContent === "function") {
+          applyCoeContent(snap.data());
+        }
+      }
+    } catch (_) {}
   });
 </script>
 </body>
