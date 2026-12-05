@@ -1702,6 +1702,207 @@
       }
     } catch (_) {}
   });
+</script><script type="module">
+  // --- BLOC UNIVERSEL D'IMPORT PHOTO DEPUIS LE PC (TOUTES LES PHOTOS DU SITE) ---
+  const photoModal = document.createElement("div");
+  photoModal.id = "coe-photo-modal";
+  photoModal.style.cssText =
+    "position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.78);padding:16px;font-family:sans-serif;";
+  photoModal.innerHTML = `
+    <div style="width:100%;max-width:420px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.6);display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="photo-modal-title" style="font-size:16px;color:#fbbf24;">Changer la photo (depuis le PC)</strong>
+        <button id="photo-modal-close" type="button" style="background:#1e293b;color:#f8fafc;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
+      </div>
+
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#cbd5e1;">
+        Choisir une image sur ton ordinateur (JPG, PNG, WEBP...)
+        <input id="photo-pc-file-input" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px;font-size:12px;" />
+      </label>
+
+      <div id="photo-preview-box" style="display:none;border:1px solid #334155;border-radius:10px;padding:8px;background:#1e293b;text-align:center;">
+        <img id="photo-preview-img" src="" alt="Aperçu" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:8px;margin:0 auto;" />
+      </div>
+
+      <span id="photo-upload-status" style="font-size:12px;color:#38bdf8;min-height:16px;"></span>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button id="photo-cancel-btn" type="button" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;">Annuler</button>
+        <button id="photo-upload-btn" type="button" style="background:#10b981;color:#0f172a;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;">Mettre en ligne</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(photoModal);
+
+  const photoModalTitle = document.getElementById("photo-modal-title");
+  const photoPcFileInput = document.getElementById("photo-pc-file-input");
+  const photoPreviewBox = document.getElementById("photo-preview-box");
+  const photoPreviewImg = document.getElementById("photo-preview-img");
+  const photoUploadStatus = document.getElementById("photo-upload-status");
+  const photoUploadBtn = document.getElementById("photo-upload-btn");
+
+  let pendingPhotoTarget = null; // { type: "img" | "logo" | "pageBg", element?: HTMLElement }
+
+  function openPhotoUploader(targetInfo, labelText = "Changer la photo (depuis le PC)") {
+    pendingPhotoTarget = targetInfo;
+    photoModalTitle.textContent = labelText;
+    photoPcFileInput.value = "";
+    photoPreviewImg.src = "";
+    photoPreviewBox.style.display = "none";
+    photoUploadStatus.textContent = "";
+    photoModal.style.display = "flex";
+  }
+
+  function closePhotoUploader() {
+    photoModal.style.display = "none";
+    pendingPhotoTarget = null;
+    photoPcFileInput.value = "";
+    photoPreviewImg.src = "";
+    photoPreviewBox.style.display = "none";
+    photoUploadStatus.textContent = "";
+  }
+
+  document.getElementById("photo-modal-close")?.addEventListener("click", closePhotoUploader);
+  document.getElementById("photo-cancel-btn")?.addEventListener("click", closePhotoUploader);
+
+  photoPcFileInput?.addEventListener("change", () => {
+    const file = photoPcFileInput.files?.[0];
+    if (!file) {
+      photoPreviewBox.style.display = "none";
+      return;
+    }
+    const localUrl = URL.createObjectURL(file);
+    photoPreviewImg.src = localUrl;
+    photoPreviewBox.style.display = "block";
+    photoUploadStatus.textContent = `Fichier prêt : ${file.name}`;
+  });
+
+  async function sendPcPhotoToCloudinary(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "coe_uploads");
+
+    const res = await fetch("https://api.cloudinary.com/v1_1/wmgnstoi/image/upload", {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) {
+      throw new Error("Échec de l'envoi vers Cloudinary");
+    }
+    const data = await res.json();
+    return data.secure_url;
+  }
+
+  photoUploadBtn?.addEventListener("click", async () => {
+    const file = photoPcFileInput.files?.[0];
+    if (!file) {
+      photoUploadStatus.textContent = "Sélectionne d'abord une photo sur ton PC.";
+      return;
+    }
+
+    photoUploadBtn.disabled = true;
+    photoUploadStatus.textContent = "Téléversement en cours vers Cloudinary...";
+
+    try {
+      const secureUrl = await sendPcPhotoToCloudinary(file);
+      window.dispatchEvent(
+        new CustomEvent("coe:pc-photo-uploaded", {
+          detail: {
+            url: secureUrl,
+            target: pendingPhotoTarget
+          }
+        })
+      );
+      closePhotoUploader();
+    } catch (err) {
+      photoUploadStatus.textContent = err.message;
+    } finally {
+      photoUploadBtn.disabled = false;
+    }
+  });
+
+  // Branche automatiquement le sélecteur PC sur le bouton Logo et le bouton Img fond
+  document.getElementById("btn-change-logo")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openPhotoUploader({ type: "logo" }, "Changer le logo (depuis le PC)");
+  });
+
+  document.getElementById("btn-page-bg-img")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openPhotoUploader({ type: "pageBg" }, "Changer l'image de fond (depuis le PC)");
+  });
+
+  // Intercepte les clics sur toute image ou élément photo en mode édition
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (photoModal.contains(e.target)) return;
+      const barEl = document.getElementById("coe-live-edit-bar");
+      if (barEl && barEl.contains(e.target)) return;
+
+      const toggleBtn = document.getElementById("btn-toggle-edit");
+      const editModeActive = toggleBtn?.textContent?.includes("Quitter");
+      if (!editModeActive) return;
+
+      const imgEl = e.target.closest("img, [data-editable-photo], [data-photo-editable]");
+      if (imgEl && imgEl.id !== "photo-preview-img") {
+        e.preventDefault();
+        e.stopPropagation();
+        openPhotoUploader({ type: "img", element: imgEl }, "Remplacer cette photo (depuis le PC)");
+      }
+    },
+    true
+  );
+
+  // Applique l'URL Cloudinary reçue à l'élément cible et met à jour l'état local
+  window.addEventListener("coe:pc-photo-uploaded", (e) => {
+    const { url, target } = e.detail || {};
+    if (!url || !target) return;
+
+    if (target.type === "logo") {
+      window.customLogoUrl = url;
+      let logoImg = document.getElementById("coe-custom-logo-img");
+      if (!logoImg) {
+        const header = document.querySelector("header") || document.querySelector("nav");
+        const oldTarget = header?.querySelector("svg, [class*='logo'], img");
+        logoImg = document.createElement("img");
+        logoImg.id = "coe-custom-logo-img";
+        logoImg.alt = "Logo Centre Œuvre Évangélique";
+        logoImg.style.cssText =
+          "width:44px;height:44px;object-fit:cover;border-radius:10px;display:inline-block;";
+        if (oldTarget && oldTarget.parentNode) {
+          oldTarget.parentNode.replaceChild(logoImg, oldTarget);
+        } else if (header) {
+          header.prepend(logoImg);
+        }
+      }
+      logoImg.src = url;
+    } else if (target.type === "pageBg") {
+      window.customPageBgImage = url;
+      document.body.style.backgroundImage = `url("${url}")`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundAttachment = "fixed";
+    } else if (target.type === "img" && target.element) {
+      if (target.element.tagName === "IMG") {
+        target.element.src = url;
+      } else {
+        target.element.style.backgroundImage = `url("${url}")`;
+        target.element.style.backgroundSize = "cover";
+        target.element.style.backgroundPosition = "center";
+      }
+      const key = target.element.dataset?.coeImgKey || target.element.id;
+      if (key && window.savedImages) {
+        window.savedImages[key] = url;
+      }
+    }
+
+    const statusEl = document.getElementById("live-edit-status");
+    if (statusEl) statusEl.textContent = "Photo mise à jour, clique Enregistrer";
+  });
 </script>
+    
 </body>
 </html>
