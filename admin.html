@@ -292,5 +292,180 @@
     }
   });
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+    authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
+    projectId: "centre-oeuvre-evangelique",
+    storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
+    messagingSenderId: "364452640963",
+    appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
+    measurementId: "G-J6SJYD4BYV"
+  };
+
+  const CLOUDINARY_CLOUD_NAME = "wmgnstoi";
+  const CLOUDINARY_UPLOAD_PRESET = "coe_uploads";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const siteDocRef = doc(db, "coe_site", "main_content");
+
+  // Liste des id de texte modifiables sur index.html
+  const editableTextIds = [
+    "site-hero-title",
+    "site-announcement",
+    "site-schedule",
+    "site-donations",
+    "site-hero-subtitle",
+    "site-pastor-name",
+    "site-pastor-quote",
+    "site-don-wave",
+    "site-don-om",
+    "site-don-moov",
+    "site-don-iban",
+    "site-contact-address",
+    "site-contact-phone",
+    "site-contact-email"
+  ];
+
+  // Id de la photo du pasteur sur index.html (adapte si ton <img> a un autre id)
+  const pastorPhotoEl = document.getElementById("site-pastor-photo") || document.querySelector("img[data-editable='pastor-photo']");
+
+  let isEditing = false;
+  let currentPastorPhotoUrl = pastorPhotoEl?.src || "";
+
+  // Barre flottante visible uniquement si l'admin est connecté
+  const bar = document.createElement("div");
+  bar.style.cssText = "position:fixed;bottom:16px;right:16px;z-index:9999;display:none;gap:8px;align-items:center;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.4)";
+  bar.innerHTML = `
+    <span id="live-edit-status" style="color:#fbbf24;"></span>
+    <button id="btn-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Mode édition</button>
+    <button id="btn-live-save" type="button" style="display:none;background:#10b981;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Enregistrer</button>
+  `;
+  document.body.appendChild(bar);
+
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/*";
+  fileInput.style.display = "none";
+  document.body.appendChild(fileInput);
+
+  const btnToggleEdit = document.getElementById("btn-toggle-edit");
+  const btnLiveSave = document.getElementById("btn-live-save");
+  const liveStatus = document.getElementById("live-edit-status");
+
+  async function uploadToCloudinary(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) throw new Error("Échec upload Cloudinary");
+    const data = await res.json();
+    return data.secure_url;
+  }
+
+  function setEditMode(active) {
+    isEditing = active;
+    btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
+    btnLiveSave.style.display = active ? "inline-block" : "none";
+
+    editableTextIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.contentEditable = active ? "true" : "false";
+        el.style.outline = active ? "2px dashed #f59e0b" : "";
+        el.style.outlineOffset = active ? "3px" : "";
+        el.style.cursor = active ? "text" : "";
+      }
+    });
+
+    if (pastorPhotoEl) {
+      pastorPhotoEl.style.outline = active ? "3px dashed #10b981" : "";
+      pastorPhotoEl.style.cursor = active ? "pointer" : "";
+    }
+
+    liveStatus.textContent = active ? "Clique sur un texte ou la photo" : "";
+  }
+
+  if (pastorPhotoEl) {
+    pastorPhotoEl.addEventListener("click", () => {
+      if (isEditing) fileInput.click();
+    });
+  }
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file || !pastorPhotoEl) return;
+    liveStatus.textContent = "Envoi photo...";
+    try {
+      const url = await uploadToCloudinary(file);
+      currentPastorPhotoUrl = url;
+      pastorPhotoEl.src = url;
+      liveStatus.textContent = "Photo prête, clique Enregistrer";
+    } catch (err) {
+      liveStatus.textContent = err.message;
+    }
+    fileInput.value = "";
+  });
+
+  btnToggleEdit.addEventListener("click", () => setEditMode(!isEditing));
+
+  btnLiveSave.addEventListener("click", async () => {
+    liveStatus.textContent = "Enregistrement...";
+    const payload = { updatedAt: new Date().toISOString() };
+
+    const keyMap = {
+      "site-hero-title": "heroTitle",
+      "site-announcement": "announcement",
+      "site-schedule": "schedule",
+      "site-donations": "donations",
+      "site-hero-subtitle": "heroSubtitle",
+      "site-pastor-name": "pastorName",
+      "site-pastor-quote": "pastorQuote",
+      "site-don-wave": "donWave",
+      "site-don-om": "donOm",
+      "site-don-moov": "donMoov",
+      "site-don-iban": "donIban",
+      "site-contact-address": "contactAddress",
+      "site-contact-phone": "contactPhone",
+      "site-contact-email": "contactEmail"
+    };
+
+    Object.entries(keyMap).forEach(([id, field]) => {
+      const el = document.getElementById(id);
+      if (el) payload[field] = el.textContent.trim();
+    });
+
+    if (currentPastorPhotoUrl) {
+      payload.pastorPhotoUrl = currentPastorPhotoUrl;
+    }
+
+    try {
+      await setDoc(siteDocRef, payload, { merge: true });
+      if (typeof applyCoeContent === "function") {
+        const snap = await getDoc(siteDocRef);
+        if (snap.exists()) applyCoeContent(snap.data());
+      }
+      setEditMode(false);
+      liveStatus.textContent = "Enregistré !";
+    } catch (err) {
+      liveStatus.textContent = "Erreur : " + err.message;
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    bar.style.display = user ? "flex" : "none";
+    if (!user && isEditing) setEditMode(false);
+  });
+</script>
 </body>
 </html>
