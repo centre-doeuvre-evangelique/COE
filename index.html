@@ -1903,6 +1903,706 @@
     if (statusEl) statusEl.textContent = "Photo mise à jour, clique Enregistrer";
   });
 </script>
-    
+    <script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+    authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
+    projectId: "centre-oeuvre-evangelique",
+    storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
+    messagingSenderId: "364452640963",
+    appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
+    measurementId: "G-J6SJYD4BYV"
+  };
+
+  const CLOUDINARY_CLOUD_NAME = "wmgnstoi";
+  const CLOUDINARY_UPLOAD_PRESET = "coe_uploads";
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const siteDocRef = doc(db, "coe_site", "main_content");
+
+  // Supprime d'éventuelles anciennes barres/modales si recollées plusieurs fois
+  ["coe-live-edit-bar", "coe-universal-modal", "coe-pc-file-picker"].forEach((id) => {
+    document.getElementById(id)?.remove();
+  });
+
+  let isEditing = false;
+  let activeTextEl = null;
+  let activeBgEl = null;
+  let savedImages = {};
+  let customLogoUrl = "";
+  let customPageBgColor = "";
+  let customPageBgImage = "";
+  let customSermons = [];
+  let customEvents = [];
+  let customPastors = [];
+  let pendingPhotoCallback = null;
+
+  const audioPlayer = new Audio();
+  let currentPlayingUrl = "";
+
+  // --- BARRE FLOTTANTE D'ÉDITION ---
+  const bar = document.createElement("div");
+  bar.id = "coe-live-edit-bar";
+  bar.style.cssText =
+    "position:fixed;bottom:16px;right:16px;z-index:99999;display:none;gap:7px;align-items:center;flex-wrap:wrap;max-width:96vw;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:12.5px;box-shadow:0 10px 25px rgba(0,0,0,.55)";
+  bar.innerHTML = `
+    <span id="live-edit-status" style="color:#fbbf24;font-weight:600;"></span>
+    <label id="text-color-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
+      <span>Texte</span>
+      <input id="live-text-color" type="color" value="#ffffff" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
+    </label>
+    <label id="bg-color-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
+      <span>Bloc</span>
+      <input id="live-bg-color" type="color" value="#0f172a" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
+    </label>
+    <label id="page-bg-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
+      <span>Fond page</span>
+      <input id="live-page-bg-color" type="color" value="#0b1120" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
+    </label>
+    <button id="btn-page-bg-img" type="button" style="display:none;background:#475569;color:#f8fafc;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Img fond</button>
+    <button id="btn-change-logo" type="button" style="display:none;background:#a78bfa;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Logo</button>
+    <button id="btn-add-event" type="button" style="display:none;background:#c084fc;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Événement</button>
+    <button id="btn-add-sermon" type="button" style="display:none;background:#38bdf8;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Prédication</button>
+    <button id="btn-add-pastor" type="button" style="display:none;background:#f472b6;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Pasteur</button>
+    <button id="btn-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Mode édition</button>
+    <button id="btn-live-save" type="button" style="display:none;background:#10b981;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Enregistrer</button>
+  `;
+  document.body.appendChild(bar);
+
+  // --- MODALE UNIVERSELLE (AJOUT ÉVÉNEMENT / PRÉDICATION / PASTEUR / PHOTO PC) ---
+  const modal = document.createElement("div");
+  modal.id = "coe-universal-modal";
+  modal.style.cssText =
+    "position:fixed;inset:0;z-index:100005;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.8);padding:16px;font-family:sans-serif;";
+  modal.innerHTML = `
+    <div id="coe-modal-box" style="width:100%;max-width:450px;max-height:90vh;overflow-y:auto;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:20px;box-shadow:0 25px 50px rgba(0,0,0,0.65);display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="coe-modal-title" style="font-size:16px;color:#fbbf24;"></strong>
+        <button id="coe-modal-close" type="button" style="background:#1e293b;color:#f8fafc;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
+      </div>
+      <div id="coe-modal-body" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <span id="coe-modal-status" style="font-size:12px;color:#38bdf8;min-height:16px;"></span>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button id="coe-modal-cancel" type="button" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;">Annuler</button>
+        <button id="coe-modal-confirm" type="button" style="background:#10b981;color:#0f172a;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;">Valider</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const modalTitle = document.getElementById("coe-modal-title");
+  const modalBody = document.getElementById("coe-modal-body");
+  const modalStatus = document.getElementById("coe-modal-status");
+  const modalConfirm = document.getElementById("coe-modal-confirm");
+
+  const btnToggleEdit = document.getElementById("btn-toggle-edit");
+  const btnLiveSave = document.getElementById("btn-live-save");
+  const btnAddEvent = document.getElementById("btn-add-event");
+  const btnAddSermon = document.getElementById("btn-add-sermon");
+  const btnAddPastor = document.getElementById("btn-add-pastor");
+  const btnChangeLogo = document.getElementById("btn-change-logo");
+  const btnPageBgImg = document.getElementById("btn-page-bg-img");
+  const liveStatus = document.getElementById("live-edit-status");
+  const textColorWrap = document.getElementById("text-color-wrap");
+  const bgColorWrap = document.getElementById("bg-color-wrap");
+  const pageBgWrap = document.getElementById("page-bg-wrap");
+  const textColorPicker = document.getElementById("live-text-color");
+  const bgColorPicker = document.getElementById("live-bg-color");
+  const pageBgColorPicker = document.getElementById("live-page-bg-color");
+
+  function closeModal() {
+    modal.style.display = "none";
+    modalBody.innerHTML = "";
+    modalStatus.textContent = "";
+    pendingPhotoCallback = null;
+  }
+
+  document.getElementById("coe-modal-close").addEventListener("click", closeModal);
+  document.getElementById("coe-modal-cancel").addEventListener("click", closeModal);
+
+  function rgbToHex(rgb) {
+    if (!rgb || !rgb.startsWith("rgb")) return "#0f172a";
+    const nums = rgb.match(/\d+/g);
+    if (!nums || nums.length < 3) return "#0f172a";
+    return (
+      "#" +
+      nums
+        .slice(0, 3)
+        .map((n) => Number(n).toString(16).padStart(2, "0"))
+        .join("")
+    );
+  }
+
+  async function uploadToCloudinary(file, resourceType = "auto") {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`, {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) throw new Error("Échec de l'envoi sur Cloudinary");
+    const data = await res.json();
+    return data.secure_url;
+  }
+
+  // --- LOGO AVEC LA CROIX (REMPLAÇABLE PAR UNE PHOTO DEPUIS LE PC) ---
+  function findLogoBox() {
+    if (document.getElementById("coe-custom-logo-img")) {
+      return document.getElementById("coe-custom-logo-img");
+    }
+    const header = document.querySelector("header") || document.querySelector("nav");
+    if (!header) return null;
+
+    // Cherche la boîte contenant le "+" ou la croix à gauche du titre
+    const plusNode = Array.from(header.querySelectorAll("div, span, a, button, svg")).find((el) => {
+      const txt = el.textContent?.trim();
+      const rect = el.getBoundingClientRect();
+      return (txt === "+" || el.tagName === "SVG") && rect.width > 0 && rect.width < 90 && rect.height < 90;
+    });
+
+    if (plusNode) {
+      return plusNode.closest("div, a, button") || plusNode;
+    }
+    return header.querySelector("img");
+  }
+
+  function applyLogoImage(url) {
+    if (!url) return;
+    customLogoUrl = url;
+    let logoImg = document.getElementById("coe-custom-logo-img");
+    if (!logoImg) {
+      const target = findLogoBox();
+      logoImg = document.createElement("img");
+      logoImg.id = "coe-custom-logo-img";
+      logoImg.alt = "Logo Centre Œuvre Évangélique";
+      logoImg.style.cssText =
+        "width:46px;height:46px;object-fit:cover;border-radius:12px;display:inline-block;flex-shrink:0;";
+      if (target && target.parentNode) {
+        target.parentNode.replaceChild(logoImg, target);
+      } else {
+        const header = document.querySelector("header") || document.body;
+        header.prepend(logoImg);
+      }
+    }
+    logoImg.src = url;
+    if (isEditing) {
+      logoImg.style.outline = "3px dashed #a78bfa";
+      logoImg.style.cursor = "pointer";
+    }
+  }
+
+  function openPcPhotoModal(titleText, onUploaded) {
+    modalTitle.textContent = titleText;
+    modalBody.innerHTML = `
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#cbd5e1;">
+        Choisir une photo sur ton PC (JPG, PNG, WEBP...)
+        <input id="pc-photo-input" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px;font-size:12px;" />
+      </label>
+      <div id="pc-photo-preview-wrap" style="display:none;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:8px;text-align:center;">
+        <img id="pc-photo-preview" src="" alt="Aperçu" style="max-height:150px;max-width:100%;object-fit:contain;border-radius:8px;margin:0 auto;" />
+      </div>
+    `;
+    modal.style.display = "flex";
+
+    const inputEl = document.getElementById("pc-photo-input");
+    const previewWrap = document.getElementById("pc-photo-preview-wrap");
+    const previewImg = document.getElementById("pc-photo-preview");
+
+    inputEl.addEventListener("change", () => {
+      const f = inputEl.files?.[0];
+      if (!f) return;
+      previewImg.src = URL.createObjectURL(f);
+      previewWrap.style.display = "block";
+      modalStatus.textContent = `Fichier : ${f.name}`; });  pendingPhotoCallback = async () => { const f = inputEl.files?.[0]; if (!f) { modalStatus.textContent = "Sélectionne une photo depuis ton PC."; return false; } modalStatus.textContent = "Envoi de la photo vers Cloudinary..."; const url = await uploadToCloudinary(f, "image"); await onUploaded(url); return true; }; }  function applyPageBackground(color, imageUrl) { if (color) { customPageBgColor = color; document.documentElement.style.backgroundColor = color; document.body.style.backgroundColor = color; pageBgColorPicker.value = color; } if (imageUrl) { customPageBgImage = imageUrl; document.body.style.backgroundImage = `url("${imageUrl}")`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundAttachment = "fixed";
+    }
+  }
+
+  // --- LECTURE AUDIO ---
+  function playAudioUrl(url, titleText = "") {
+    if (!url) {
+      liveStatus.textContent = "Aucun fichier audio associé";
+      return;
+    }
+    if (currentPlayingUrl === url && !audioPlayer.paused) {
+      audioPlayer.pause();
+      liveStatus.textContent = "Audio en pause";
+      return;
+    }
+    audioPlayer.src = url;
+    currentPlayingUrl = url;
+    audioPlayer
+      .play()
+      .then(() => {
+        liveStatus.textContent = "Lecture : " + (titleText || "Prédication");
+      })
+      .catch(() => {
+        liveStatus.textContent = "Erreur de lecture audio";
+      });
+  }
+
+  // --- RENDU DYNAMIQUE : ÉVÉNEMENTS ---
+  function findEventsGrid() {
+    if (document.getElementById("coe-custom-events-grid")) {
+      return document.getElementById("coe-custom-events-grid");
+    }
+    const knownTitle = Array.from(document.querySelectorAll("h1, h2, h3, h4, p, div")).find(
+      (el) => el.textContent?.trim() === "Grande Soirée de Louange & Grâce"
+    );
+    if (knownTitle) {
+      const card = knownTitle.closest("article, div[class*='grid'] > div, div[class*='card']");
+      if (card && card.parentElement) return card.parentElement;
+    }
+    const section =
+      document.getElementById("evenements") ||
+      Array.from(document.querySelectorAll("section")).find((s) =>
+        s.textContent?.includes("Louange & Grâce")
+      );
+    return section?.querySelector("div[class*='grid']") || section || null;
+  }
+
+  function renderCustomEvents(list) {
+    customEvents = Array.isArray(list) ? list : [];
+    const container = findEventsGrid();
+    if (!container) return;
+
+    container.querySelectorAll("[data-coe-custom-event='true']").forEach((el) => el.remove());
+
+    customEvents.forEach((ev, idx) => {
+      const card = document.createElement("div");
+      card.dataset.coeCustomEvent = "true";
+      card.style.cssText =
+        "background:#ffffff;color:#0f172a;border-radius:20px;padding:22px;border:1px solid #e2e8f0;box-shadow:0 10px 25px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:12px;";
+      card.innerHTML = `
+        \${ev.imageUrl ? `<img src="${ev.imageUrl}" alt="${ev.title || "Événement"}" style="width:100%;height:145px;object-fit:cover;border-radius:12px;" />` : ""}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:6px 12px;text-align:center;line-height:1.1;">
+            <div style="font-size:16px;font-weight:800;">\${ev.day || "01"}</div>
+            <div style="font-size:10px;font-weight:700;color:#fbbf24;">\${ev.month || "DÉC"}</div>
+          </div>
+          <span style="background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">\${ev.badge || "Événement"}</span>
+        </div>
+        <h3 style="font-size:20px;font-weight:800;margin:0;color:#0f172a;">\${ev.title || "Nouvel événement"}</h3>
+        <p style="font-size:14px;color:#475569;margin:0;line-height:1.5;">\${ev.description || ""}</p>
+        <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
+          <span>🕒 \${ev.time || ""}</span>
+          <span>📍 \${ev.place || ""}</span>
+        </div>
+        <button type="button" data-del-ev="\${idx}" style="align-self:flex-end;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">Supprimer</button>
+      `;
+      card.querySelector("[data-del-ev]")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        customEvents.splice(idx, 1);
+        renderCustomEvents(customEvents);
+        liveStatus.textContent = "Événement supprimé, clique Enregistrer";
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // --- RENDU DYNAMIQUE : PRÉDICATIONS & AUDIOS ---
+  function findSermonsContainer() {
+    return (
+      document.getElementById("coe-custom-sermons-grid") ||
+      document.querySelector("[data-coe-sermons]") ||
+      Array.from(document.querySelectorAll("section, div")).find((el) =>
+        el.textContent?.includes("Prédications & Médias")
+      )
+    );
+  }
+
+  function renderCustomSermons(list) {
+    customSermons = Array.isArray(list) ? list : [];
+    let grid = document.getElementById("coe-custom-sermons-grid");
+    if (!grid) {
+      const anchor = findSermonsContainer();
+      if (!anchor) return;
+      grid = document.createElement("div");
+      grid.id = "coe-custom-sermons-grid";
+      grid.style.cssText =
+        "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px;";
+      anchor.appendChild(grid);
+    }
+
+    grid.innerHTML = "";
+    customSermons.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:#0f172a;color:#f8fafc;border-radius:14px;overflow:hidden;border:1px solid #1e293b;display:flex;flex-direction:column;";
+      card.innerHTML = `
+        <img src="${item.imageUrl \vert{}\vert{} ""}" alt="${item.title || "Prédication"}" style="width:100%;height:140px;object-fit:cover;background:#1e293b;" />
+        <div style="padding:12px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11px;color:#fbbf24;font-weight:700;">\${item.category || "Prédication"}</span>
+          <strong style="font-size:15px;">\${item.title || "Nouveau message"}</strong>
+          <span style="font-size:12px;color:#cbd5e1;">\${item.speaker || ""}</span>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button type="button" data-play-sermon="\${idx}" style="flex:1;background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;">▶ Écouter</button>
+            <button type="button" data-del-sermon="\${idx}" style="background:#fee2e2;color:#b91c1c;font-weight:700;border:none;padding:6px 8px;border-radius:8px;cursor:pointer;">✕</button>
+          </div>
+        </div>
+      `;
+      card.querySelector("[data-play-sermon]")?.addEventListener("click", (e) => {
+        if (isEditing) return;
+        e.preventDefault();
+        playAudioUrl(item.audioUrl, item.title);
+      });
+      card.querySelector("[data-del-sermon]")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        customSermons.splice(idx, 1);
+        renderCustomSermons(customSermons);
+        liveStatus.textContent = "Prédication supprimée, clique Enregistrer";
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  // --- RENDU DYNAMIQUE : PASTEURS / ÉQUIPE ---
+  function findPastorsContainer() {
+    if (document.getElementById("coe-custom-pastors-grid")) {
+      return document.getElementById("coe-custom-pastors-grid");
+    }
+    const pastorAnchor = Array.from(document.querySelectorAll("h1, h2, h3, h4, p, div")).find(
+      (el) => el.textContent?.includes("Pasteur Samuel Konan")
+    );
+    if (pastorAnchor) {
+      const card = pastorAnchor.closest("article, div[class*='grid'] > div, div[class*='card']");
+      if (card && card.parentElement) return card.parentElement;
+    }
+    return null;
+  }
+
+  function renderCustomPastors(list) {
+    customPastors = Array.isArray(list) ? list : [];
+    const targetParent = findPastorsContainer();
+    if (!targetParent) return;
+
+    targetParent.querySelectorAll("[data-coe-custom-pastor='true']").forEach((el) => el.remove());
+
+    customPastors.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.dataset.coeCustomPastor = "true";
+      card.style.cssText =
+        "background:#ffffff;color:#0f172a;border-radius:20px;padding:22px;border:1px solid #e2e8f0;box-shadow:0 10px 25px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:10px;";
+      card.innerHTML = `
+        \${p.photoUrl ? `<img src="${p.photoUrl}" alt="${p.name || "Pasteur"}" style="width:96px;height:96px;object-fit:cover;border-radius:16px;" />` : ""}
+        <span style="font-size:11px;font-weight:800;color:#d97706;text-transform:uppercase;">\${p.role || "Pasteur"}</span>
+        <h3 style="font-size:20px;font-weight:800;margin:0;color:#0f172a;">\${p.name || "Nouveau pasteur"}</h3>
+        <p style="font-size:14px;color:#475569;margin:0;line-height:1.5;">\${p.bio || ""}</p>
+        <button type="button" data-del-pastor="\${idx}" style="align-self:flex-end;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">Supprimer</button>
+      `;
+      card.querySelector("[data-del-pastor]")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        customPastors.splice(idx, 1);
+        renderCustomPastors(customPastors);
+        liveStatus.textContent = "Pasteur retiré, clique Enregistrer";
+      });
+      targetParent.appendChild(card);
+    });
+  }
+
+  // --- ÉLÉMENTS MODIFIABLES SUR LA PAGE ---
+  function getEditableTextElements() {
+    return Array.from(
+      document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label, strong")
+    ).filter((el) => {
+      if (bar.contains(el) || modal.contains(el)) return false;
+      const hasDirectText = Array.from(el.childNodes).some(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0
+      );
+      const childTextContainers = el.querySelectorAll("h1, h2, h3, h4, p, a, button, li");
+      return hasDirectText && childTextContainers.length === 0;
+    });
+  }
+
+  function getEditableBgElements() {
+    return Array.from(document.querySelectorAll("section, header, footer, article")).filter(
+      (el) => !bar.contains(el) && !modal.contains(el)
+    );
+  }
+
+  function getEditableImages() {
+    return Array.from(document.querySelectorAll("img")).filter(
+      (img) => !bar.contains(img) && !modal.contains(img)
+    );
+  }
+
+  function ensureKeys() {
+    const textEls = getEditableTextElements();
+    textEls.forEach((el, i) => {
+      if (!el.dataset.coeKey) el.dataset.coeKey = el.id || `coe_txt_\${i}`;
+    });
+
+    const bgEls = getEditableBgElements();
+    bgEls.forEach((el, i) => {
+      if (!el.dataset.coeBgKey) el.dataset.coeBgKey = el.id || `coe_bg_${i}`; });  const imgEls = getEditableImages(); imgEls.forEach((img, i) => { if (!img.dataset.coeImgKey) img.dataset.coeImgKey = img.id \vert{}\vert{} `coe_img_${i}`;
+    });
+
+    return { textEls, bgEls, imgEls };
+  }
+
+  function applySavedVisuals(data) {
+    if (!data) return;
+    const { textEls, bgEls, imgEls } = ensureKeys();
+
+    if (data.pageBgColor || data.pageBgImage) {
+      applyPageBackground(data.pageBgColor || "", data.pageBgImage || "");
+    }
+    if (data.logoUrl) {
+      applyLogoImage(data.logoUrl);
+    }
+    if (data.texts && typeof data.texts === "object") {
+      textEls.forEach((el) => {
+        const val = data.texts[el.dataset.coeKey];
+        if (typeof val === "string" && val.length > 0) el.textContent = val;
+      });
+    }
+    if (data.textColors && typeof data.textColors === "object") {
+      textEls.forEach((el) => {
+        const col = data.textColors[el.dataset.coeKey];
+        if (col) el.style.color = col;
+      });
+    }
+    if (data.bgColors && typeof data.bgColors === "object") {
+      bgEls.forEach((el) => {
+        const bg = data.bgColors[el.dataset.coeBgKey];
+        if (bg) el.style.backgroundColor = bg;
+      });
+    }
+    if (data.images && typeof data.images === "object") {
+      savedImages = { ...data.images };
+      imgEls.forEach((img) => {
+        const url = data.images[img.dataset.coeImgKey];
+        if (url) img.src = url;
+      });
+    }
+    if (Array.isArray(data.sermons)) renderCustomSermons(data.sermons);
+    if (Array.isArray(data.events)) renderCustomEvents(data.events);
+    if (Array.isArray(data.pastors)) renderCustomPastors(data.pastors);
+  }
+
+  // Bloque la navigation des liens pendant l'édition
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!isEditing) return;
+      if (bar.contains(e.target) || modal.contains(e.target)) return;
+      const linkOrBtn = e.target.closest("a, button");
+      if (linkOrBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true
+  );
+
+  function setEditMode(active) {
+    isEditing = active;
+    btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
+    [
+      btnLiveSave,
+      btnAddEvent,
+      btnAddSermon,
+      btnAddPastor,
+      btnChangeLogo,
+      btnPageBgImg
+    ].forEach((b) => {
+      b.style.display = active ? "inline-block" : "none";
+    });
+    [textColorWrap, bgColorWrap, pageBgWrap].forEach((w) => {
+      w.style.display = active ? "inline-flex" : "none";
+    });
+
+    const { textEls, bgEls, imgEls } = ensureKeys();
+
+    textEls.forEach((el) => {
+      el.contentEditable = active ? "true" : "false";
+      el.style.outline = active ? "2px dashed #f59e0b" : "";
+      el.style.outlineOffset = active ? "3px" : "";
+      el.style.cursor = active ? "text" : "";
+
+      el.onfocus = active
+        ? () => {
+            activeTextEl = el;
+            textColorPicker.value = rgbToHex(getComputedStyle(el).color);
+            const sec = el.closest("section, header, footer");
+            if (sec) {
+              activeBgEl = sec;
+              bgColorPicker.value = rgbToHex(getComputedStyle(sec).backgroundColor);
+            }
+          }
+        : null;
+    });
+
+    bgEls.forEach((sec) => {
+      sec.onclick = active
+        ? () => {
+            activeBgEl = sec;
+            bgColorPicker.value = rgbToHex(getComputedStyle(sec).backgroundColor);
+          }
+        : null;
+    });
+
+    imgEls.forEach((img) => {
+      img.style.outline = active ? "3px dashed #10b981" : "";
+      img.style.cursor = active ? "pointer" : "";
+      img.onclick = active
+        ? (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openPcPhotoModal("Changer cette photo (depuis le PC)", (url) => {
+              img.src = url;
+              savedImages[img.dataset.coeImgKey] = url;
+              liveStatus.textContent = "Photo prête, clique Enregistrer";
+            });
+          }
+        : null;
+    });
+
+    const logoBox = findLogoBox();
+    if (logoBox) {
+      logoBox.style.outline = active ? "3px dashed #a78bfa" : "";
+      logoBox.style.cursor = active ? "pointer" : "";
+      logoBox.onclick = active
+        ? (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openPcPhotoModal("Remplacer le logo par une photo (depuis le PC)", (url) => {
+              applyLogoImage(url);
+              liveStatus.textContent = "Nouveau logo prêt, clique Enregistrer";
+            });
+          }
+        : null;
+    }
+
+    if (!active) {
+      activeTextEl = null;
+      activeBgEl = null;
+    }
+    liveStatus.textContent = active ? "Édition active (liens bloqués)" : "";
+  }
+
+  textColorPicker.addEventListener("input", () => {
+    if (isEditing && activeTextEl) activeTextEl.style.color = textColorPicker.value;
+  });
+
+  bgColorPicker.addEventListener("input", () => {
+    if (isEditing && activeBgEl) activeBgEl.style.backgroundColor = bgColorPicker.value;
+  });
+
+  pageBgColorPicker.addEventListener("input", () => {
+    if (isEditing) applyPageBackground(pageBgColorPicker.value, customPageBgImage);
+  });
+
+  btnChangeLogo.addEventListener("click", () => {
+    openPcPhotoModal("Remplacer le logo par une photo (depuis le PC)", (url) => {
+      applyLogoImage(url);
+      liveStatus.textContent = "Nouveau logo prêt, clique Enregistrer";
+    });
+  });
+
+  btnPageBgImg.addEventListener("click", () => {
+    openPcPhotoModal("Changer l'image de fond de la page (depuis le PC)", (url) => {
+      applyPageBackground(customPageBgColor || pageBgColorPicker.value, url);
+      liveStatus.textContent = "Image de fond prête, clique Enregistrer";
+    });
+  });
+
+  // + Événement
+  btnAddEvent.addEventListener("click", () => {
+    modalTitle.textContent = "Ajouter une carte d'événement";
+    modalBody.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+          Jour
+          <input id="f-ev-day" type="text" placeholder="Ex. 25" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+          Mois
+          <input id="f-ev-month" type="text" value="DÉC" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+        Badge
+        <input id="f-ev-badge" type="text" value="Entrée Libre" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+        Titre
+        <input id="f-ev-title" type="text" placeholder="Titre de l'événement" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+        Description
+        <textarea id="f-ev-desc" rows="2" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;"></textarea>
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+          Horaire
+          <input id="f-ev-time" type="text" placeholder="18h00 - 21h00" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+          Lieu
+          <input id="f-ev-place" type="text" value="Grand Temple, Centre Œuvre Évangélique" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+        Photo / Affiche depuis le PC (optionnel)
+        <input id="f-ev-img" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:6px;font-size:12px;" />
+      </label>
+    `;
+    modal.style.display = "flex";
+
+    pendingPhotoCallback = async () => {
+      const title = document.getElementById("f-ev-title").value.trim();
+      if (!title) {
+        modalStatus.textContent = "Ajoute un titre pour l'événement.";
+        return false;
+      }
+      const imgFile = document.getElementById("f-ev-img").files?.[0];
+      let imageUrl = "";
+      if (imgFile) {
+        modalStatus.textContent = "Envoi de l'affiche vers Cloudinary...";
+        imageUrl = await uploadToCloudinary(imgFile, "image");
+      }
+      customEvents.push({
+        day: document.getElementById("f-ev-day").value.trim() || "01",
+        month: document.getElementById("f-ev-month").value.trim() || "DÉC",
+        badge: document.getElementById("f-ev-badge").value.trim() || "Événement",
+        title,
+        description: document.getElementById("f-ev-desc").value.trim(),
+        time: document.getElementById("f-ev-time").value.trim(),
+        place: document.getElementById("f-ev-place").value.trim(),
+        imageUrl
+      });
+      renderCustomEvents(customEvents);
+      liveStatus.textContent = "Événement ajouté, clique Enregistrer";
+      return true;
+    };
+  });
+
+  // + Prédication (avec fichiers audio et image depuis le PC)
+  btnAddSermon.addEventListener("click", () => {
+    modalTitle.textContent = "Ajouter une prédication / audio (depuis le PC)";
+    modalBody.innerHTML = `
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+        Titre de la prédication
+        <input id="f-sr-title" type="text" placeholder="Ex. La puissance de la prière" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
+        Orateur / Pasteur
+        <input id="f-sr-speaker" type="text" value="Évangéliste Marc Kouassi" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
+      </label>
+      <label style="display:flex;flex-direction:column;
 </body>
 </html>
