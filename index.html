@@ -1296,5 +1296,36 @@
             if (e.target === eventModal) closeEventModal();
         });
     </script>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "TON_API_KEY",
+    authDomain: "TON_AUTH_DOMAIN",
+    projectId: "TON_PROJECT_ID",
+    storageBucket: "TON_STORAGE_BUCKET",
+    messagingSenderId: "TON_MESSAGING_SENDER_ID",
+    appId: "TON_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const siteDocRef = doc(db, "coe_site", "main_content");
+
+  const snap = await getDoc(siteDocRef);
+  if (snap.exists()) {
+    const data = snap.data();
+    const heroEl = document.getElementById("site-hero-title");
+    const annEl = document.getElementById("site-announcement");
+    const schedEl = document.getElementById("site-schedule");
+    const donEl = document.getElementById("site-donations");
+
+    if (heroEl && data.heroTitle) heroEl.textContent = data.heroTitle;
+    if (annEl && data.announcement) annEl.textContent = data.announcement;
+    if (schedEl && data.schedule) schedEl.textContent = data.schedule;
+    if (donEl && data.donations) donEl.textContent = data.donations;
+  }
+</script>
 </body>
 </html>
