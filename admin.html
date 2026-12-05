@@ -74,94 +74,148 @@
       </div>
     </section>
   </div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+    authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
+    projectId: "centre-oeuvre-evangelique",
+    storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
+    messagingSenderId: "364452640963",
+    appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
+    measurementId: "G-J6SJYD4BYV"
+  };
 
-    // --- COLLE TA CONFIGURATION FIREBASE ICI ---
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
-  authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
-  projectId: "centre-oeuvre-evangelique",
-  storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
-  messagingSenderId: "364452640963",
-  appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
-  measurementId: "G-J6SJYD4BYV"
-};
+  const CLOUDINARY_CLOUD_NAME = "wmgnstoi";
+  const CLOUDINARY_UPLOAD_PRESET = "coe_uploads";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const siteDocRef = doc(db, "coe_site", "main_content");
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const siteDocRef = doc(db, "coe_site", "main_content");
 
-    const loginBox = document.getElementById("login-box");
-    const editorBox = document.getElementById("editor-box");
-    const authStatus = document.getElementById("auth-status");
-    const saveStatus = document.getElementById("save-status");
+  const loginBox = document.getElementById("login-box");
+  const editorBox = document.getElementById("editor-box");
+  const authStatus = document.getElementById("auth-status");
+  const saveStatus = document.getElementById("save-status");
 
-    const heroTitleInput = document.getElementById("site-hero-title");
-    const announcementInput = document.getElementById("site-announcement");
-    const scheduleInput = document.getElementById("site-schedule");
-    const donationsInput = document.getElementById("site-donations");
+  // Champs existants + nouveaux champs alignés sur index.html
+  const fields = {
+    heroTitle: document.getElementById("site-hero-title"),
+    heroSubtitle: document.getElementById("admin-hero-subtitle"),
+    announcement: document.getElementById("site-announcement"),
+    schedule: document.getElementById("site-schedule"),
+    donations: document.getElementById("site-donations"),
+    pastorName: document.getElementById("admin-pastor-name"),
+    pastorQuote: document.getElementById("admin-pastor-quote"),
+    donWave: document.getElementById("admin-don-wave"),
+    donOm: document.getElementById("admin-don-om"),
+    donMoov: document.getElementById("admin-don-moov"),
+    donIban: document.getElementById("admin-don-iban"),
+    contactAddress: document.getElementById("admin-contact-address"),
+    contactPhone: document.getElementById("admin-contact-phone"),
+    contactEmail: document.getElementById("admin-contact-email")
+  };
 
-    async function loadContent() {
-      saveStatus.textContent = "Chargement...";
-      const snap = await getDoc(siteDocRef);
-      if (snap.exists()) {
-        const data = snap.data();
-        heroTitleInput.value = data.heroTitle || "";
-        announcementInput.value = data.announcement || "";
-        scheduleInput.value = data.schedule || "";
-        donationsInput.value = data.donations || "";
-      }
-      saveStatus.textContent = "";
+  const pastorPhotoFileInput = document.getElementById("admin-pastor-photo-file");
+  let currentPastorPhotoUrl = "";
+
+  async function uploadToCloudinary(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      method: "POST",
+      body: formData
+    });
+
+    if (!res.ok) {
+      throw new Error("Échec de l'envoi de l'image vers Cloudinary");
     }
 
-    document.getElementById("btn-login").addEventListener("click", async () => {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      authStatus.textContent = "Connexion en cours...";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        authStatus.textContent = "";
-      } catch (err) {
-        authStatus.textContent = "Erreur de connexion : " + err.message;
-      }
-    });
+    const data = await res.json();
+    return data.secure_url;
+  }
 
-    document.getElementById("btn-logout").addEventListener("click", async () => {
-      await signOut(auth);
-    });
+  async function loadContent() {
+    saveStatus.textContent = "Chargement...";
+    const snap = await getDoc(siteDocRef);
+    if (snap.exists()) {
+      const data = snap.data();
+      Object.entries(fields).forEach(([key, input]) => {
+        if (input && data[key] !== undefined) {
+          input.value = data[key] || "";
+        }
+      });
+      currentPastorPhotoUrl = data.pastorPhotoUrl || "";
+    }
+    saveStatus.textContent = "";
+  }
 
-    document.getElementById("btn-save").addEventListener("click", async () => {
-      saveStatus.textContent = "Enregistrement...";
-      try {
-        await setDoc(siteDocRef, {
-          heroTitle: heroTitleInput.value,
-          announcement: announcementInput.value,
-          schedule: scheduleInput.value,
-          donations: donationsInput.value,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-        saveStatus.textContent = "Modifications enregistrées avec succès !";
-      } catch (err) {
-        saveStatus.textContent = "Erreur : " + err.message;
-      }
-    });
+  document.getElementById("btn-login").addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    authStatus.textContent = "Connexion en cours...";
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      authStatus.textContent = "";
+    } catch (err) {
+      authStatus.textContent = "Erreur de connexion : " + err.message;
+    }
+  });
 
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        loginBox.classList.add("hidden");
-        editorBox.classList.remove("hidden");
-        await loadContent();
-      } else {
-        editorBox.classList.add("hidden");
-        loginBox.classList.remove("hidden");
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+    await signOut(auth);
+  });
+
+  document.getElementById("btn-save").addEventListener("click", async () => {
+    saveStatus.textContent = "Enregistrement...";
+    try {
+      let photoUrl = currentPastorPhotoUrl;
+      const file = pastorPhotoFileInput?.files?.[0];
+      if (file) {
+        saveStatus.textContent = "Envoi de la photo sur Cloudinary...";
+        photoUrl = await uploadToCloudinary(file);
+        currentPastorPhotoUrl = photoUrl;
       }
-    });
-  </script>
+
+      saveStatus.textContent = "Enregistrement dans Firestore...";
+      const payload = {
+        updatedAt: new Date().toISOString()
+      };
+
+      Object.entries(fields).forEach(([key, input]) => {
+        if (input) {
+          payload[key] = input.value;
+        }
+      });
+
+      if (photoUrl) {
+        payload.pastorPhotoUrl = photoUrl;
+      }
+
+      await setDoc(siteDocRef, payload, { merge: true });
+      if (pastorPhotoFileInput) pastorPhotoFileInput.value = "";
+      saveStatus.textContent = "Modifications enregistrées avec succès !";
+    } catch (err) {
+      saveStatus.textContent = "Erreur : " + err.message;
+    }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      loginBox.classList.add("hidden");
+      editorBox.classList.remove("hidden");
+      await loadContent();
+    } else {
+      editorBox.classList.add("hidden");
+      loginBox.classList.remove("hidden");
+    }
+  });
+</script>
 </body>
 </html>
