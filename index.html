@@ -917,11 +917,15 @@ function nextService(){
   }
 
   var best=null;
-  list.forEach(function(s){
-    var d=computeOccurrenceForSlot(s,now);
-    if(!d)return;
-    if(!best||d<best.date)best={s:s,date:d};
+ var best = null;
+if (Array.isArray(list)) {
+  list.forEach(function(s) {
+    var d = computeOccurrenceForSlot(s, now);
+    if (!d) return;
+    if (!best || d < best.date) best = { s: s, date: d };
   });
+}
+return best || { s: DEF.schedule[0], date: computeOccurrenceForSlot(DEF.schedule[0], now) };
   return best||{s:DEF.schedule[0],date:computeOccurrenceForSlot(DEF.schedule[0],now)};
 }
 function updateNext(){
@@ -1177,8 +1181,7 @@ $('#burger').addEventListener('click',function(){var o=$('#nav').classList.toggl
 $('#nav').addEventListener('click',function(e){if(e.target.closest('a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
 
 /* ---- Rendu global & hooks Firebase ---- */
-function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k]})}
-function renderAll(){applyThemeAndBrand();renderPastors();renderDonations();renderSchedule();renderMedias();renderQuiz();renderAnnouncements();applyTexts()}
+function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k];});}function renderAll(){applyThemeAndBrand();renderPastors();renderDonations();renderSchedule();renderMedias();renderQuiz();renderAnnouncements();applyTexts()}
 window.COE=window.COE||{};
 COE.toast=toast;
 COE.setEdit=function(on){setEdit(!!on)};
