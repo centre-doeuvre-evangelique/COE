@@ -11,11 +11,10 @@
       --ink-dark: #0f172a;
       --ink-light: #f8fafc;
       --gold: #eab308;
+      --header-h: 96px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -26,31 +25,26 @@
       scroll-behavior: smooth;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+
+    section, footer { scroll-margin-top: calc(var(--header-h) + 8px); }
 
     .coe-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 24px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .coe-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .coe-brand { display: flex; align-items: center; gap: 12px; }
 
     .coe-logo-cross-box {
       width: 44px;
@@ -66,37 +60,43 @@
       flex-shrink: 0;
     }
 
-    .coe-brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
+    .coe-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .coe-brand-title { font-size: 17px; font-weight: 800; }
+    .coe-brand-sub { font-size: 10px; letter-spacing: 0.18em; color: #fbbf24; font-weight: 700; }
 
-    .coe-brand-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .coe-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .coe-brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: #fbbf24;
+    .coe-nav-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.18s ease;
     }
 
-    .coe-nav {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 13.5px;
-      font-weight: 600;
+    .coe-nav-btn:hover {
+      background: rgba(234, 179, 8, 0.22);
+      border-color: #eab308;
+      transform: translateY(-1px);
+    }
+
+    .coe-nav-btn.is-active {
+      background: rgba(234, 179, 8, 0.28);
+      border-color: #eab308;
+      color: #fde68a;
     }
 
     .coe-btn-gold {
       background: #eab308;
       color: #0f172a;
-      font-weight: 700;
+      font-weight: 800;
       padding: 10px 18px;
       border-radius: 999px;
       border: none;
@@ -104,6 +104,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-size: 13.5px;
     }
 
     .coe-btn-ghost {
@@ -112,15 +113,16 @@
       font-weight: 700;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-size: 13.5px;
     }
 
     .coe-hero {
-      min-height: 72vh;
+      min-height: 68vh;
       padding: 64px 24px;
       display: flex;
       align-items: center;
@@ -128,11 +130,7 @@
                   linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
     }
 
-    .coe-container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-    }
+    .coe-container { width: 100%; max-width: 1160px; margin: 0 auto; }
 
     .coe-pill {
       display: inline-flex;
@@ -153,10 +151,7 @@
       max-width: 780px;
     }
 
-    .coe-hero h1 em {
-      color: #fbbf24;
-      font-style: italic;
-    }
+    .coe-hero h1 em { color: #fbbf24; font-style: italic; }
 
     .coe-hero p {
       font-size: 17px;
@@ -166,10 +161,18 @@
       margin: 0 0 28px;
     }
 
-    .coe-hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+    .coe-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .coe-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .coe-nav::-webkit-scrollbar { display: none; }
+      .coe-nav-btn { white-space: nowrap; }
     }
   </style>
 </head>
@@ -184,17 +187,18 @@
     </div>
 
     <nav class="coe-nav" aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a>
-      <a href="#apropos">À propos</a>
-      <a href="#priere-bible">Prières & Bible</a>
-      <a href="#quiz-biblique">Quiz & Boosters</a>
-      <a href="#predications">Prédications</a>
-      <a href="#evenements">Événements</a>
-      <a href="#dons">Dons</a>
-      <a href="#contact">Contact</a>
+      <button type="button" class="coe-nav-btn" data-go="#accueil">🏠 Accueil</button>
+      <button type="button" class="coe-nav-btn" data-go="#apropos">⛪ À propos</button>
+      <button type="button" class="coe-nav-btn" data-go="#espace-priere">🙏 Prières</button>
+      <button type="button" class="coe-nav-btn" data-go="#espace-bible">📖 Bible</button>
+      <button type="button" class="coe-nav-btn" data-go="#espace-jeux">🎮 Espace Jeux</button>
+      <button type="button" class="coe-nav-btn" data-go="#predications">🎧 Prédications</button>
+      <button type="button" class="coe-nav-btn" data-go="#evenements">📅 Événements</button>
+      <button type="button" class="coe-nav-btn" data-go="#espace-dons">💛 Espace Dons</button>
+      <button type="button" class="coe-nav-btn" data-go="#contact">📞 Contact</button>
     </nav>
 
-    <a href="#contact" class="coe-btn-gold" id="site-cta-visit">Planifier une visite →</a>
+    <button type="button" class="coe-btn-gold" id="site-cta-visit" data-go="#horaires">Planifier une visite →</button>
   </header>
 
   <section class="coe-hero" id="accueil">
@@ -210,10 +214,15 @@
         Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole de Dieu transforme les cœurs et restaure les familles.
       </p>
       <div class="coe-hero-actions">
-        <a href="#dons" class="coe-btn-gold">Offrandes & Dîmes</a>
-        <a href="#contact" class="coe-btn-ghost">Contact & Prière</a>
+        <button type="button" class="coe-btn-gold" data-go="#espace-dons">💛 Offrandes & Dîmes</button>
+        <button type="button" class="coe-btn-ghost" data-go="#contact">📞 Contact & Prière</button>
+        <button type="button" class="coe-btn-ghost" data-go="#espace-jeux">🎮 Espace Jeux</button>
+        <button type="button" class="coe-btn-ghost" data-go="#espace-bible">📖 Bible</button>
       </div>
-      <section id="apropos" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;">
+    </div>
+  </section>
+
+  <section id="apropos" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;">
     <div class="coe-container">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:start;">
         <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;box-shadow:0 12px 30px rgba(15,23,42,0.06);">
@@ -267,35 +276,49 @@
     </div>
   </section>
 
-  <section id="priere-bible" style="background:#0f172a;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;">
+  <!-- ESPACE PRIÈRE QUOTIDIENNE -->
+  <section id="espace-priere" style="background:#0f172a;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="coe-container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">ESPACE PRIÈRE</div>
+          <h2 style="margin:4px 0 0;font-size:28px;">Générateur de Prière Quotidienne</h2>
+        </div>
+        <button type="button" class="coe-nav-btn" data-go="#espace-bible">Aller à l'Espace Bible →</button>
+      </div>
+
       <div style="background:#1e293b;border:1px solid #334155;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">PRIÈRE DU JOUR</div>
-        <h2 style="margin:0;font-size:24px;">Générateur de Prière Quotidienne</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select id="prayer-theme-select" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:8px 12px;font-size:13px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="prayer-theme-select" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:9px 12px;font-size:13.5px;">
             <option value="foi">Foi & Courage</option>
             <option value="famille">Paix & Famille</option>
             <option value="louange">Gratitude & Louange</option>
             <option value="esperance">Espérance & Renouveau</option>
           </select>
-          <button id="btn-generate-prayer" type="button" class="coe-btn-gold" style="padding:8px 14px;font-size:13px;">
-            🙏 Générer une prière
-          </button>
-          <button id="btn-copy-prayer" type="button" class="coe-btn-ghost" style="padding:8px 12px;font-size:13px;">
-            Copier
-          </button>
+          <button id="btn-generate-prayer" type="button" class="coe-btn-gold">🙏 Nouvelle prière</button>
+          <button id="btn-copy-prayer" type="button" class="coe-btn-ghost">📋 Copier la prière</button>
         </div>
-        <blockquote id="daily-prayer-output" style="margin:0;background:#0b1120;border-left:4px solid #eab308;border-radius:12px;padding:16px;line-height:1.65;color:#e2e8f0;font-size:15px;">
+        <blockquote id="daily-prayer-output" style="margin:0;background:#0b1120;border-left:4px solid #eab308;border-radius:12px;padding:18px;line-height:1.65;color:#e2e8f0;font-size:15.5px;">
           Seigneur, affermis nos pas aujourd'hui, garde nos cœurs dans la paix et donne-nous la sagesse pour refléter Ton amour autour de nous. Amen.
         </blockquote>
       </div>
+    </div>
+  </section>
+
+  <!-- ESPACE BIBLE -->
+  <section id="espace-bible" style="background:#111827;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="coe-container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#38bdf8;">ESPACE BIBLE</div>
+          <h2 style="margin:4px 0 0;font-size:28px;">Exploration & Repères Bibliques</h2>
+        </div>
+        <button type="button" class="coe-nav-btn" data-go="#espace-jeux">Aller à l'Espace Jeux →</button>
+      </div>
 
       <div style="background:#1e293b;border:1px solid #334155;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#38bdf8;">PAROLE DE DIEU</div>
-        <h2 style="margin:0;font-size:24px;">Bible & Repères Bibliques</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select id="bible-book-select" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:8px 12px;font-size:13px;">
+          <select id="bible-book-select" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:9px 12px;font-size:13.5px;">
             <option value="all">Tous les livres</option>
             <option value="Genèse">Genèse</option>
             <option value="Psaumes">Psaumes</option>
@@ -307,19 +330,22 @@
             id="bible-search-input"
             type="text"
             placeholder="Rechercher un thème (paix, sagesse, grâce...)"
-            style="flex:1;min-width:180px;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:8px 12px;font-size:13px;"
+            style="flex:1;min-width:200px;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:9px 12px;font-size:13.5px;"
           />
+          <button id="btn-bible-reset" type="button" class="coe-btn-ghost">Réinitialiser</button>
         </div>
-        <div id="bible-passages-list" style="display:flex;flex-direction:column;gap:10px;max-height:240px;overflow-y:auto;"></div>
+        <div id="bible-passages-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;max-height:320px;overflow-y:auto;"></div>
       </div>
     </div>
   </section>
-      <section id="quiz-biblique" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
+
+  <!-- ESPACE JEUX -->
+  <section id="espace-jeux" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
     <div class="coe-container">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
         <div>
           <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:6px;">
-            DÉFI COMMUNAUTAIRE
+            ESPACE JEUX
           </div>
           <h2 style="margin:0;font-size:clamp(1.9rem,3.6vw,2.75rem);">Quiz Biblique & Boosters</h2>
         </div>
@@ -331,6 +357,9 @@
           <span style="background:#fef3c7;color:#92400e;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;">
             Série : <span id="quiz-streak-val">0</span>
           </span>
+          <button type="button" class="coe-nav-btn" style="background:#0f172a;color:#fff;" data-go="#predications">
+            Aller aux Prédications →
+          </button>
         </div>
       </div>
 
@@ -356,31 +385,31 @@
           <div id="quiz-options-list" style="display:flex;flex-direction:column;gap:8px;"></div>
           <div id="quiz-feedback" style="font-size:13px;font-weight:700;min-height:18px;color:#0f766e;"></div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap;">
             <button id="btn-quiz-next" type="button" class="coe-btn-gold" style="padding:9px 16px;font-size:13px;">
               Question suivante →
             </button>
             <button id="btn-quiz-reset" type="button" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">
-              Réinitialiser boosters
+              Réinitialiser partie & boosters
             </button>
           </div>
         </div>
 
         <div style="background:#0f172a;color:#f8fafc;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">MODE DÉFI ENTRE UTILISATEURS</div>
-          <h3 style="margin:0;font-size:22px;">Enregistrer un score de joueur</h3>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">DÉFI ENTRE JOUEURS</div>
+          <h3 style="margin:0;font-size:22px;">Tableau des scores</h3>
           <p style="margin:0;font-size:13.5px;color:#cbd5e1;line-height:1.55;">
-            Joue à tour de rôle avec un ami ou un membre de la communauté et enregistre votre score pour comparer vos performances.
+            Joue à tour de rôle avec un autre joueur et enregistre ton score dans le classement.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input
               id="quiz-player-name"
               type="text"
-              placeholder="Prénom ou pseudo du joueur"
+              placeholder="Nom ou pseudo du joueur"
               style="flex:1;min-width:160px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px;padding:8px 12px;font-size:13px;"
             />
             <button id="btn-save-player-score" type="button" class="coe-btn-gold" style="padding:8px 14px;font-size:13px;">
-              Ajouter au tableau
+              Enregistrer score
             </button>
           </div>
           <div id="quiz-leaderboard" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
@@ -388,7 +417,9 @@
       </div>
     </div>
   </section>
-      <section id="predications" style="background:#f8fafc;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
+
+  <!-- PRÉDICATIONS -->
+  <section id="predications" style="background:#f8fafc;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
     <div class="coe-container">
       <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:8px;">
         NOURRITURE SPIRITUELLE
@@ -435,6 +466,7 @@
     </div>
   </section>
 
+  <!-- ÉVÉNEMENTS -->
   <section id="evenements" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
     <div class="coe-container">
       <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:8px;">
@@ -500,22 +532,29 @@
     </div>
   </section>
 
-  <section id="dons" style="background:#0f172a;color:#f8fafc;padding:64px 24px;">
+  <!-- ESPACE DONS -->
+  <section id="espace-dons" style="background:#0f172a;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
     <div class="coe-container">
-      <h2 style="margin:0 0 12px;font-size:28px;">Soutenir l'Œuvre & Dons</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">ESPACE DONS</div>
+          <h2 style="margin:4px 0 0;font-size:28px;">Offrandes, Dîmes & Soutien</h2>
+        </div>
+        <button type="button" class="coe-nav-btn" data-go="#contact">Aller à Contact →</button>
+      </div>
       <p id="site-donations" style="margin:0 0 24px;color:#cbd5e1;line-height:1.6;">
         Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-        <div style="background:#1e293b;border-radius:16px;padding:18px;">
+        <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
           <strong style="color:#fbbf24;">Wave</strong>
           <p id="site-don-wave" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 01</p>
         </div>
-        <div style="background:#1e293b;border-radius:16px;padding:18px;">
+        <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
           <strong style="color:#fbbf24;">Orange Money</strong>
           <p id="site-don-om" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 02</p>
         </div>
-        <div style="background:#1e293b;border-radius:16px;padding:18px;">
+        <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
           <strong style="color:#fbbf24;">Moov Money</strong>
           <p id="site-don-moov" style="margin:6px 0 0;color:#e2e8f0;">+225 01 00 00 00 03</p>
         </div>
@@ -523,23 +562,115 @@
     </div>
   </section>
 
-  <footer id="contact" style="background:#070d19;color:#cbd5e1;padding:48px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
-      <div>
-        <strong style="color:#f8fafc;">Adresse</strong>
-        <p id="site-contact-address" style="margin:6px 0 0;">Abidjan, Côte d'Ivoire — Centre Œuvre Évangélique</p>
+  <!-- ESPACE CONTACT & PRIÈRE -->
+  <footer id="contact" style="background:#070d19;color:#cbd5e1;padding:56px 24px;border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="coe-container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+        <div>
+          <strong style="color:#f8fafc;">Adresse</strong>
+          <p id="site-contact-address" style="margin:6px 0 0;">Abidjan, Côte d'Ivoire — Centre Œuvre Évangélique</p>
+        </div>
+        <div>
+          <strong style="color:#f8fafc;">Téléphone</strong>
+          <p id="site-contact-phone" style="margin:6px 0 0;">+225 27 00 00 00 00</p>
+        </div>
+        <div>
+          <strong style="color:#f8fafc;">Email</strong>
+          <p id="site-contact-email" style="margin:6px 0 0;">contact@centre-oeuvre-evangelique.org</p>
+        </div>
       </div>
-      <div>
-        <strong style="color:#f8fafc;">Téléphone</strong>
-        <p id="site-contact-phone" style="margin:6px 0 0;">+225 27 00 00 00 00</p>
+
+      <div id="priere-requete" style="margin-top:36px;background:#0f172a;border:1px solid #334155;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;">
+        <h3 style="margin:0;font-size:22px;color:#f8fafc;">🙏 Besoin de prière ?</h3>
+        <p style="margin:0;color:#94a3b8;line-height:1.6;">
+          Confie-nous ton sujet de prière. Notre équipe d'intercession portera ta demande devant Dieu.
+        </p>
+        <input id="req-name" type="text" placeholder="Ton prénom (facultatif)"
+          style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;font-size:14px;" />
+        <textarea id="req-msg" rows="3" placeholder="Ton sujet de prière..."
+          style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;font-size:14px;"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-req-wa" type="button" class="coe-btn-gold">💬 Envoyer par WhatsApp</button>
+          <button id="btn-req-mail" type="button" class="coe-btn-ghost">✉️ Envoyer par e-mail</button>
+        </div>
       </div>
-      <div>
-        <strong style="color:#f8fafc;">Email</strong>
-        <p id="site-contact-email" style="margin:6px 0 0;">contact@centre-oeuvre-evangelique.org</p>
-      </div>
+
+      <p style="margin:28px 0 0;font-size:12.5px;color:#64748b;text-align:center;">
+        © Centre Œuvre Évangélique — « Allez, faites de toutes les nations des disciples. » (Matthieu 28:19)
+      </p>
     </div>
   </footer>
-      <script type="module">
+
+  <!-- NAVIGATION + DEMANDE DE PRIÈRE (indépendant de Firebase) -->
+  <script>
+  (function () {
+    var header = document.getElementById("site-header");
+    function setHeaderH() {
+      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    }
+    setHeaderH();
+    window.addEventListener("resize", setHeaderH);
+
+    function go(sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", sel);
+    }
+
+    document.addEventListener("click", function (e) {
+      if (window.__coeEditing) return;
+      var t = e.target.closest("[data-go]");
+      if (t) {
+        e.preventDefault();
+        go(t.getAttribute("data-go"));
+      }
+    });
+
+    // Surligne le bouton de la section visible
+    var ids = ["accueil","apropos","espace-priere","espace-bible","espace-jeux","predications","evenements","espace-dons","contact"];
+    var navBtns = document.querySelectorAll(".coe-nav [data-go]");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          navBtns.forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-go") === "#" + en.target.id);
+          });
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      ids.forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) io.observe(s);
+      });
+    }
+
+    // Demande de prière (WhatsApp / e-mail)
+    var WHATSAPP = "2250700000000";                       // ← remplace par le numéro de l'église
+    var EMAIL = "contact@centre-oeuvre-evangelique.org";  // ← remplace si besoin
+    function buildMsg() {
+      var n = (document.getElementById("req-name").value || "").trim() || "Anonyme";
+      var m = (document.getElementById("req-msg").value || "").trim();
+      return m ? "Demande de prière de " + n + " :\n" + m : "";
+    }
+    var wa = document.getElementById("btn-req-wa");
+    var ml = document.getElementById("btn-req-mail");
+    if (wa) wa.addEventListener("click", function () {
+      if (window.__coeEditing) return;
+      var msg = buildMsg();
+      if (!msg) return alert("Écris ta demande de prière.");
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+    });
+    if (ml) ml.addEventListener("click", function () {
+      if (window.__coeEditing) return;
+      var msg = buildMsg();
+      if (!msg) return alert("Écris ta demande de prière.");
+      location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Demande de prière") + "&body=" + encodeURIComponent(msg);
+    });
+  })();
+  </script>
+
+  <script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -566,137 +697,7 @@
     document.getElementById(id)?.remove();
   });
 
-  // 1. Garantit que la section #dons existe et est visible
-  function ensureDonationsSection() {
-    let donsEl = document.getElementById("dons");
-    if (!donsEl) {
-      donsEl = document.createElement("section");
-      donsEl.id = "dons";
-      donsEl.style.cssText =
-        "background:#0f172a;color:#f8fafc;padding:64px 24px;scroll-margin-top:95px;display:block;visibility:visible;opacity:1;";
-      donsEl.innerHTML = `
-        <div style="max-width:1160px;margin:0 auto;">
-          <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;margin-bottom:6px;">SOUTIEN & GÉNÉROSITÉ</div>
-          <h2 style="margin:0 0 12px;font-size:28px;color:#f8fafc;">Soutenir l'Œuvre & Dons</h2>
-          <p id="site-donations" style="margin:0 0 24px;color:#cbd5e1;line-height:1.6;">
-            Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.
-          </p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-            <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
-              <strong style="color:#fbbf24;">Wave</strong>
-              <p id="site-don-wave" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 01</p>
-            </div>
-            <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
-              <strong style="color:#fbbf24;">Orange Money</strong>
-              <p id="site-don-om" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 02</p>
-            </div>
-            <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
-              <strong style="color:#fbbf24;">Moov Money</strong>
-              <p id="site-don-moov" style="margin:6px 0 0;color:#e2e8f0;">+225 01 00 00 00 03</p>
-            </div>
-          </div>
-        </div>
-      `;
-      const footer = document.querySelector("footer") || document.getElementById("contact");
-      if (footer && footer.parentNode) {
-        footer.parentNode.insertBefore(donsEl, footer);
-      } else {
-        document.body.appendChild(donsEl);
-      }
-    } else {
-      donsEl.style.display = "block";
-      donsEl.style.visibility = "visible";
-      donsEl.style.opacity = "1";
-      donsEl.style.scrollMarginTop = "95px";
-    }
-    return donsEl;
-  }
-
-  // 2. Descend le bloc blanc qui suit les boutons Offrandes & Dîmes / Contact & Prière
-  let whiteCardOffset = 28;
-  function findWhiteCardBelowButtons() {
-    const btnOffrandes = Array.from(document.querySelectorAll("a, button")).find((el) =>
-      (el.textContent || "").toLowerCase().includes("offrandes")
-    );
-    if (btnOffrandes) {
-      const parentSec = btnOffrandes.closest("section, div");
-      if (parentSec && parentSec.nextElementSibling) {
-        return parentSec.nextElementSibling;
-      }
-      const whiteBox = Array.from(document.querySelectorAll("div, section")).find((el) => {
-        const bg = getComputedStyle(el).backgroundColor;
-        const rect = el.getBoundingClientRect();
-        const btnRect = btnOffrandes.getBoundingClientRect();
-        return (
-          (bg === "rgb(255, 255, 255)" || bg === "rgb(253, 251, 247)") &&
-          rect.top >= btnRect.bottom - 30 &&
-          rect.width > 240
-        );
-      });
-      if (whiteBox) return whiteBox;
-    }
-    return document.getElementById("apropos") || null;
-  }
-
-  function applyWhiteCardSpacing(pxVal) {
-    whiteCardOffset = Number(pxVal) || 28;
-    const target = findWhiteCardBelowButtons();
-    if (target) {
-      target.style.marginTop = `${whiteCardOffset}px`;
-    }
-  }
-
-  // 3. Navigation fluide vers les ancres (#dons, #contact, #horaires...)
-  document.addEventListener("click", (e) => {
-    if (isEditing) return;
-    const link = e.target.closest("a[href^='#']");
-    if (!link) return;
-    const hash = link.getAttribute("href");
-    if (!hash || hash === "#") return;
-    if (hash === "#dons") ensureDonationsSection();
-    const target = document.querySelector(hash);
-    if (target) {
-      e.preventDefault();
-      target.style.scrollMarginTop = "95px";
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", hash);
-    }
-  });
-
-  // 4. Redirection intelligente des boutons "Offrandes & Dîmes" et "Contact & Prière"
-  document.addEventListener("click", (e) => {
-    if (isEditing) return;
-    const clickedEl = e.target.closest("a, button");
-    if (!clickedEl) return;
-
-    const label = (clickedEl.textContent || "").toLowerCase();
-
-    if (label.includes("offrandes") || label.includes("dîmes") || label.includes("dimes") || label.includes("don")) {
-      e.preventDefault();
-      const donsTarget = ensureDonationsSection();
-      donsTarget.style.scrollMarginTop = "95px";
-      donsTarget.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", "#dons");
-      return;
-    }
-
-    if (label.includes("contact") || label.includes("prière") || label.includes("priere")) {
-      const href = clickedEl.getAttribute("href");
-      if (!href || href === "#" || !document.querySelector(href)) {
-        e.preventDefault();
-        const contactTarget =
-          document.getElementById("contact") ||
-          document.getElementById("priere-bible") ||
-          document.querySelector("footer");
-        if (contactTarget) {
-          contactTarget.style.scrollMarginTop = "95px";
-          contactTarget.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-    }
-  });
-
-  // --- GÉNÉRATEUR DE PRIÈRE QUOTIDIENNE ---
+  // --- ESPACE PRIÈRE QUOTIDIENNE ---
   const PRAYERS_BY_THEME = {
     foi: [
       "Père céleste, ravive la flamme de ma foi aujourd'hui et aide-moi à avancer avec assurance même lorsque le chemin semble étroit. Amen.",
@@ -720,24 +721,24 @@
   const prayerOutput = document.getElementById("daily-prayer-output");
 
   document.getElementById("btn-generate-prayer")?.addEventListener("click", () => {
+    if (isEditing) return;
     const theme = prayerSelect?.value || "foi";
     const list = PRAYERS_BY_THEME[theme] || PRAYERS_BY_THEME.foi;
     const current = prayerOutput?.textContent?.trim() || "";
     const candidates = list.filter((p) => p !== current);
     const pool = candidates.length ? candidates : list;
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
-    if (prayerOutput) prayerOutput.textContent = chosen;
+    if (prayerOutput) prayerOutput.textContent = pool[Math.floor(Math.random() * pool.length)];
   });
 
   document.getElementById("btn-copy-prayer")?.addEventListener("click", async () => {
-    if (!prayerOutput?.textContent) return;
+    if (isEditing || !prayerOutput?.textContent) return;
     try {
       await navigator.clipboard.writeText(prayerOutput.textContent.trim());
       if (liveStatus) liveStatus.textContent = "Prière copiée !";
     } catch (_) {}
   });
 
-  // --- BIBLE INTERACTIVE ---
+  // --- ESPACE BIBLE ---
   const BIBLE_ENTRIES = [
     { book: "Genèse", ref: "Genèse 12", topic: "Appel & Promesse", summary: "Dieu invite Abram à partir vers un pays qu'Il lui montrera et lui promet une descendance et une bénédiction." },
     { book: "Psaumes", ref: "Psaume 23", topic: "Berger & Paix", summary: "L'image du berger qui conduit, apaise et restaure l'âme, offrant sécurité même dans les passages sombres." },
@@ -773,12 +774,12 @@
     bibleListEl.innerHTML = filtered
       .map(
         (item) => `
-        <div style="background:#0b1120;border:1px solid #334155;border-radius:12px;padding:12px;">
-          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
-            <strong style="color:#fbbf24;font-size:13px;">${item.ref}</strong>
+        <div style="background:#0b1120;border:1px solid #334155;border-radius:12px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <strong style="color:#fbbf24;font-size:13.5px;">${item.ref}</strong>
             <span style="font-size:11px;color:#38bdf8;font-weight:700;">${item.topic}</span>
           </div>
-          <p style="margin:0;font-size:13px;color:#cbd5e1;line-height:1.5;">${item.summary}</p>
+          <p style="margin:0;font-size:13px;color:#cbd5e1;line-height:1.55;">${item.summary}</p>
         </div>
       `
       )
@@ -787,9 +788,14 @@
 
   bibleBookSelect?.addEventListener("change", renderBibleEntries);
   bibleSearchInput?.addEventListener("input", renderBibleEntries);
+  document.getElementById("btn-bible-reset")?.addEventListener("click", () => {
+    if (bibleBookSelect) bibleBookSelect.value = "all";
+    if (bibleSearchInput) bibleSearchInput.value = "";
+    renderBibleEntries();
+  });
   renderBibleEntries();
 
-  // --- QUIZ BIBLIQUE AVEC BOOSTERS & TABLEAU DES JOUEURS ---
+  // --- ESPACE JEUX (QUIZ BIBLIQUE + BOOSTERS + TABLEAU DES JOUEURS) ---
   const QUIZ_QUESTIONS = [
     {
       q: "Quel personnage biblique a construit une arche pour traverser le déluge ?",
@@ -823,7 +829,12 @@
   let quizAnswered = false;
   let boosters = { b5050: 2, hint: 2, double: 2 };
   let doubleActive = false;
-  let leaderboard = JSON.parse(localStorage.getItem("coe_quiz_scores") || "[]");
+  let leaderboard = [];
+  try {
+    leaderboard = JSON.parse(localStorage.getItem("coe_quiz_scores") || "[]");
+  } catch (_) {
+    leaderboard = [];
+  }
 
   const quizCounterEl = document.getElementById("quiz-question-counter");
   const quizQuestionEl = document.getElementById("quiz-question-text");
@@ -856,7 +867,7 @@
       .map(
         (row, i) => `
         <div style="display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px 12px;border-radius:10px;font-size:13px;">
-          <span><strong>#${i + 1}</strong> ${row.name}</span>
+          <span><strong>#${i + 1}</strong> ${String(row.name).replace(/</g, "&lt;")}</span>
           <span style="color:#fbbf24;font-weight:700;">${row.score} pts</span>
         </div>
       `
@@ -978,7 +989,9 @@
     const nameInput = document.getElementById("quiz-player-name");
     const playerName = (nameInput?.value || "").trim() || "Joueur";
     leaderboard.push({ name: playerName, score: quizScore });
-    localStorage.setItem("coe_quiz_scores", JSON.stringify(leaderboard));
+    try {
+      localStorage.setItem("coe_quiz_scores", JSON.stringify(leaderboard));
+    } catch (_) {}
     if (nameInput) nameInput.value = "";
     renderLeaderboard();
   });
@@ -1102,14 +1115,13 @@
       <input id="live-text-color" type="color" value="#ffffff" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
     </label>
     <label id="bg-color-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
-      <span>Fond section</span>
+      <span>Bloc</span>
       <input id="live-bg-color" type="color" value="#1e293b" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
     </label>
     <label id="page-bg-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
       <span>Fond page</span>
       <input id="live-page-bg-color" type="color" value="#0b1120" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
     </label>
-    <button id="btn-push-white" type="button" style="display:none;background:#fde047;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Descendre bloc +</button>
     <button id="btn-page-bg-img" type="button" style="display:none;background:#475569;color:#f8fafc;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Img fond</button>
     <button id="btn-change-logo" type="button" style="display:none;background:#a78bfa;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Logo</button>
     <button id="btn-add-event" type="button" style="display:none;background:#c084fc;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Événement</button>
@@ -1147,7 +1159,6 @@
 
   const btnToggleEdit = document.getElementById("btn-toggle-edit");
   const btnLiveSave = document.getElementById("btn-live-save");
-  const btnPushWhite = document.getElementById("btn-push-white");
   const btnAddEvent = document.getElementById("btn-add-event");
   const btnAddSermon = document.getElementById("btn-add-sermon");
   const btnAddPastor = document.getElementById("btn-add-pastor");
@@ -1438,11 +1449,7 @@
   }
 
   function applySavedVisuals(data) {
-    ensureDonationsSection();
-    if (!data) {
-      applyWhiteCardSpacing(whiteCardOffset);
-      return;
-    }
+    if (!data) return;
     const { textEls, bgEls, imgEls } = ensureKeys();
 
     if (data.pageBgColor || data.pageBgImage) {
@@ -1475,14 +1482,6 @@
         if (url) img.src = url;
       });
     }
-    if (typeof data.whiteCardOffset === "number") {
-      applyWhiteCardSpacing(data.whiteCardOffset);
-    } else {
-      applyWhiteCardSpacing(whiteCardOffset);
-    }
-
-    ensureDonationsSection();
-
     if (Array.isArray(data.sermons)) renderCustomSermons(data.sermons);
     if (Array.isArray(data.events)) renderCustomEvents(data.events);
     if (Array.isArray(data.pastors)) renderCustomPastors(data.pastors);
@@ -1504,16 +1503,9 @@
 
   function setEditMode(active) {
     isEditing = active;
+    window.__coeEditing = active;
     btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
-    [
-      btnLiveSave,
-      btnPushWhite,
-      btnAddEvent,
-      btnAddSermon,
-      btnAddPastor,
-      btnChangeLogo,
-      btnPageBgImg
-    ].forEach((b) => {
+    [btnLiveSave, btnAddEvent, btnAddSermon, btnAddPastor, btnChangeLogo, btnPageBgImg].forEach((b) => {
       b.style.display = active ? "inline-block" : "none";
     });
     [textColorWrap, bgColorWrap, pageBgWrap].forEach((w) => {
@@ -1546,7 +1538,6 @@
         ? () => {
             activeBgEl = sec;
             bgColorPicker.value = rgbToHex(getComputedStyle(sec).backgroundColor);
-            liveStatus.textContent = "Section sélectionnée : change 'Fond section'";
           }
         : null;
     });
@@ -1594,11 +1585,6 @@
       : "";
   }
 
-  btnPushWhite.addEventListener("click", () => {
-    applyWhiteCardSpacing(whiteCardOffset + 24);
-    markDirty(`Bloc blanc descendu (${whiteCardOffset}px), clique Enregistrer`);
-  });
-
   textColorPicker.addEventListener("input", () => {
     if (isEditing && activeTextEl) {
       activeTextEl.style.color = textColorPicker.value;
@@ -1607,13 +1593,9 @@
   });
 
   bgColorPicker.addEventListener("input", () => {
-    if (!isEditing) return;
-    if (activeBgEl) {
+    if (isEditing && activeBgEl) {
       activeBgEl.style.backgroundColor = bgColorPicker.value;
-      markDirty("Fond de section modifié, clique Enregistrer");
-    } else {
-      applyPageBackground(bgColorPicker.value, customPageBgImage);
-      markDirty("Fond arrière modifié, clique Enregistrer");
+      markDirty();
     }
   });
 
@@ -1855,7 +1837,6 @@
       textColors,
       bgColors,
       images,
-      whiteCardOffset,
       pageBgColor: customPageBgColor || pageBgColorPicker.value,
       pageBgImage: customPageBgImage || "",
       sermons: customSermons,
@@ -1875,9 +1856,6 @@
     }
   });
 
-  ensureDonationsSection();
-  applyWhiteCardSpacing(whiteCardOffset);
-
   onAuthStateChanged(auth, async (user) => {
     bar.style.display = user ? "flex" : "none";
     if (!user && isEditing) setEditMode(false);
@@ -1889,8 +1867,6 @@
       }
     } catch (_) {}
   });
-</script>
+  </script>
 </body>
 </html>
-    </div>
-  </section>
