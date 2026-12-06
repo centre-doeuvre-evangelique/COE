@@ -5,9 +5,11 @@
 <meta charset="UTF-8">
  <script>
   document.documentElement.classList.add('coe-hydrating');
-  setTimeout(function () {
+  // Safety timeout: force reveal after 8s even if Firebase is slow/unreachable
+  window.__coeHydrateTimer = setTimeout(function () {
     document.documentElement.classList.remove('coe-hydrating');
-  }, 600);
+    window.__coeHydrateForced = true;
+  }, 8000);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
@@ -21,8 +23,20 @@
   opacity: 0;
 }
 body {
-  transition: opacity 0.14s ease;
+  transition: opacity 0.35s ease;
 }
+/* Loader pendant l'hydratation */
+#coe-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b1120;color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .3s ease}
+#coe-loader.hide{opacity:0;pointer-events:none}
+#coe-loader .spin{width:52px;height:52px;border-radius:50%;border:4px solid rgba(234,179,8,.2);border-top-color:#eab308;animation:coe-spin .9s linear infinite}
+#coe-loader .lbl{font-size:14px;letter-spacing:.08em;color:#cbd5e1}
+#coe-loader .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#coe-loader .brand .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+#coe-loader .brand b{font-size:18px}
+#coe-loader .brand small{display:block;font-size:10px;letter-spacing:.18em;color:#eab308;font-weight:700}
+@keyframes coe-spin{to{transform:rotate(360deg)}}
+html.coe-hydrating #coe-loader{display:flex}
+html:not(.coe-hydrating) #coe-loader{display:none}
 :root{--night:#0b1120;--night2:#111827;--card:#1e293b;--cream:#fdfbf7;--soft:#f8fafc;--ink:#0f172a;--muted:#475569;--gold:#eab308;--line:#e2e8f0;--hh:68px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 8px)}
@@ -33,7 +47,6 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.15}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#0f172a;padding:8px 14px;border-radius:8px;z-index:2000;font-weight:700}.skip:focus{left:8px}
 .wrap{max-width:1160px;margin:0 auto}
-/* En-tête */
 .hd{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .hd.sc{box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
@@ -50,12 +63,10 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.15}
  .nav.open{display:flex}.nav a{padding:12px 14px;font-size:15px;border-radius:12px}
  .hd{justify-content:space-between}
 }
-/* Boutons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:700 14px/1.2 inherit;border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .15s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
 .b-gold{background:var(--gold);color:#0f172a}.b-ghost{background:rgba(255,255,255,.08);color:#f8fafc;border-color:rgba(255,255,255,.22)}
 .b-dark{background:#0f172a;color:#fff}.sm{font-size:12.5px;padding:8px 14px}
-/* Sections */
 .sec{padding:84px 24px}
 .dark{background:var(--night);color:#f8fafc}.dark2{background:var(--night2);color:#f8fafc;border-top:1px solid rgba(255,255,255,.07)}
 .light{background:var(--cream);color:var(--ink);border-top:1px solid var(--line)}.soft{background:var(--soft);color:var(--ink);border-top:1px solid var(--line)}
@@ -78,14 +89,12 @@ h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
 .badge{background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
 .meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#334155;margin-top:auto}
 blockquote{margin:0}
-/* Accueil */
 .hero{min-height:78vh;padding:72px 24px;display:flex;align-items:center;background:radial-gradient(circle at top right,rgba(234,179,8,.16),transparent 45%),linear-gradient(180deg,#0f172a,#1e293b);background-size:cover;background-position:center}
 .pill{display:inline-flex;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#e2e8f0;font-size:13px;margin-bottom:22px}
 .hero h1{font-size:clamp(2.2rem,5.4vw,4rem);max-width:800px;margin-bottom:18px}.hero em{color:#fbbf24}
 .hero .sub{font-size:18px;color:#cbd5e1;max-width:660px;margin-bottom:28px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .verse{margin-top:32px;font-style:italic;color:#94a3b8;max-width:620px;font-size:15px}.verse b{color:#fbbf24;font-style:normal}
-/* Formulaires */
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
 input,select,textarea{font:inherit;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;width:100%}
 .f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:520px){.f2{grid-template-columns:1fr}}
@@ -108,7 +117,6 @@ input,select,textarea{font:inherit;background:#0f172a;color:#fff;border:1px soli
 .totop{position:fixed;left:16px;bottom:16px;z-index:90;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0f172a;display:flex;align-items:center;justify-content:center;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}.totop.show{opacity:1;pointer-events:auto}
 #team-wrap{margin-top:44px}#team-wrap.none{display:none}
 body.editing #team-wrap.none{display:block}
-/* Administration */
 .ed{display:none;position:absolute;top:10px;right:10px;gap:6px;z-index:5}
 .ed button,.edbar button,.mrow button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:700}
 .edbar{display:none;gap:8px;flex-wrap:wrap}
@@ -130,6 +138,14 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
 </style>
 </head>
 <body>
+
+<!-- Loader affiché pendant le chargement des données Firebase -->
+<div id="coe-loader" aria-live="polite" aria-label="Chargement du site">
+  <div class="brand"><span class="logo">✝</span><span><b>Centre Œuvre</b><small>ÉVANGÉLIQUE</small></span></div>
+  <div class="spin" aria-hidden="true"></div>
+  <div class="lbl" id="coe-loader-lbl">Chargement…</div>
+</div>
+
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="hd" id="top">
@@ -154,7 +170,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
 </header>
 
 <main id="main">
-<!-- ACCUEIL -->
 <section class="hero" id="accueil">
   <div class="wrap">
     <p class="pill"><span>●</span><span data-k="hero.pill">Bienvenue dans la maison de Dieu — Vous êtes chez vous</span></p>
@@ -170,7 +185,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- À PROPOS -->
 <section class="sec light" id="apropos">
   <div class="wrap">
     <div class="sh"><div>
@@ -193,7 +207,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- CULTES & VISITE -->
 <section class="sec dark2" id="visite">
   <div class="wrap">
     <div class="sh"><div>
@@ -223,7 +236,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- PRÉDICATIONS -->
 <section class="sec soft" id="predications">
   <div class="wrap">
     <div class="sh"><div>
@@ -245,7 +257,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- ÉVÉNEMENTS -->
 <section class="sec light" id="evenements">
   <div class="wrap">
     <div class="sh"><div>
@@ -256,7 +267,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- PRIÈRE -->
 <section class="sec dark" id="priere">
   <div class="wrap">
     <div class="sh"><div>
@@ -273,7 +283,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- BIBLE -->
 <section class="sec dark2" id="bible">
   <div class="wrap">
     <div class="sh"><div>
@@ -289,7 +298,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- JEUX -->
 <section class="sec light" id="jeux">
   <div class="wrap">
     <div class="sh"><div>
@@ -331,7 +339,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
   </div>
 </section>
 
-<!-- DONS -->
 <section class="sec dark" id="dons">
   <div class="wrap">
     <div class="sh"><div>
@@ -345,7 +352,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
 </section>
 </main>
 
-<!-- CONTACT -->
 <footer class="foot" id="contact">
   <div class="wrap">
     <h2 style="font-size:26px;margin-bottom:22px;color:#f8fafc" data-k="contact.title">Nous contacter</h2>
@@ -362,7 +368,7 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* Navigation : fonctionne sans Firebase ni autre script */
+/* Navigation */
 (function(){
   var hd=document.getElementById('top'),nav=document.getElementById('nav'),bg=document.getElementById('burger'),tt=document.getElementById('totop');
   function hh(){document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
@@ -379,7 +385,6 @@ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
 </script>
 
 <script>
-/* Application : contenu, widgets, mode édition */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -467,7 +472,6 @@ function renderList(l){
   if(l==='sermons')syncPlayer();
 }
 
-/* ---------- Thème, textes, images ---------- */
 function applyTheme(){var r=document.documentElement.style;r.setProperty('--gold',S.theme.gold);r.setProperty('--night',S.theme.night);r.setProperty('--cream',S.theme.cream)}
 function links(){$('#c-phone').href='tel:'+$('#c-phone').textContent.replace(/[^\d+]/g,'');$('#c-mail').href='mailto:'+$('#c-mail').textContent.trim()}
 function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k];el.style.color=S.col[k]||''});links()}
@@ -481,7 +485,6 @@ function renderSocials(){
   $('#socials').innerHTML=[['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram']].map(function(m){var u=safeUrl(S.settings[m[0]]);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+m[1]+'</a>':''}).join('');
 }
 
-/* ---------- Prière ---------- */
 function initPrayer(){
   $('#p-theme').innerHTML=Object.keys(THEMES).map(function(k){return '<option value="'+k+'">'+THEMES[k]+'</option>'}).join('');
 }
@@ -495,7 +498,6 @@ $('#p-copy').addEventListener('click',function(){
   if(navigator.clipboard)navigator.clipboard.writeText($('#p-out').textContent.trim()).then(function(){toast('Prière copiée !')},function(){});
 });
 
-/* ---------- Bible ---------- */
 function renderBible(){
   var sel=$('#b-book'),cur=sel.value||'all',books=[];
   S.bible.forEach(function(b){if(b.book&&books.indexOf(b.book)<0)books.push(b.book)});
@@ -508,7 +510,6 @@ function renderBible(){
 $('#b-book').addEventListener('change',renderBible);$('#b-q').addEventListener('input',renderBible);
 $('#b-reset').addEventListener('click',function(){$('#b-book').value='all';$('#b-q').value='';renderBible()});
 
-/* ---------- Quiz ---------- */
 var qi=0,qs=0,qk=0,qa=false,dbl=false,bo={a:2,h:2,d:2};
 function hud(){$('#q-score').textContent=qs;$('#q-streak').textContent=qk;$('#n-a').textContent=bo.a;$('#n-h').textContent=bo.h;$('#n-d').textContent=bo.d}
 function cur(){return S.quiz[qi%S.quiz.length]}
@@ -546,7 +547,6 @@ $('#q-save').addEventListener('click',function(){
   $('#q-name').value='';renderBoard();
 });
 
-/* ---------- Lecteur audio ---------- */
 var au=new Audio(),playing=-1;
 function fmt(s){if(!isFinite(s)||s<0)return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function syncPlayer(){
@@ -566,7 +566,6 @@ $('#au-r').addEventListener('input',function(){if(au.duration)au.currentTime=$('
 $('#pp').addEventListener('click',function(){if(playing>=0)play(playing);else if(S.sermons.length)play(0);else toast('Aucune prédication disponible pour le moment')});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(b&&!editing)play(+b.dataset.play)});
 
-/* ---------- Demande de visite (WhatsApp) ---------- */
 $('#v-date').min=new Date().toISOString().slice(0,10);
 $('#visit-form').addEventListener('submit',function(e){
   e.preventDefault();if(editing)return;
@@ -580,12 +579,10 @@ $('#visit-form').addEventListener('submit',function(e){
   window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
 });
 
-/* ---------- Utilitaires ---------- */
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3200)}
 function renderAll(){Object.keys(R).forEach(renderList);renderBible();renderQuiz();renderBoard();renderSocials()}
 function applyAll(){applyTheme();applyTexts();applyImages();applyBg();renderAll()}
 
-/* ---------- Mode administrateur ---------- */
 var editing=false,dirty=false,activeEl=null,activeSec=null;
 var CLOUD='wmgnstoi',PRESET='coe_uploads';
 var bar=document.createElement('div');bar.id='coebar';
@@ -700,7 +697,6 @@ $('#admin-link').addEventListener('click',function(e){
   },'Se connecter');
 });
 
-/* Interception en mode édition */
 document.addEventListener('click',function(e){
   if(!editing)return;var t=e.target;
   if(t.closest('.ed,.edbar,#coebar,#coemodal,#burger'))return;
@@ -722,26 +718,39 @@ document.addEventListener('keydown',function(e){if(editing&&e.key==='Enter'&&e.t
 document.addEventListener('paste',function(e){if(!editing||!e.target.closest||!e.target.closest('[data-k]'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
 
-/* Interface exposée au module Firebase */
-var COE=window.COE={
-  S:S,
-  setUser:function(u){bar.style.display=u?'flex':'none';if(!u&&editing)setEdit(false);$('#admin-link').style.display=u?'none':''},
-  applyRemote:function(d){
-    var c=d.config||{};
-    ['texts','col','bg','img','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
-    ['values','schedule','pastors','sermons','events','donations','prayers','bible','quiz'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
-    if(!d.config){ /* anciennes données du site : on les récupère */
-      if(Array.isArray(d.sermons))S.sermons=d.sermons;if(Array.isArray(d.pastors))S.pastors=d.pastors;
-      if(Array.isArray(d.events))S.events=DEF.events.concat(d.events);
-      if(d.logoUrl)S.img.logo=d.logoUrl;if(d.images&&d.images['site-pastor-photo'])S.img.pastor=d.images['site-pastor-photo'];
-    }
-    applyAll();
-  }
-};
-initPrayer();applyAll();finishInitialRender();$('#admin-link').style.display='';
-function finishInitialRender() {
+/* ----- Hydratation contrôlée : on NE révèle le site qu'après Firebase ----- */
+function revealSite(){
+  if(window.__coeHydrateTimer){clearTimeout(window.__coeHydrateTimer);window.__coeHydrateTimer=null}
+  var loader=document.getElementById('coe-loader');
+  if(loader)loader.classList.add('hide');
   document.documentElement.classList.remove('coe-hydrating');
-}})();
+}
+window.COE = window.COE || {};
+window.COE.reveal = revealSite;
+
+var COE=window.COE;
+COE.S=S;
+COE.setUser=function(u){bar.style.display=u?'flex':'none';if(!u&&editing)setEdit(false);$('#admin-link').style.display=u?'none':''};
+COE.applyRemote=function(d){
+  var c=d.config||{};
+  ['texts','col','bg','img','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
+  ['values','schedule','pastors','sermons','events','donations','prayers','bible','quiz'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
+  if(!d.config){
+    if(Array.isArray(d.sermons))S.sermons=d.sermons;if(Array.isArray(d.pastors))S.pastors=d.pastors;
+    if(Array.isArray(d.events))S.events=DEF.events.concat(d.events);
+    if(d.logoUrl)S.img.logo=d.logoUrl;if(d.images&&d.images['site-pastor-photo'])S.img.pastor=d.images['site-pastor-photo'];
+  }
+  applyAll();
+};
+
+initPrayer();
+/* IMPORTANT : on n'appelle PLUS applyAll() ici avec révélation.
+   On prépare juste les listes par défaut dans le DOM, mais le body reste masqué
+   (opacity:0 via html.coe-hydrating body) jusqu'à ce que Firebase réponde. */
+applyAll();
+$('#admin-link').style.display='';
+/* Pas de revealSite() ici : c'est le module Firebase qui le fait. */
+})();
 </script>
 
 <script type="module">
@@ -767,7 +776,25 @@ window.COE.logout = () => signOut(auth);
 window.COE.save = (payload) => setDoc(ref, payload, { merge: true });
 
 onAuthStateChanged(auth, (user) => window.COE.setUser(user));
-getDoc(ref).then((snap) => { if (snap.exists()) window.COE.applyRemote(snap.data()); document.documentElement.classList.remove('coe-hydrating'); }).catch(() => { document.documentElement.classList.remove('coe-hydrating'); });
+
+const loaderLbl = document.getElementById('coe-loader-lbl');
+function setLoaderMsg(m){ if(loaderLbl) loaderLbl.textContent = m; }
+
+setLoaderMsg('Connexion à Firebase…');
+getDoc(ref)
+  .then((snap) => {
+    setLoaderMsg('Application des mises à jour…');
+    if (snap.exists()) {
+      window.COE.applyRemote(snap.data());
+    }
+    window.COE.reveal();
+  })
+  .catch((err) => {
+    console.warn('Firebase getDoc error:', err);
+    setLoaderMsg('Mode hors-ligne — affichage par défaut');
+    // On révèle quand même avec les données par défaut après un court délai
+    setTimeout(() => window.COE.reveal(), 400);
+  });
 </script>
 </body>
 </html>
