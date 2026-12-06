@@ -1545,11 +1545,40 @@ if (found.isAdmin) enableAdminSession();
 renderAllSections();
 showToast(Heureux de vous revoir, ${found.name} !);
 }
-function handleLogout() {
-currentUser = null;
-renderMembersUI();
-showToast('Vous êtes déconnecté.');
-}
+  // Déconnexion complète (Membre + Mode Administrateur + Mode Édition)
+  function fullDisconnect() {
+    // 1. Sauvegarder les éventuelles modifications en cours avant de quitter
+    if (isEditMode) {
+      saveAllEdits();
+    }
+
+    // 2. Réinitialiser les états de session
+    currentUser = null;
+    isAdminSession = false;
+    isEditMode = false;
+
+    // 3. Fermer le mode édition et masquer la barre d'administration
+    document.body.classList.remove('is-admin', 'edit-mode');
+    document.querySelectorAll('[data-editable]').forEach(el => {
+      el.contentEditable = 'false';
+    });
+
+    const editBtn = document.getElementById('toggleEditBtn');
+    if (editBtn) editBtn.textContent = '✎ Mode édition : OFF';
+
+    // 4. Mettre à jour l'interface Espace Membres
+    renderMembersUI();
+    showToast('🔒 Vous êtes déconnecté (Espace membre et Administration fermés).');
+  }
+
+  function handleLogout() {
+    fullDisconnect();
+  }
+
+  function exitAdminMode() {
+    fullDisconnect();
+  }
+
 function renderMembersUI() {
 const isLogged = !!currentUser;
 document.getElementById('authBox').style.display = isLogged ? 'none' : 'block';
@@ -1652,12 +1681,6 @@ function enableAdminSession() {
 isAdminSession = true;
 document.body.classList.add('is-admin');
 renderMembersUI();
-}
-function exitAdminMode() {
-isAdminSession = false;
-isEditMode = false;
-document.body.classList.remove('is-admin', 'edit-mode');
-showToast('Session administrateur fermée.');
 }
 function openModal(id) {
 document.getElementById(id).classList.add('open');
