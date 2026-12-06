@@ -1,27 +1,3 @@
-J'ai mis à jour le code complet en intégrant tout ce que tu as demandé dans le mode éditeur et dans la gestion dynamique du programme des cultes.
-
-### Ce qui a été ajouté et modifié :
-
-* **1. Programme des cultes dynamique (ex. Mercredi → Vendredi, Vendredi → Dimanche, etc.)**
-* Le calcul du prochain culte ne se limite plus uniquement au dimanche et au vendredi : il évalue **tous les créneaux présents dans `S.schedule**` (lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche) à partir de l'instant présent, et sélectionne automatiquement l'occurrence chronologique la plus proche.
-* Exemple : si on est mercredi, le prochain culte affiché sera celui du jour suivant programmé (par exemple vendredi si vendredi est le prochain culte planifié, ou jeudi s'il y en a un jeudi).
-
-
-* **2. Modification du programme des cultes dans le mode édition**
-* Dans la section **Cultes & visite**, en mode édition, tu peux **ajouter (`+ Ajouter un culte`)**, **modifier (`✎`)** ou **supprimer (`✕`)** chaque culte (jour, heure, intitulé).
-* Dans le panneau **Apparence & Réglages** de la barre admin (`Réglages`), tu peux aussi choisir un mode d'affichage du prochain culte (`Automatique (prochain culte du programme)` ou `Forcer un culte précis`) et modifier directement la liste des cultes si tu le souhaites.
-
-
-* **3. Contrôle total dans le mode éditeur (Logo, Thème, Fonts, Textes, Photos, Vidéos)**
-* **Logos** : possibilité de modifier l'icône/texte du logo du header et du loader, ou d'importer une image de logo personnalisée (via Cloudinary ou URL) qui remplace l'icône par défaut.
-* **Thème & Couleurs** : choix de la couleur principale (`--gold`), couleur d'accentuation (`--gold-light`), couleur de fond nuit (`--night`) et surface sombre (`--night2`), appliquées en direct et sauvegardées dans `config.theme`.
-* **Polices (Fonts)** : sélecteur de police de titres et de police de corps (`DM Sans`, `Playfair Display`, `Poppins`, `Montserrat`, `Lora`, `Inter`) avec chargement dynamique de Google Fonts et application instantanée.
-* **Textes** : tous les éléments marqués `data-k` restent éditables directement en cliquant dessus en mode édition, et le titre/sous-titre du footer ou autres blocs clés sont également couverts.
-* **Photos & Vidéos** : ajout de photos ou vidéos dans la galerie (`+ Ajouter photo / vidéo`), modification des photos des pasteurs, et suppression des médias ou vidéos communautaires en mode édition (`✕`).
-
-
-
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -652,7 +628,7 @@ J'ai mis à jour le code complet en intégrant tout ce que tu as demandé dans l
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]})};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var safeUrl=function(u){return /^https?:\/\//i.test(u||'')?String(u).replace(/"/g,'%22'):''};
 var DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 var CLOUD='wmgnstoi',PRESET='coe_uploads';
@@ -1188,7 +1164,7 @@ const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&', '<':'<', '>':'>', '"':'"', "'":'''}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const configRef = doc(db, 'coe_site', 'main_content');
 async function ensureMemberRecord(user) {
   if (!user) return;
@@ -1549,7 +1525,7 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstati
 const extraConfig={apiKey:"AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",authDomain:"centre-oeuvre-evangelique.firebaseapp.com",projectId:"centre-oeuvre-evangelique",storageBucket:"centre-oeuvre-evangelique.firebasestorage.app",messagingSenderId:"364452640963",appId:"1:364452640963:web:a08009bcf82e80b2e3ca76"};
 const extraApp=getApps().length?getApps()[0]:initializeApp(extraConfig),extraAuth=getAuth(extraApp),extraDb=getFirestore(extraApp),extraStorage=getStorage(extraApp);
 const byId=id=>document.getElementById(id);
-const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>{switch(c){case '&':return '&';case '<':return '<';case '>':return '>';case '"':return '"';case "'":return ''';default:return c;}});
+const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>{switch(c){case '&':return '&amp;';case '<':return '&lt;';case '>':return '&gt;';case '"':return '&quot;';case "'":return '&#39;';default:return c;}});
 let extraUser=null;
 onAuthStateChanged(extraAuth,u=>{extraUser=u;const form=byId('community-video-form');if(form){form.querySelector('button').disabled=!u;byId('community-video-status').textContent=u?'Vous êtes connecté : vous pouvez publier une vidéo.':'Connectez-vous dans l’espace membres pour publier une vidéo.';}});
 /* Publications vidéo en temps réel */
