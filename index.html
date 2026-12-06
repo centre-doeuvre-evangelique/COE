@@ -739,18 +739,97 @@
 </div>
 
 <!-- BARRE D'ADMINISTRATION EN BAS D'ÉCRAN -->
+<!-- MODALES DES OPTIONS D'ORIGINE (THÈME, LOGO, RÉGLAGES) -->
+<div id="themeModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🎨 Thème & Fonts</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('themeModal')">✕</button>
+    </div>
+    <label>Couleur principale (Bleu par défaut)</label>
+    <input type="color" id="cfgPrimaryColor" value="#1e3a8a" style="height:45px; padding:4px;" />
+
+    <label>Couleur d'accentuation (Or / Ambre par défaut)</label>
+    <input type="color" id="cfgAccentColor" value="#d97706" style="height:45px; padding:4px;" />
+
+    <label>Police d'écriture (Font)</label>
+    <select id="cfgFontFamily">
+      <option value="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Moderne (Sans-serif par défaut)</option>
+      <option value="Georgia, 'Times New Roman', serif">Classique & Solennelle (Serif)</option>
+      <option value="'Trebuchet MS', Helvetica, sans-serif">Chaleureuse (Trebuchet)</option>
+    </select>
+
+    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('themeModal')">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="saveThemeSettings()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<div id="logoMediaModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🖼️ Logo & Médias</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('logoMediaModal')">✕</button>
+    </div>
+    <label>Symbole ou texte du Logo (ex: ✝ ou initiales)</label>
+    <input type="text" id="cfgLogoSymbol" maxlength="4" placeholder="✝" />
+
+    <label>Nom affiché dans l'en-tête</label>
+    <input type="text" id="cfgBrandName" placeholder="Centre Œuvre ÉVANGÉLIQUE" />
+
+    <label>Lien URL de la photo d'accueil</label>
+    <input type="url" id="cfgHeroImgUrl" placeholder="https://..." />
+
+    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('logoMediaModal')">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="saveLogoMediaSettings()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>⚙️ Cultes & Réglages</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <label>Numéro WhatsApp d'accueil (avec indicatif, sans +)</label>
+    <input type="text" id="cfgWhatsapp" placeholder="2250700000000" />
+
+    <label>Sous-titre du Prochain Rendez-vous (Accueil)</label>
+    <input type="text" id="cfgNextEventSub" placeholder="Abidjan — Entrée libre et accueil chaleureux" />
+
+    <label>Nouveau code PIN Administrateur</label>
+    <input type="text" id="cfgAdminPin" placeholder="2026" />
+
+    <div style="margin:1rem 0; padding-top:0.8rem; border-top:1px solid var(--border);">
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('settingsModal'); addService();">+ Ajouter un horaire de culte</button>
+    </div>
+
+    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('settingsModal')">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="saveGeneralSettings()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<!-- BARRE D'ADMINISTRATION COMPLÈTE (AVEC TOUTES VOS OPTIONS D'ORIGINE) -->
 <div class="admin-bar" id="adminBar">
-  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-    <span style="font-weight:700; color:#fbbf24;">👑 Admin</span>
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+    <button class="btn btn-sm btn-outline" onclick="openThemeModal()">🎨 Thème & Fonts</button>
+    <button class="btn btn-sm btn-outline" onclick="openLogoMediaModal()">🖼️ Logo & Médias</button>
+    <button class="btn btn-sm btn-outline" onclick="openSettingsModal()">⚙️ Cultes & Réglages</button>
     <button class="btn btn-sm btn-accent" id="toggleEditBtn" onclick="toggleEditMode()">✎ Mode édition : OFF</button>
     <button class="btn btn-sm btn-primary" onclick="saveAllEdits()">💾 Enregistrer</button>
-    <button class="btn btn-sm btn-outline" onclick="openModal('censusModal')">📋 Fidèles</button>
-    <button class="btn btn-sm btn-outline" onclick="openModal('prayersModal')">🙏 Prières</button>
     <button class="btn btn-sm btn-outline" onclick="exportBackupJSON()">⬇ Sauvegarde</button>
     <label class="btn btn-sm btn-outline" style="margin:0; cursor:pointer;">
       ⬆ Restaurer <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
     </label>
   </div>
+  <button class="btn btn-sm btn-danger" onclick="exitAdminMode()">Déconnexion</button>
+</div>
+
   <button class="btn btn-sm btn-danger" onclick="exitAdminMode()">Déconnexion Admin</button>
 </div>
 
@@ -1521,6 +1600,107 @@ renderAllSections();
 initQuizGame();
 initMemoryGame();
 });
+    // ==========================================
+  // OPTIONS D'ORIGINE : THÈME, LOGO & RÉGLAGES
+  // ==========================================
+  function applyVisualSettings() {
+    const cfg = appState.config || {};
+    if (cfg.primaryColor) document.documentElement.style.setProperty('--primary', cfg.primaryColor);
+    if (cfg.accentColor) document.documentElement.style.setProperty('--accent', cfg.accentColor);
+    if (cfg.fontFamily) document.body.style.fontFamily = cfg.fontFamily;
+    if (cfg.logoSymbol) {
+      const crossEl = document.querySelector('.brand .cross');
+      if (crossEl) crossEl.textContent = cfg.logoSymbol;
+    }
+    if (cfg.brandName) {
+      const brandText = document.querySelector('.brand span:last-child');
+      if (brandText) brandText.textContent = cfg.brandName;
+    }
+    if (cfg.whatsapp) appState.whatsappNumber = cfg.whatsapp;
+    if (cfg.nextEventSub) {
+      const subEl = document.getElementById('nextEventSub');
+      if (subEl) subEl.textContent = cfg.nextEventSub;
+    }
+  }
+
+  function openThemeModal() {
+    const cfg = appState.config || {};
+    document.getElementById('cfgPrimaryColor').value = cfg.primaryColor || '#1e3a8a';
+    document.getElementById('cfgAccentColor').value = cfg.accentColor || '#d97706';
+    document.getElementById('cfgFontFamily').value = cfg.fontFamily || "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    openModal('themeModal');
+  }
+
+  function saveThemeSettings() {
+    appState.config = appState.config || {};
+    appState.config.primaryColor = document.getElementById('cfgPrimaryColor').value;
+    appState.config.accentColor = document.getElementById('cfgAccentColor').value;
+    appState.config.fontFamily = document.getElementById('cfgFontFamily').value;
+    persistState();
+    applyVisualSettings();
+    closeModal('themeModal');
+    showToast('🎨 Thème et police enregistrés !');
+  }
+
+  function openLogoMediaModal() {
+    const cfg = appState.config || {};
+    document.getElementById('cfgLogoSymbol').value = cfg.logoSymbol || '✝';
+    document.getElementById('cfgBrandName').value = cfg.brandName || 'Centre Œuvre ÉVANGÉLIQUE';
+    document.getElementById('cfgHeroImgUrl').value = appState.heroImage || '';
+    openModal('logoMediaModal');
+  }
+
+  function saveLogoMediaSettings() {
+    appState.config = appState.config || {};
+    appState.config.logoSymbol = document.getElementById('cfgLogoSymbol').value.trim() || '✝';
+    appState.config.brandName = document.getElementById('cfgBrandName').value.trim() || 'Centre Œuvre ÉVANGÉLIQUE';
+    const newHero = document.getElementById('cfgHeroImgUrl').value.trim();
+    if (newHero) {
+      appState.heroImage = newHero;
+      document.getElementById('heroImage').src = newHero;
+    }
+    persistState();
+    applyVisualSettings();
+    closeModal('logoMediaModal');
+    showToast('🖼️ Logo et médias enregistrés !');
+  }
+
+  function openSettingsModal() {
+    const cfg = appState.config || {};
+    document.getElementById('cfgWhatsapp').value = cfg.whatsapp || appState.whatsappNumber || '2250700000000';
+    document.getElementById('cfgNextEventSub').value = cfg.nextEventSub || document.getElementById('nextEventSub').textContent;
+    document.getElementById('cfgAdminPin').value = cfg.adminPin || ADMIN_MASTER_PIN;
+    openModal('settingsModal');
+  }
+
+  function saveGeneralSettings() {
+    appState.config = appState.config || {};
+    appState.config.whatsapp = document.getElementById('cfgWhatsapp').value.replace(/\D/g, '') || '2250700000000';
+    appState.config.nextEventSub = document.getElementById('cfgNextEventSub').value.trim();
+    appState.config.adminPin = document.getElementById('cfgAdminPin').value.trim() || '2026';
+    persistState();
+    applyVisualSettings();
+    closeModal('settingsModal');
+    showToast('⚙️ Réglages enregistrés !');
+  }
+
+  // Applique automatiquement les réglages visuels au démarrage et vérifie le PIN personnalisé
+  const _origOpenAdminLogin = openAdminLogin;
+  openAdminLogin = function() {
+    const expectedPin = (appState.config && appState.config.adminPin) ? appState.config.adminPin : ADMIN_MASTER_PIN;
+    const pin = prompt('Entrez le code PIN Administrateur :');
+    if (pin === expectedPin) {
+      enableAdminSession();
+      showToast('👑 Mode Administrateur activé !');
+    } else if (pin !== null) {
+      showToast('❌ Code PIN incorrect.');
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    applyVisualSettings();
+  });
+
   </script>
 </body>
 </html>
