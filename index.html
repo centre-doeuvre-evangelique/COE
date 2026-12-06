@@ -1163,8 +1163,7 @@ $('#b-set').addEventListener('click',function(){
 $('#b-save').addEventListener('click',async function(){
   if(!isAdminUser){$('#st').textContent='Accès réservé à l’administrateur';return}
   if(!window.COE||!COE.save){$('#st').textContent='Enregistrement indisponible';return}
-  $('#st').textContent='Enregistrement…';
-  try{await COE.save({config:JSON.parse(JSON.stringify(S)),updatedAt:new Date().toISOString()});dirty=false;setEdit(false);$('#st').textContent='Tout est enregistré ✓'}
+    try{var cfg=JSON.parse(JSON.stringify(S));await COE.save({config:cfg,updatedAt:new Date().toISOString()});dirty=false;if(COE.cacheConfig)COE.cacheConfig(cfg);$('#st').textContent='Tout est enregistré ✓'}
   catch(e){$('#st').textContent='Erreur : '+e.message}
 });
 $('#b-out').addEventListener('click',function(){if(window.COE&&COE.logout)COE.logout()});
@@ -1210,6 +1209,7 @@ function mergeConfig(c){
   ['texts','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
   ['pastors','schedule','donations','medias','quiz','announcements'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
 }
+COE.cacheConfig=function(c){try{var raw=JSON.stringify(c);lastRaw=raw;localStorage.setItem(CACHE_KEY,raw)}catch(e){}};
 COE.applyRemote=function(d){
   var c=(d&&d.config)||{},raw;
   try{raw=JSON.stringify(c)}catch(e){raw=null}
