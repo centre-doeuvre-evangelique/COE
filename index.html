@@ -1,1872 +1,758 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Centre Œuvre Évangélique — Église Chrétienne & Communauté</title>
-  <style>
-    :root {
-      --bg-main: #0b1120;
-      --bg-surface: #fdfbf7;
-      --ink-dark: #0f172a;
-      --ink-light: #f8fafc;
-      --gold: #eab308;
-      --header-h: 96px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-main);
-      color: var(--ink-light);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    section, footer { scroll-margin-top: calc(var(--header-h) + 8px); }
-
-    .coe-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .coe-brand { display: flex; align-items: center; gap: 12px; }
-
-    .coe-logo-cross-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f59e0b, #ca8a04);
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .coe-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .coe-brand-title { font-size: 17px; font-weight: 800; }
-    .coe-brand-sub { font-size: 10px; letter-spacing: 0.18em; color: #fbbf24; font-weight: 700; }
-
-    .coe-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .coe-nav-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.18s ease, transform 0.18s ease;
-    }
-
-    .coe-nav-btn:hover {
-      background: rgba(234, 179, 8, 0.22);
-      border-color: #eab308;
-      transform: translateY(-1px);
-    }
-
-    .coe-nav-btn.is-active {
-      background: rgba(234, 179, 8, 0.28);
-      border-color: #eab308;
-      color: #fde68a;
-    }
-
-    .coe-btn-gold {
-      background: #eab308;
-      color: #0f172a;
-      font-weight: 800;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-    }
-
-    .coe-btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-    }
-
-    .coe-hero {
-      min-height: 68vh;
-      padding: 64px 24px;
-      display: flex;
-      align-items: center;
-      background: radial-gradient(circle at top right, rgba(234, 179, 8, 0.16), transparent 45%),
-                  linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-    }
-
-    .coe-container { width: 100%; max-width: 1160px; margin: 0 auto; }
-
-    .coe-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    .coe-hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.8rem);
-      line-height: 1.12;
-      margin: 0 0 18px;
-      max-width: 780px;
-    }
-
-    .coe-hero h1 em { color: #fbbf24; font-style: italic; }
-
-    .coe-hero p {
-      font-size: 17px;
-      line-height: 1.65;
-      color: #cbd5e1;
-      max-width: 660px;
-      margin: 0 0 28px;
-    }
-
-    .coe-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    @media (max-width: 760px) {
-      .coe-nav {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-      }
-      .coe-nav::-webkit-scrollbar { display: none; }
-      .coe-nav-btn { white-space: nowrap; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
+<meta name="description" content="Centre Œuvre Évangélique, église évangélique à Abidjan : horaires des cultes, prédications, événements, prière et communauté. Planifiez votre visite.">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centre Œuvre Évangélique — Abidjan">
+<meta property="og:description" content="Une famille ancrée dans la foi, l'amour et la grâce. Rejoignez-nous.">
+<style>
+:root{--night:#0b1120;--night2:#111827;--card:#1e293b;--cream:#fdfbf7;--soft:#f8fafc;--ink:#0f172a;--muted:#475569;--gold:#eab308;--line:#e2e8f0;--hh:68px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 8px)}
+body{margin:0;background:var(--night);color:#f8fafc;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.15}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#0f172a;padding:8px 14px;border-radius:8px;z-index:2000;font-weight:700}.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto}
+/* En-tête */
+.hd{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hd.sc{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,var(--gold));color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.bt{display:flex;flex-direction:column;line-height:1.1}.bt b{font-size:17px}.bt small{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:8px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#cbd5e1;white-space:nowrap;transition:background .18s}
+.nav a:hover,.nav a.on{background:rgba(234,179,8,.18);color:#fde68a}
+.burger{display:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;font-size:20px;padding:6px 12px;cursor:pointer}
+@media (max-width:1279px){
+ .burger{display:block}.hd .cta{display:none}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#0f172a;padding:12px 20px 18px;border-bottom:1px solid #334155;max-height:calc(100vh - var(--hh));overflow:auto}
+ .nav.open{display:flex}.nav a{padding:12px 14px;font-size:15px;border-radius:12px}
+ .hd{justify-content:space-between}
+}
+/* Boutons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:700 14px/1.2 inherit;border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.b-gold{background:var(--gold);color:#0f172a}.b-ghost{background:rgba(255,255,255,.08);color:#f8fafc;border-color:rgba(255,255,255,.22)}
+.b-dark{background:#0f172a;color:#fff}.sm{font-size:12.5px;padding:8px 14px}
+/* Sections */
+.sec{padding:84px 24px}
+.dark{background:var(--night);color:#f8fafc}.dark2{background:var(--night2);color:#f8fafc;border-top:1px solid rgba(255,255,255,.07)}
+.light{background:var(--cream);color:var(--ink);border-top:1px solid var(--line)}.soft{background:var(--soft);color:var(--ink);border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d97706;margin-bottom:8px}
+.dark .eyebrow,.dark2 .eyebrow,.card.d .eyebrow{color:var(--gold)}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.lead{margin-top:12px;max-width:580px;opacity:.82}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 25px rgba(15,23,42,.05)}
+.card.d{background:var(--card);color:#f8fafc;border-color:#334155;box-shadow:none}
+.muted{color:var(--muted)}.card.d .muted,.dark .muted,.dark2 .muted{color:#cbd5e1}
+.tg{color:var(--gold)}.ico{font-size:28px}.big{font-size:20px;font-weight:700}.empty{opacity:.7;padding:18px 0}
+.avatar,.thumb{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#1e293b}.avatar{width:96px;height:96px;border-radius:16px}
+.thumb.ph{display:flex;align-items:center;justify-content:center;font-size:34px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:17px}
+.evh{display:flex;justify-content:space-between;align-items:center}
+.date{background:#0f172a;color:#fff;border-radius:12px;padding:8px 14px;text-align:center;line-height:1.1}.date small{display:block;font-size:10px;font-weight:700;color:#fbbf24}
+.badge{background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#334155;margin-top:auto}
+blockquote{margin:0}
+/* Accueil */
+.hero{min-height:78vh;padding:72px 24px;display:flex;align-items:center;background:radial-gradient(circle at top right,rgba(234,179,8,.16),transparent 45%),linear-gradient(180deg,#0f172a,#1e293b);background-size:cover;background-position:center}
+.pill{display:inline-flex;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#e2e8f0;font-size:13px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4rem);max-width:800px;margin-bottom:18px}.hero em{color:#fbbf24}
+.hero .sub{font-size:18px;color:#cbd5e1;max-width:660px;margin-bottom:28px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.verse{margin-top:32px;font-style:italic;color:#94a3b8;max-width:620px;font-size:15px}.verse b{color:#fbbf24;font-style:normal}
+/* Formulaires */
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+input,select,textarea{font:inherit;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;width:100%}
+.f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:520px){.f2{grid-template-columns:1fr}}
+.note{font-size:12.5px;opacity:.75}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar select{width:auto}.bar input{flex:1;min-width:200px}
+.quote-out{background:#0b1120;border-left:4px solid var(--gold);border-radius:12px;padding:18px;color:#e2e8f0;font-size:16px}
+#b-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;max-height:340px;overflow:auto}
+.pv{background:#0b1120;border:1px solid #334155;border-radius:12px;padding:14px;font-size:13.5px;color:#cbd5e1}.pv b{color:#fbbf24}.pv small{color:#38bdf8;font-weight:700;float:right}
+.player{background:#071326;color:#f8fafc;border-radius:20px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.player button.pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#0f172a;font-size:18px;font-weight:800;cursor:pointer}
+.player input[type=range]{padding:0;accent-color:var(--gold)}
+.opt{text-align:left;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font:600 14px inherit;cursor:pointer}
+.opt:disabled{opacity:.35}.opt.ok{background:#dcfce7;border-color:#16a34a}.opt.ko{background:#fee2e2;border-color:#dc2626}
+.chip{padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px}
+.bo{border:0;border-radius:8px;padding:6px 10px;font:700 12px inherit;cursor:pointer}
+.foot{background:#070d19;color:#cbd5e1;padding:56px 24px 28px;border-top:1px solid rgba(255,255,255,.08)}
+.foot strong{color:#f8fafc;display:block}.foot .grid{margin-bottom:28px}
+.socials{display:flex;gap:14px;flex-wrap:wrap}.socials a{border:1px solid #334155;border-radius:999px;padding:6px 14px;font-size:13px}
+.tiny{font-size:12.5px;color:#64748b}
+.totop{position:fixed;left:16px;bottom:16px;z-index:90;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0f172a;display:flex;align-items:center;justify-content:center;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}.totop.show{opacity:1;pointer-events:auto}
+#team-wrap{margin-top:44px}#team-wrap.none{display:none}
+body.editing #team-wrap.none{display:block}
+/* Administration */
+.ed{display:none;position:absolute;top:10px;right:10px;gap:6px;z-index:5}
+.ed button,.edbar button,.mrow button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:700}
+.edbar{display:none;gap:8px;flex-wrap:wrap}
+body.editing .ed,body.editing .edbar{display:flex}
+body.editing [data-k]{outline:2px dashed rgba(245,158,11,.75);outline-offset:3px;cursor:text}
+body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
+#coebar{position:fixed;bottom:16px;right:16px;z-index:900;display:none;gap:7px;align-items:center;flex-wrap:wrap;max-width:96vw;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-size:12.5px;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+#coebar button{border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+#coebar .eo{display:none}body.editing #coebar .eo{display:inline-flex}
+#coebar label{flex-direction:row;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px}
+#coebar input[type=color]{width:22px;height:22px;padding:0;border:0;background:none}
+#coemodal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.82);padding:16px}
+.mbox{width:100%;max-width:470px;max-height:90vh;overflow:auto;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.mh{display:flex;justify-content:space-between;align-items:center;color:#fbbf24}.mf{display:flex;justify-content:flex-end;gap:8px}
+#mb{display:flex;flex-direction:column;gap:10px}#ms{font-size:12.5px;color:#38bdf8;min-height:16px}
+.b1,.b2{border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}.b1{background:#10b981;color:#0f172a}.b2{background:#334155;color:#fff}
+.mrow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#1e293b;padding:8px 12px;border-radius:10px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;border:1px solid #334155;padding:10px 18px;border-radius:999px;z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}#toast.show{opacity:1}
+</style>
 </head>
 <body>
-  <header class="coe-header" id="site-header">
-    <div class="coe-brand">
-      <div class="coe-logo-cross-box" id="coe-logo-cross" title="Logo">+</div>
-      <div class="coe-brand-text">
-        <span class="coe-brand-title" id="site-brand-name">Centre Œuvre</span>
-        <span class="coe-brand-sub" id="site-brand-sub">ÉVANGÉLIQUE</span>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="hd" id="top">
+  <a class="brand" href="#accueil" aria-label="Accueil">
+    <span class="logo" id="logo" data-img="logo">✝</span>
+    <span class="bt"><b data-k="brand.name">Centre Œuvre</b><small data-k="brand.sub">ÉVANGÉLIQUE</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#accueil"><span data-k="nav.home">Accueil</span></a>
+    <a href="#apropos"><span data-k="nav.about">À propos</span></a>
+    <a href="#visite"><span data-k="nav.visit">Cultes & visite</span></a>
+    <a href="#predications"><span data-k="nav.sermons">Prédications</span></a>
+    <a href="#evenements"><span data-k="nav.events">Événements</span></a>
+    <a href="#priere"><span data-k="nav.prayer">Prière</span></a>
+    <a href="#bible"><span data-k="nav.bible">Bible</span></a>
+    <a href="#jeux"><span data-k="nav.games">Jeux</span></a>
+    <a href="#dons"><span data-k="nav.give">Dons</span></a>
+    <a href="#contact"><span data-k="nav.contact">Contact</span></a>
+  </nav>
+  <a class="btn b-gold cta" href="#visite" data-k="cta.visit">Planifier une visite →</a>
+  <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</header>
+
+<main id="main">
+<!-- ACCUEIL -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <p class="pill"><span>●</span><span data-k="hero.pill">Bienvenue dans la maison de Dieu — Vous êtes chez vous</span></p>
+    <h1><span data-k="hero.t1">Une famille ancrée dans la</span> <em data-k="hero.t2">Foi</em><span data-k="hero.t3">, l'Amour et la Grâce.</span></h1>
+    <p class="sub" data-k="hero.sub">Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole de Dieu transforme les cœurs et restaure les familles.</p>
+    <div class="acts">
+      <a class="btn b-gold" href="#visite" data-k="hero.b1">📅 Planifier ma visite</a>
+      <a class="btn b-ghost" href="#predications" data-k="hero.b2">🎧 Écouter les prédications</a>
+      <a class="btn b-ghost" href="#dons" data-k="hero.b3">💛 Offrandes & dîmes</a>
+      <a class="btn b-ghost" href="#contact" data-k="hero.b4">📞 Nous contacter</a>
+    </div>
+    <p class="verse"><span data-k="hero.verse">« Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle. »</span> <b data-k="hero.verseRef">Jean 3:16</b></p>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="sec light" id="apropos">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="about.eyebrow">À propos</p>
+      <h2 data-k="about.title">Une église à votre écoute</h2>
+      <p class="lead" data-k="about.lead">Une famille spirituelle chaleureuse, fondée sur la Parole de Dieu et tournée vers le service.</p>
+    </div><div class="edbar"><button type="button" data-add="values">+ Valeur</button><button type="button" data-add="pastors">+ Pasteur</button></div></div>
+    <div class="two">
+      <article class="card">
+        <img id="pastor-img" data-img="pastor" class="avatar" style="width:110px;height:110px;border-radius:18px" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Portrait du pasteur principal" loading="lazy">
+        <p class="eyebrow" data-k="about.kicker">Mot de bienvenue</p>
+        <h3 data-k="about.name">Pasteur Samuel Konan</h3>
+        <p class="muted" data-k="about.role">Pasteur principal & fondateur</p>
+        <blockquote><p data-k="about.quote" style="font-style:italic">« Bien-aimé(e), quelle que soit l'étape de votre parcours spirituel, sachez que Dieu vous aime d'un amour éternel. Notre désir le plus profond est que vous puissiez expérimenter Sa présence vivante. »</p></blockquote>
+        <p class="muted" data-k="about.text">Au Centre Œuvre Évangélique, vous trouverez des bras ouverts, une écoute bienveillante et un enseignement biblique fidèle pour grandir chaque jour.</p>
+      </article>
+      <div class="grid" id="l-values"></div>
+    </div>
+    <div id="team-wrap" class="none"><h3 style="margin-bottom:16px;font-size:24px" data-k="about.teamTitle">Équipe pastorale</h3><div class="grid" id="l-pastors"></div></div>
+  </div>
+</section>
+
+<!-- CULTES & VISITE -->
+<section class="sec dark2" id="visite">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="visit.eyebrow">Cultes & visite</p>
+      <h2 data-k="visit.title">Planifiez votre visite</h2>
+      <p class="lead" data-k="visit.lead">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
+    </div><div class="edbar"><button type="button" data-add="schedule">+ Culte</button></div></div>
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:16px;font-size:22px" data-k="visit.schedTitle">Horaires des cultes</h3>
+        <div style="display:grid;gap:14px" id="l-schedule"></div>
+      </div>
+      <form class="card d" id="visit-form" novalidate>
+        <h3 data-k="visit.formTitle">Je prépare ma venue</h3>
+        <label><span data-k="visit.l1">Nom complet</span><input id="v-name" autocomplete="name"></label>
+        <label><span data-k="visit.l2">Téléphone</span><input id="v-phone" type="tel" autocomplete="tel"></label>
+        <div class="f2">
+          <label><span data-k="visit.l3">Date souhaitée</span><input id="v-date" type="date"></label>
+          <label><span data-k="visit.l4">Culte</span><select id="v-time"></select></label>
+        </div>
+        <label><span data-k="visit.l5">Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
+        <label><span data-k="visit.l6">Message (facultatif)</span><textarea id="v-msg" rows="3"></textarea></label>
+        <button type="submit" class="btn b-gold" data-k="visit.btn">💬 Envoyer ma demande par WhatsApp</button>
+        <p class="note" data-k="visit.note">Votre demande est transmise directement à l'équipe d'accueil, qui vous répondra rapidement.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PRÉDICATIONS -->
+<section class="sec soft" id="predications">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="sermons.eyebrow">Nourriture spirituelle</p>
+      <h2 data-k="sermons.title">Prédications & médias</h2>
+      <p class="lead" data-k="sermons.lead">Écoutez ou réécoutez les derniers messages pour fortifier votre marche avec Dieu.</p>
+    </div><div class="edbar"><button type="button" data-add="sermons">+ Prédication</button></div></div>
+    <div class="player">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button type="button" class="pp" id="pp" aria-label="Lecture / pause">▶</button>
+        <div><div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#fbbf24" data-k="np.label">EN ÉCOUTE</div>
+        <div id="np-t" style="font-size:18px;font-weight:700">Aucune prédication sélectionnée</div><div id="np-s" style="font-size:13px;color:#cbd5e1"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;max-width:440px">
+        <span id="au-c" style="font-size:12px">00:00</span><input id="au-r" type="range" min="0" max="100" value="0" aria-label="Position"><span id="au-d" style="font-size:12px">00:00</span>
       </div>
     </div>
+    <div class="grid" id="l-sermons"></div>
+  </div>
+</section>
 
-    <nav class="coe-nav" aria-label="Navigation principale">
-      <button type="button" class="coe-nav-btn" data-go="#accueil">🏠 Accueil</button>
-      <button type="button" class="coe-nav-btn" data-go="#apropos">⛪ À propos</button>
-      <button type="button" class="coe-nav-btn" data-go="#espace-priere">🙏 Prières</button>
-      <button type="button" class="coe-nav-btn" data-go="#espace-bible">📖 Bible</button>
-      <button type="button" class="coe-nav-btn" data-go="#espace-jeux">🎮 Espace Jeux</button>
-      <button type="button" class="coe-nav-btn" data-go="#predications">🎧 Prédications</button>
-      <button type="button" class="coe-nav-btn" data-go="#evenements">📅 Événements</button>
-      <button type="button" class="coe-nav-btn" data-go="#espace-dons">💛 Espace Dons</button>
-      <button type="button" class="coe-nav-btn" data-go="#contact">📞 Contact</button>
-    </nav>
+<!-- ÉVÉNEMENTS -->
+<section class="sec light" id="evenements">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="events.eyebrow">Agenda communautaire</p>
+      <h2 data-k="events.title">Événements à venir</h2>
+    </div><div class="edbar"><button type="button" data-add="events">+ Événement</button></div></div>
+    <div class="grid" id="l-events"></div>
+  </div>
+</section>
 
-    <button type="button" class="coe-btn-gold" id="site-cta-visit" data-go="#horaires">Planifier une visite →</button>
-  </header>
+<!-- PRIÈRE -->
+<section class="sec dark" id="priere">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="prayer.eyebrow">Espace prière</p>
+      <h2 data-k="prayer.title">Prière du jour</h2>
+      <p class="lead" data-k="prayer.lead">Choisissez un thème et laissez une prière vous accompagner.</p>
+    </div><div class="edbar"><button type="button" data-add="prayers">+ Prière</button><button type="button" data-mng="prayers">Gérer</button></div></div>
+    <div class="card d">
+      <div class="bar"><select id="p-theme" aria-label="Thème"></select>
+        <button type="button" class="btn b-gold" id="p-new" data-k="prayer.new">🙏 Nouvelle prière</button>
+        <button type="button" class="btn b-ghost" id="p-copy" data-k="prayer.copy">📋 Copier</button></div>
+      <blockquote class="quote-out" id="p-out">Seigneur, affermis nos pas aujourd'hui, garde nos cœurs dans la paix et donne-nous la sagesse pour refléter Ton amour autour de nous. Amen.</blockquote>
+    </div>
+  </div>
+</section>
 
-  <section class="coe-hero" id="accueil">
-    <div class="coe-container">
-      <div class="coe-pill" id="site-announcement">
-        <span>●</span>
-        <span>Bienvenue dans la maison de Dieu — Vous êtes chez vous</span>
+<!-- BIBLE -->
+<section class="sec dark2" id="bible">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="bible.eyebrow" style="color:#38bdf8">Espace Bible</p>
+      <h2 data-k="bible.title">Exploration & repères bibliques</h2>
+      <p class="lead" data-k="bible.lead">Parcourez des passages clés par livre ou par thème.</p>
+    </div><div class="edbar"><button type="button" data-add="bible">+ Passage</button><button type="button" data-mng="bible">Gérer</button></div></div>
+    <div class="card d">
+      <div class="bar"><select id="b-book" aria-label="Livre"></select><input id="b-q" type="search" placeholder="Rechercher un thème (paix, sagesse, grâce…)" aria-label="Recherche">
+        <button type="button" class="btn b-ghost" id="b-reset" data-k="bible.reset">Réinitialiser</button></div>
+      <div id="b-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JEUX -->
+<section class="sec light" id="jeux">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="games.eyebrow">Espace jeux</p>
+      <h2 data-k="games.title">Quiz biblique & boosters</h2>
+      <p class="lead" data-k="games.lead">Testez vos connaissances seul ou en défiant un autre joueur.</p>
+    </div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <span class="chip" style="background:#0f172a;color:#fbbf24">Score : <span id="q-score">0</span> pts</span>
+      <span class="chip" style="background:#fef3c7;color:#92400e">Série : <span id="q-streak">0</span></span>
+      <div class="edbar"><button type="button" data-add="quiz">+ Question</button><button type="button" data-mng="quiz">Gérer</button></div>
+    </div></div>
+    <div class="two">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+          <span id="q-count" style="font-size:12px;font-weight:800;color:#64748b"></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="bo" id="bo-a" style="background:#e0e7ff;color:#1e1b4b">🎯 50/50 (<span id="n-a">2</span>)</button>
+            <button type="button" class="bo" id="bo-h" style="background:#fef3c7;color:#92400e">💡 Indice (<span id="n-h">2</span>)</button>
+            <button type="button" class="bo" id="bo-d" style="background:#dcfce7;color:#166534">⚡ x2 (<span id="n-d">2</span>)</button>
+          </div>
+        </div>
+        <h3 id="q-text" style="font-size:20px;line-height:1.4"></h3>
+        <div id="q-hint" style="display:none;background:#fef9c3;color:#713f12;padding:10px 12px;border-radius:10px;font-size:13px"></div>
+        <div id="q-opts" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div id="q-fb" style="font-size:13px;font-weight:700;min-height:18px"></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn b-gold sm" id="q-next" data-k="games.next">Question suivante →</button>
+          <button type="button" class="btn sm" id="q-reset" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1" data-k="games.reset">Nouvelle partie</button>
+        </div>
       </div>
-      <h1 id="site-hero-title">
-        Une famille ancrée dans la <em>Foi</em>, l'Amour et la Grâce.
-      </h1>
-      <p id="site-hero-subtitle">
-        Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole de Dieu transforme les cœurs et restaure les familles.
-      </p>
-      <div class="coe-hero-actions">
-        <button type="button" class="coe-btn-gold" data-go="#espace-dons">💛 Offrandes & Dîmes</button>
-        <button type="button" class="coe-btn-ghost" data-go="#contact">📞 Contact & Prière</button>
-        <button type="button" class="coe-btn-ghost" data-go="#espace-jeux">🎮 Espace Jeux</button>
-        <button type="button" class="coe-btn-ghost" data-go="#espace-bible">📖 Bible</button>
+      <div class="card d">
+        <p class="eyebrow" data-k="games.hubKicker">Défi entre joueurs</p>
+        <h3 data-k="games.hubTitle">Tableau des scores</h3>
+        <p class="muted" data-k="games.hubText">Jouez à tour de rôle et enregistrez votre score dans le classement (sur cet appareil).</p>
+        <div class="bar"><input id="q-name" placeholder="Nom ou pseudo" aria-label="Pseudo"><button type="button" class="btn b-gold sm" id="q-save" data-k="games.save">Enregistrer</button></div>
+        <div id="q-board" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="apropos" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;">
-    <div class="coe-container">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:start;">
-        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;box-shadow:0 12px 30px rgba(15,23,42,0.06);">
-          <img
-            id="site-pastor-photo"
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-            alt="Pasteur Samuel Konan"
-            style="width:110px;height:110px;object-fit:cover;border-radius:18px;margin-bottom:16px;"
-          />
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#d97706;">MOT DE BIENVENUE</div>
-          <h2 id="site-pastor-name" style="margin:6px 0 4px;font-size:26px;">Pasteur Samuel Konan</h2>
-          <div id="site-pastor-role" style="font-size:14px;color:#64748b;margin-bottom:16px;">Pasteur Principal & Fondateur</div>
-          <p id="site-pastor-quote" style="font-style:italic;line-height:1.65;color:#334155;margin:0 0 12px;">
-            « Bien-aimé(e), quelle que soit l'étape de votre parcours spirituel, sachez que Dieu vous aime d'un amour éternel. Notre désir le plus profond est que vous puissiez expérimenter Sa présence vivante. »
-          </p>
-          <p id="site-pastor-subquote" style="line-height:1.65;color:#475569;margin:0;">
-            Au Centre Œuvre Évangélique, vous trouverez des bras ouverts, une écoute bienveillante et un enseignement biblique fidèle pour grandir chaque jour.
-          </p>
-        </div>
+<!-- DONS -->
+<section class="sec dark" id="dons">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" data-k="give.eyebrow">Espace dons</p>
+      <h2 data-k="give.title">Offrandes, dîmes & soutien</h2>
+      <p class="lead" data-k="give.lead">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
+    </div><div class="edbar"><button type="button" data-add="donations">+ Moyen de don</button></div></div>
+    <div class="grid" id="l-donations"></div>
+    <p class="note" style="margin-top:18px" data-k="give.note">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. » — 2 Corinthiens 9:7</p>
+  </div>
+</section>
+</main>
 
-        <div id="horaires" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;">
-            <div style="font-size:24px;margin-bottom:10px;">📖</div>
-            <h3 style="margin:0 0 8px;font-size:22px;">Foi & Parole</h3>
-            <p style="margin:0;color:#475569;line-height:1.6;">
-              Nous fondons notre vie et nos enseignements sur l'autorité des Écritures pour éclairer notre chemin quotidien.
-            </p>
-          </div>
-
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;">
-            <div style="font-size:24px;margin-bottom:10px;">🤝</div>
-            <h3 style="margin:0 0 8px;font-size:22px;">Communauté Fraternelle</h3>
-            <p style="margin:0;color:#475569;line-height:1.6;">
-              Une famille spirituelle chaleureuse où personne ne marche seul, unie par l'amour du Christ et l'accueil de chacun.
-            </p>
-          </div>
-
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;grid-column:1 / -1;">
-            <h3 style="margin:0 0 10px;font-size:20px;">Horaires des cultes</h3>
-            <p id="site-schedule" style="margin:0;color:#334155;line-height:1.7;">
-              Dimanche : Culte de célébration à 08h30 et 10h30 • Mercredi : Soirée d'étude biblique et prière à 18h00 • Vendredi : Veillée de prière à 21h00.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div id="coe-pastors-section" style="margin-top:44px;">
-        <h3 style="margin:0 0 16px;font-size:24px;color:#0f172a;">Équipe Pastorale</h3>
-        <div id="coe-custom-pastors-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;"></div>
-      </div>
+<!-- CONTACT -->
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2 style="font-size:26px;margin-bottom:22px;color:#f8fafc" data-k="contact.title">Nous contacter</h2>
+    <div class="grid">
+      <div><strong data-k="contact.addrLabel">Adresse</strong><p data-k="contact.addr" style="margin-top:6px">Abidjan, Côte d'Ivoire — Centre Œuvre Évangélique</p></div>
+      <div><strong data-k="contact.phoneLabel">Téléphone</strong><a id="c-phone" data-k="contact.phone" href="#" style="display:inline-block;margin-top:6px">+225 27 00 00 00 00</a></div>
+      <div><strong data-k="contact.mailLabel">E-mail</strong><a id="c-mail" data-k="contact.mail" href="#" style="display:inline-block;margin-top:6px">contact@centre-oeuvre-evangelique.org</a></div>
+      <div><strong data-k="contact.followLabel">Suivez-nous</strong><div class="socials" id="socials" style="margin-top:8px"></div></div>
     </div>
-  </section>
+    <p class="tiny" style="text-align:center;border-top:1px solid #1e293b;padding-top:20px"><span data-k="contact.copy">© Centre Œuvre Évangélique — « Allez, faites de toutes les nations des disciples. » (Matthieu 28:19)</span> · <a href="#" id="admin-link">Administration</a></p>
+  </div>
+</footer>
+<a class="totop" id="totop" href="#accueil" aria-label="Retour en haut">↑</a>
+<div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- ESPACE PRIÈRE QUOTIDIENNE -->
-  <section id="espace-priere" style="background:#0f172a;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
-        <div>
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">ESPACE PRIÈRE</div>
-          <h2 style="margin:4px 0 0;font-size:28px;">Générateur de Prière Quotidienne</h2>
-        </div>
-        <button type="button" class="coe-nav-btn" data-go="#espace-bible">Aller à l'Espace Bible →</button>
-      </div>
+<script>
+/* Navigation : fonctionne sans Firebase ni autre script */
+(function(){
+  var hd=document.getElementById('top'),nav=document.getElementById('nav'),bg=document.getElementById('burger'),tt=document.getElementById('totop');
+  function hh(){document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
+  function sc(){hd.classList.toggle('sc',window.scrollY>8);tt.classList.toggle('show',window.scrollY>600)}
+  hh();sc();window.addEventListener('resize',hh);window.addEventListener('scroll',sc,{passive:true});
+  bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',String(o))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+  }
+})();
+</script>
 
-      <div style="background:#1e293b;border:1px solid #334155;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="prayer-theme-select" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:9px 12px;font-size:13.5px;">
-            <option value="foi">Foi & Courage</option>
-            <option value="famille">Paix & Famille</option>
-            <option value="louange">Gratitude & Louange</option>
-            <option value="esperance">Espérance & Renouveau</option>
-          </select>
-          <button id="btn-generate-prayer" type="button" class="coe-btn-gold">🙏 Nouvelle prière</button>
-          <button id="btn-copy-prayer" type="button" class="coe-btn-ghost">📋 Copier la prière</button>
-        </div>
-        <blockquote id="daily-prayer-output" style="margin:0;background:#0b1120;border-left:4px solid #eab308;border-radius:12px;padding:18px;line-height:1.65;color:#e2e8f0;font-size:15.5px;">
-          Seigneur, affermis nos pas aujourd'hui, garde nos cœurs dans la paix et donne-nous la sagesse pour refléter Ton amour autour de nous. Amen.
-        </blockquote>
-      </div>
-    </div>
-  </section>
+<script>
+/* Application : contenu, widgets, mode édition */
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var safeUrl=function(u){return /^https?:\/\//i.test(u||'')?String(u).replace(/"/g,'%22'):''};
+var THEMES={foi:'Foi & Courage',famille:'Paix & Famille',louange:'Gratitude & Louange',esperance:'Espérance & Renouveau'};
 
-  <!-- ESPACE BIBLE -->
-  <section id="espace-bible" style="background:#111827;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
-        <div>
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#38bdf8;">ESPACE BIBLE</div>
-          <h2 style="margin:4px 0 0;font-size:28px;">Exploration & Repères Bibliques</h2>
-        </div>
-        <button type="button" class="coe-nav-btn" data-go="#espace-jeux">Aller à l'Espace Jeux →</button>
-      </div>
+var DEF={
+ texts:{},col:{},bg:{},img:{},
+ theme:{gold:'#eab308',night:'#0b1120',cream:'#fdfbf7'},
+ settings:{visitWhatsapp:'',facebook:'',youtube:'',instagram:''},
+ values:[
+  {icon:'📖',title:'Foi & Parole',text:"Nous fondons notre vie et nos enseignements sur l'autorité des Écritures pour éclairer notre chemin quotidien."},
+  {icon:'🤝',title:'Communauté fraternelle',text:"Une famille spirituelle chaleureuse où personne ne marche seul, unie par l'amour du Christ et l'accueil de chacun."},
+  {icon:'💛',title:'Service & compassion',text:"Nous servons notre quartier par des actions concrètes de solidarité, d'écoute et de partage."}],
+ schedule:[
+  {day:'Dimanche',time:'08h30 & 10h30',label:'Culte de célébration'},
+  {day:'Mercredi',time:'18h00',label:'Étude biblique et prière'},
+  {day:'Vendredi',time:'21h00',label:'Veillée de prière'}],
+ pastors:[],sermons:[],
+ events:[
+  {day:'14',month:'DÉC',badge:'Entrée libre',title:'Grande soirée de louange & grâce',description:"Une soirée spéciale d'adoration avec la chorale du Centre Œuvre Évangélique pour rendre grâce à Dieu pour l'année écoulée.",time:'18h00 - 21h00',place:'Grand Temple, Centre Œuvre Évangélique',imageUrl:''},
+  {day:'20',month:'DÉC',badge:'Action sociale',title:'Arbre de Noël & partage solidaire',description:"Un moment festif pour les enfants de l'église et du quartier : chants, spectacles bibliques, repas fraternel et remise de cadeaux.",time:'14h00 - 17h30',place:'Salle polyvalente COE',imageUrl:''},
+  {day:'31',month:'DÉC',badge:'Veillée spéciale',title:'Grande veillée de traversée 2027',description:"Entrons ensemble dans la nouvelle année dans la prière et l'adoration sous le regard bienveillant de Dieu.",time:'21h00 - 01h00',place:'Grand Temple, Centre Œuvre Évangélique',imageUrl:''}],
+ donations:[
+  {name:'Wave',number:'+225 07 00 00 00 01',note:''},
+  {name:'Orange Money',number:'+225 07 00 00 00 02',note:''},
+  {name:'Moov Money',number:'+225 01 00 00 00 03',note:''}],
+ prayers:[
+  {theme:'foi',text:"Père céleste, ravive la flamme de ma foi aujourd'hui et aide-moi à avancer avec assurance même lorsque le chemin semble étroit. Amen."},
+  {theme:'foi',text:"Seigneur, apprends-moi à m'appuyer sur Ta fidélité plutôt que sur mes seules forces, afin de tenir ferme dans chaque épreuve. Amen."},
+  {theme:'famille',text:"Dieu de paix, bénis ma famille et mon foyer, apporte l'unité, l'écoute et la tendresse entre chacun de nous. Amen."},
+  {theme:'famille',text:"Seigneur, protège nos maisons, guide nos enfants et fais régner l'harmonie et le pardon au milieu de nous. Amen."},
+  {theme:'louange',text:"Mon Dieu, je Te dis merci pour le souffle de vie, pour Tes bienfaits discrets et pour Ta grâce renouvelée à chaque matin. Amen."},
+  {theme:'louange',text:"Seigneur, que mon cœur chante Ta bonté et garde la mémoire de tout ce que Tu as déjà accompli dans ma vie. Amen."},
+  {theme:'esperance',text:"Dieu d'espérance, dépose une lumière nouvelle dans mon esprit aujourd'hui et ouvre des portes de bénédiction et de joie. Amen."},
+  {theme:'esperance',text:"Seigneur, restaure ce qui a été fatigué et donne-moi un regard confiant tourné vers l'avenir que Tu prépares. Amen."}],
+ bible:[
+  {book:'Genèse',ref:'Genèse 12',topic:'Appel & promesse',summary:"Dieu invite Abram à partir vers un pays qu'Il lui montrera et lui promet une descendance et une bénédiction."},
+  {book:'Psaumes',ref:'Psaume 23',topic:'Berger & paix',summary:"L'image du berger qui conduit, apaise et restaure l'âme, offrant sécurité même dans les passages sombres."},
+  {book:'Proverbes',ref:'Proverbes 3',topic:'Sagesse & confiance',summary:"Appel à placer sa confiance dans le Seigneur de tout son cœur et à cultiver la droiture et la bienveillance."},
+  {book:'Évangiles',ref:'Matthieu 5',topic:'Béatitudes & lumière',summary:"Enseignement sur la douceur, la miséricorde et la paix, et invitation à être lumière et sel dans son entourage."},
+  {book:'Épîtres',ref:'Romains 8',topic:'Espérance & soutien',summary:"Assurance que l'amour de Dieu accompagne les croyants et que l'Esprit soutient dans la faiblesse."}],
+ quiz:[
+  {q:"Quel personnage biblique a construit une arche pour traverser le déluge ?",o1:'Noé',o2:'Moïse',o3:'David',o4:'Salomon',answer:1,hint:"Il a reçu des instructions précises sur les dimensions de l'arche."},
+  {q:"Dans quel livre biblique trouve-t-on le Psaume 23 ?",o1:'Genèse',o2:'Psaumes',o3:'Exode',o4:'Actes',answer:2,hint:"C'est un recueil de chants et de prières poétiques."},
+  {q:"Qui a affronté Goliath avec une fronde et une pierre ?",o1:'Josué',o2:'Élie',o3:'David',o4:'Daniel',answer:3,hint:"Il deviendra plus tard roi d'Israël."},
+  {q:"Que demande Salomon à Dieu pour gouverner son peuple ?",o1:'La richesse',o2:'Un cœur intelligent pour discerner',o3:'Une longue vie',o4:'La victoire sur ses ennemis',answer:2,hint:"Il désirait pouvoir discerner le bien et le mal."},
+  {q:"Combien de jours Jésus est-il resté au tombeau avant sa résurrection ?",o1:'1',o2:'2',o3:'3',o4:'7',answer:3,hint:"Le troisième jour…"},
+  {q:"Qui a baptisé Jésus dans le Jourdain ?",o1:'Pierre',o2:'Jean-Baptiste',o3:'Paul',o4:'Jacques',answer:2,hint:"On l'appelle le précurseur."},
+  {q:"Quel est le premier livre de la Bible ?",o1:'Exode',o2:'Psaumes',o3:'Matthieu',o4:'Genèse',answer:4,hint:"Il raconte les commencements."},
+  {q:"Combien d'apôtres Jésus a-t-il choisis ?",o1:'7',o2:'10',o3:'12',o4:'40',answer:3,hint:"Autant que les tribus d'Israël."}]
+};
+var S=JSON.parse(JSON.stringify(DEF));
 
-      <div style="background:#1e293b;border:1px solid #334155;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select id="bible-book-select" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:9px 12px;font-size:13.5px;">
-            <option value="all">Tous les livres</option>
-            <option value="Genèse">Genèse</option>
-            <option value="Psaumes">Psaumes</option>
-            <option value="Proverbes">Proverbes</option>
-            <option value="Évangiles">Évangiles</option>
-            <option value="Épîtres">Épîtres</option>
-          </select>
-          <input
-            id="bible-search-input"
-            type="text"
-            placeholder="Rechercher un thème (paix, sagesse, grâce...)"
-            style="flex:1;min-width:200px;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:9px 12px;font-size:13.5px;"
-          />
-          <button id="btn-bible-reset" type="button" class="coe-btn-ghost">Réinitialiser</button>
-        </div>
-        <div id="bible-passages-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;max-height:320px;overflow-y:auto;"></div>
-      </div>
-    </div>
-  </section>
+var LISTS={
+ values:{n:'valeur',f:[['icon','Icône (emoji)'],['title','Titre'],['text','Texte','area']],t:{icon:'✨'}},
+ pastors:{n:'pasteur',f:[['name','Nom complet'],['role','Rôle / ministère'],['bio','Présentation','area'],['photoUrl','Photo','img']],t:{role:'Pasteur associé'}},
+ schedule:{n:'culte',f:[['day','Jour'],['time','Heure'],['label','Intitulé']],t:{}},
+ sermons:{n:'prédication',f:[['title','Titre'],['speaker','Orateur'],['category','Catégorie / série'],['audioUrl','Fichier audio','audio'],['imageUrl','Miniature','img']],t:{category:'Prédication'}},
+ events:{n:'événement',f:[['day','Jour'],['month','Mois'],['badge','Badge'],['title','Titre'],['description','Description','area'],['time','Horaire'],['place','Lieu'],['imageUrl','Affiche','img']],t:{day:'01',month:'DÉC',badge:'Événement',place:'Grand Temple, Centre Œuvre Évangélique'}},
+ donations:{n:'moyen de don',f:[['name','Nom (Wave, Orange Money…)'],['number','Numéro / coordonnées'],['note','Précision (facultatif)']],t:{}},
+ prayers:{n:'prière',f:[['theme','Thème','sel',THEMES],['text','Texte de la prière','area']],t:{theme:'foi'}},
+ bible:{n:'passage',f:[['book','Livre / catégorie'],['ref','Référence'],['topic','Thème'],['summary','Résumé','area']],t:{}},
+ quiz:{n:'question',f:[['q','Question','area'],['o1','Réponse 1'],['o2','Réponse 2'],['o3','Réponse 3'],['o4','Réponse 4'],['answer','Bonne réponse (1 à 4)','num'],['hint','Indice']],t:{answer:1}}
+};
+var LBL={values:function(x){return x.title},pastors:function(x){return x.name},schedule:function(x){return x.day+' '+x.time},sermons:function(x){return x.title},events:function(x){return x.title},donations:function(x){return x.name},prayers:function(x){return (x.text||'').slice(0,50)},bible:function(x){return x.ref},quiz:function(x){return (x.q||'').slice(0,50)}};
+var EMPTY={sermons:'Les prédications seront bientôt disponibles.',events:'Aucun événement programmé pour le moment.',donations:'Les moyens de don seront bientôt disponibles.'};
 
-  <!-- ESPACE JEUX -->
-  <section id="espace-jeux" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
-    <div class="coe-container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
-        <div>
-          <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:6px;">
-            ESPACE JEUX
-          </div>
-          <h2 style="margin:0;font-size:clamp(1.9rem,3.6vw,2.75rem);">Quiz Biblique & Boosters</h2>
-        </div>
+function W(l,i,h,c){return '<article class="card '+(c||'')+'">'+h+'<div class="ed"><button type="button" data-ed="'+l+':'+i+'" title="Modifier" aria-label="Modifier">✎</button><button type="button" data-del="'+l+':'+i+'" title="Supprimer" aria-label="Supprimer">✕</button></div></article>'}
+function IMG(u,c,a){u=safeUrl(u);return u?'<img class="'+c+'" src="'+esc(u)+'" alt="'+esc(a)+'" loading="lazy">':''}
+var R={
+ values:function(v,i){return W('values',i,'<div class="ico">'+esc(v.icon)+'</div><h3>'+esc(v.title)+'</h3><p class="muted">'+esc(v.text)+'</p>')},
+ pastors:function(p,i){return W('pastors',i,IMG(p.photoUrl,'avatar',p.name)+'<span class="eyebrow">'+esc(p.role)+'</span><h3>'+esc(p.name)+'</h3><p class="muted">'+esc(p.bio)+'</p>')},
+ schedule:function(s,i){return W('schedule',i,'<div class="row"><b>'+esc(s.day)+'</b><span class="tg">'+esc(s.time)+'</span></div><p class="muted">'+esc(s.label)+'</p>','d')},
+ sermons:function(s,i){return W('sermons',i,(IMG(s.imageUrl,'thumb',s.title)||'<div class="thumb ph">🎧</div>')+'<span class="tg" style="font-size:11px;font-weight:700">'+esc(s.category)+'</span><h3 style="font-size:18px">'+esc(s.title)+'</h3><p class="muted">'+esc(s.speaker)+'</p><button type="button" class="btn b-gold sm" data-play="'+i+'">▶ Écouter</button>','d')},
+ events:function(e,i){return W('events',i,IMG(e.imageUrl,'thumb',e.title)+'<div class="evh"><div class="date"><b>'+esc(e.day)+'</b><small>'+esc(e.month)+'</small></div><span class="badge">'+esc(e.badge)+'</span></div><h3 style="font-size:21px">'+esc(e.title)+'</h3><p class="muted">'+esc(e.description)+'</p><div class="meta"><span>🕒 '+esc(e.time)+'</span><span>📍 '+esc(e.place)+'</span></div>')},
+ donations:function(d,i){return W('donations',i,'<b class="tg">'+esc(d.name)+'</b><p class="big">'+esc(d.number)+'</p>'+(d.note?'<p class="muted">'+esc(d.note)+'</p>':''),'d')}
+};
+function renderList(l){
+  var el=$('#l-'+l);if(!el||!R[l])return;
+  el.innerHTML=S[l].map(R[l]).join('')||(EMPTY[l]?'<p class="empty">'+EMPTY[l]+'</p>':'');
+  if(l==='pastors')$('#team-wrap').classList.toggle('none',!S.pastors.length);
+  if(l==='schedule'){var sel=$('#v-time'),cur=sel.value;sel.innerHTML=S.schedule.map(function(s){var t=s.day+' — '+s.time;return '<option>'+esc(t)+'</option>'}).join('')+'<option>Je ne sais pas encore</option>';if(cur)sel.value=cur}
+  if(l==='sermons')syncPlayer();
+}
 
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <span style="background:#0f172a;color:#fbbf24;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;">
-            Score : <span id="quiz-score-val">0</span> pts
-          </span>
-          <span style="background:#fef3c7;color:#92400e;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;">
-            Série : <span id="quiz-streak-val">0</span>
-          </span>
-          <button type="button" class="coe-nav-btn" style="background:#0f172a;color:#fff;" data-go="#predications">
-            Aller aux Prédications →
-          </button>
-        </div>
-      </div>
+/* ---------- Thème, textes, images ---------- */
+function applyTheme(){var r=document.documentElement.style;r.setProperty('--gold',S.theme.gold);r.setProperty('--night',S.theme.night);r.setProperty('--cream',S.theme.cream)}
+function links(){$('#c-phone').href='tel:'+$('#c-phone').textContent.replace(/[^\d+]/g,'');$('#c-mail').href='mailto:'+$('#c-mail').textContent.trim()}
+function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k];el.style.color=S.col[k]||''});links()}
+function applyBg(){Object.keys(S.bg).forEach(function(id){var e=document.getElementById(id);if(e)e.style.background=S.bg[id]})}
+function applyImages(){
+  var p=safeUrl(S.img.pastor);if(p)$('#pastor-img').src=p;
+  var lg=safeUrl(S.img.logo);if(lg)$('#logo').innerHTML='<img src="'+esc(lg)+'" alt="Logo">';
+  var h=safeUrl(S.img.hero);$('#accueil').style.backgroundImage=h?'linear-gradient(rgba(11,17,32,.78),rgba(11,17,32,.9)),url("'+h+'")':'';
+}
+function renderSocials(){
+  $('#socials').innerHTML=[['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram']].map(function(m){var u=safeUrl(S.settings[m[0]]);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+m[1]+'</a>':''}).join('');
+}
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
-        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;box-shadow:0 12px 28px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span id="quiz-question-counter" style="font-size:12px;font-weight:800;color:#64748b;">Question 1</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="booster-5050" type="button" style="background:#e0e7ff;color:#1e1b4b;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">
-                🎯 50/50 (<span id="count-5050">2</span>)
-              </button>
-              <button id="booster-hint" type="button" style="background:#fef3c7;color:#92400e;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">
-                💡 Indice (<span id="count-hint">2</span>)
-              </button>
-              <button id="booster-double" type="button" style="background:#dcfce7;color:#166534;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">
-                ⚡ x2 Pts (<span id="count-double">2</span>)
-              </button>
-            </div>
-          </div>
+/* ---------- Prière ---------- */
+function initPrayer(){
+  $('#p-theme').innerHTML=Object.keys(THEMES).map(function(k){return '<option value="'+k+'">'+THEMES[k]+'</option>'}).join('');
+}
+$('#p-new').addEventListener('click',function(){
+  var th=$('#p-theme').value,cur=$('#p-out').textContent.trim();
+  var l=S.prayers.filter(function(p){return p.theme===th&&p.text!==cur});
+  if(!l.length)l=S.prayers.filter(function(p){return p.theme===th});
+  if(l.length)$('#p-out').textContent=l[Math.floor(Math.random()*l.length)].text;
+});
+$('#p-copy').addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText($('#p-out').textContent.trim()).then(function(){toast('Prière copiée !')},function(){});
+});
 
-          <h3 id="quiz-question-text" style="margin:0;font-size:20px;line-height:1.4;color:#0f172a;"></h3>
-          <div id="quiz-hint-box" style="display:none;background:#fef9c3;color:#713f12;padding:10px 12px;border-radius:10px;font-size:13px;"></div>
-          <div id="quiz-options-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-          <div id="quiz-feedback" style="font-size:13px;font-weight:700;min-height:18px;color:#0f766e;"></div>
+/* ---------- Bible ---------- */
+function renderBible(){
+  var sel=$('#b-book'),cur=sel.value||'all',books=[];
+  S.bible.forEach(function(b){if(b.book&&books.indexOf(b.book)<0)books.push(b.book)});
+  sel.innerHTML='<option value="all">Tous les livres</option>'+books.map(function(b){return '<option>'+esc(b)+'</option>'}).join('');
+  sel.value=books.indexOf(cur)>=0?cur:'all';
+  var q=$('#b-q').value.trim().toLowerCase(),bk=sel.value;
+  var f=S.bible.filter(function(e){return (bk==='all'||e.book===bk)&&(!q||(e.ref+' '+e.topic+' '+e.summary).toLowerCase().indexOf(q)>=0)});
+  $('#b-list').innerHTML=f.map(function(e){return '<div class="pv"><b>'+esc(e.ref)+'</b><small>'+esc(e.topic)+'</small><p style="margin-top:6px">'+esc(e.summary)+'</p></div>'}).join('')||'<p class="empty">Aucun passage trouvé.</p>';
+}
+$('#b-book').addEventListener('change',renderBible);$('#b-q').addEventListener('input',renderBible);
+$('#b-reset').addEventListener('click',function(){$('#b-book').value='all';$('#b-q').value='';renderBible()});
 
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap;">
-            <button id="btn-quiz-next" type="button" class="coe-btn-gold" style="padding:9px 16px;font-size:13px;">
-              Question suivante →
-            </button>
-            <button id="btn-quiz-reset" type="button" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">
-              Réinitialiser partie & boosters
-            </button>
-          </div>
-        </div>
+/* ---------- Quiz ---------- */
+var qi=0,qs=0,qk=0,qa=false,dbl=false,bo={a:2,h:2,d:2};
+function hud(){$('#q-score').textContent=qs;$('#q-streak').textContent=qk;$('#n-a').textContent=bo.a;$('#n-h').textContent=bo.h;$('#n-d').textContent=bo.d}
+function cur(){return S.quiz[qi%S.quiz.length]}
+function renderQuiz(){
+  var o=$('#q-opts');o.innerHTML='';$('#q-fb').textContent='';$('#q-hint').style.display='none';
+  if(!S.quiz.length){$('#q-text').textContent='Aucune question pour le moment.';$('#q-count').textContent='';hud();return}
+  var it=cur();qa=false;dbl=false;
+  $('#q-count').textContent='Question '+(qi%S.quiz.length+1)+' / '+S.quiz.length;$('#q-text').textContent=it.q;
+  [it.o1,it.o2,it.o3,it.o4].forEach(function(t,i){
+    if(!t)return;var b=document.createElement('button');b.type='button';b.className='opt';b.dataset.i=i;b.textContent=t;
+    b.addEventListener('click',function(){answer(i)});o.appendChild(b)});
+  hud();
+}
+function answer(i){
+  if(qa||!S.quiz.length)return;qa=true;var it=cur(),good=(Number(it.answer)||1)-1,fb=$('#q-fb'),b=$('.opt[data-i="'+i+'"]');
+  if(i===good){var g=dbl?20:10;qs+=g;qk++;b.classList.add('ok');fb.style.color='#15803d';fb.textContent='Bonne réponse ! +'+g+' pts'+(dbl?' (x2)':'')+'.'}
+  else{qk=0;b.classList.add('ko');var r=$('.opt[data-i="'+good+'"]');if(r)r.classList.add('ok');fb.style.color='#b91c1c';fb.textContent='Réponse attendue : '+[it.o1,it.o2,it.o3,it.o4][good]+'.'}
+  dbl=false;hud();
+}
+$('#bo-a').addEventListener('click',function(){
+  if(qa||bo.a<=0||!S.quiz.length)return;var good=(Number(cur().answer)||1)-1;
+  $$('.opt').filter(function(b){return +b.dataset.i!==good}).slice(0,2).forEach(function(b){b.disabled=true});bo.a--;hud()});
+$('#bo-h').addEventListener('click',function(){
+  if(bo.h<=0||!S.quiz.length)return;var h=$('#q-hint');h.textContent='Indice : '+(cur().hint||'—');h.style.display='block';bo.h--;hud()});
+$('#bo-d').addEventListener('click',function(){
+  if(qa||dbl||bo.d<=0||!S.quiz.length)return;dbl=true;bo.d--;$('#q-fb').style.color='#15803d';$('#q-fb').textContent='Booster x2 activé pour cette question !';hud()});
+$('#q-next').addEventListener('click',function(){qi++;renderQuiz()});
+$('#q-reset').addEventListener('click',function(){qi=0;qs=0;qk=0;bo={a:2,h:2,d:2};renderQuiz()});
+var board=[];try{board=JSON.parse(localStorage.getItem('coe_quiz_scores')||'[]')}catch(e){board=[]}
+function renderBoard(){
+  $('#q-board').innerHTML=board.length?board.slice().sort(function(a,b){return b.score-a.score}).slice(0,6).map(function(r,i){return '<div class="mrow" style="background:#0f172a"><span><b>#'+(i+1)+'</b> '+esc(r.name)+'</span><span class="tg"><b>'+(+r.score||0)+' pts</b></span></div>'}).join(''):'<p class="note">Aucun score enregistré pour l\'instant.</p>';
+}
+$('#q-save').addEventListener('click',function(){
+  board.push({name:$('#q-name').value.trim()||'Joueur',score:qs});try{localStorage.setItem('coe_quiz_scores',JSON.stringify(board))}catch(e){}
+  $('#q-name').value='';renderBoard();
+});
 
-        <div style="background:#0f172a;color:#f8fafc;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">DÉFI ENTRE JOUEURS</div>
-          <h3 style="margin:0;font-size:22px;">Tableau des scores</h3>
-          <p style="margin:0;font-size:13.5px;color:#cbd5e1;line-height:1.55;">
-            Joue à tour de rôle avec un autre joueur et enregistre ton score dans le classement.
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input
-              id="quiz-player-name"
-              type="text"
-              placeholder="Nom ou pseudo du joueur"
-              style="flex:1;min-width:160px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px;padding:8px 12px;font-size:13px;"
-            />
-            <button id="btn-save-player-score" type="button" class="coe-btn-gold" style="padding:8px 14px;font-size:13px;">
-              Enregistrer score
-            </button>
-          </div>
-          <div id="quiz-leaderboard" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+/* ---------- Lecteur audio ---------- */
+var au=new Audio(),playing=-1;
+function fmt(s){if(!isFinite(s)||s<0)return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function syncPlayer(){
+  $('#pp').textContent=(playing>=0&&!au.paused)?'❚❚':'▶';
+  $$('[data-play]').forEach(function(b){b.textContent=(+b.dataset.play===playing&&!au.paused)?'❚❚ Pause':'▶ Écouter'});
+  if(playing<0&&S.sermons[0]){$('#np-t').textContent=S.sermons[0].title;$('#np-s').textContent=S.sermons[0].speaker||''}
+}
+function play(i){
+  var s=S.sermons[i];if(!s)return;if(!s.audioUrl){toast('Aucun fichier audio pour cette prédication');return}
+  if(playing===i){if(au.paused)au.play();else au.pause();return}
+  playing=i;au.src=s.audioUrl;$('#np-t').textContent=s.title;$('#np-s').textContent=s.speaker||'';
+  au.play().catch(function(){toast('Impossible de lire ce fichier audio')});
+}
+['play','pause','ended'].forEach(function(ev){au.addEventListener(ev,syncPlayer)});
+au.addEventListener('timeupdate',function(){$('#au-c').textContent=fmt(au.currentTime);if(au.duration){$('#au-d').textContent=fmt(au.duration);$('#au-r').value=Math.round(au.currentTime/au.duration*100)}});
+$('#au-r').addEventListener('input',function(){if(au.duration)au.currentTime=$('#au-r').value/100*au.duration});
+$('#pp').addEventListener('click',function(){if(playing>=0)play(playing);else if(S.sermons.length)play(0);else toast('Aucune prédication disponible pour le moment')});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(b&&!editing)play(+b.dataset.play)});
 
-  <!-- PRÉDICATIONS -->
-  <section id="predications" style="background:#f8fafc;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
-    <div class="coe-container">
-      <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:8px;">
-        NOURRITURE SPIRITUELLE
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px;">
-        <h2 style="margin:0;font-size:clamp(2rem,4vw,3rem);line-height:1.1;">
-          Prédications & Médias<br />Récents
-        </h2>
-        <p style="margin:0;max-width:460px;color:#475569;line-height:1.6;">
-          Écoutez ou réécoutez les derniers messages apportés à l'église pour fortifier votre marche quotidienne avec Dieu.
-        </p>
-      </div>
+/* ---------- Demande de visite (WhatsApp) ---------- */
+$('#v-date').min=new Date().toISOString().slice(0,10);
+$('#visit-form').addEventListener('submit',function(e){
+  e.preventDefault();if(editing)return;
+  var g=function(id){return $('#'+id).value.trim()};
+  if(!g('v-name')){toast('Merci d\'indiquer votre nom.');$('#v-name').focus();return}
+  var n=(S.settings.visitWhatsapp||'').replace(/\D/g,'');
+  if(!n){toast('Le formulaire n\'est pas encore configuré. Merci d\'utiliser la section Contact.');return}
+  var d=g('v-date'),ds=d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'à préciser';
+  var t=['Bonjour, je souhaite planifier une visite au Centre Œuvre Évangélique.','','Nom : '+g('v-name'),'Téléphone : '+(g('v-phone')||'—'),'Date : '+ds,'Culte : '+g('v-time'),'Personnes : '+(g('v-nb')||'1')];
+  if(g('v-msg'))t.push('Message : '+g('v-msg'));
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
+});
 
-      <div style="background:#071326;color:#f8fafc;border-radius:20px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 16px 32px rgba(7,19,38,0.2);">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <button
-            id="coe-main-audio-btn"
-            type="button"
-            aria-label="Lire ou mettre en pause"
-            style="width:48px;height:48px;border-radius:999px;border:none;background:#eab308;color:#0f172a;font-size:18px;font-weight:800;cursor:pointer;flex-shrink:0;"
-          >▶</button>
-          <div>
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:#fbbf24;">EN ÉCOUTE</div>
-            <div id="coe-now-playing-title" style="font-size:18px;font-weight:700;">La puissance de la prière fervente du juste</div>
-            <div id="coe-now-playing-speaker" style="font-size:13px;color:#cbd5e1;">Évangéliste Marc Kouassi</div>
-          </div>
-        </div>
+/* ---------- Utilitaires ---------- */
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3200)}
+function renderAll(){Object.keys(R).forEach(renderList);renderBible();renderQuiz();renderBoard();renderSocials()}
+function applyAll(){applyTheme();applyTexts();applyImages();applyBg();renderAll()}
 
-        <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;max-width:440px;">
-          <span id="coe-audio-current" style="font-size:12px;font-variant-numeric:tabular-nums;color:#cbd5e1;">00:00</span>
-          <input
-            id="coe-audio-seek"
-            type="range"
-            min="0"
-            max="100"
-            value="0"
-            style="flex:1;accent-color:#eab308;cursor:pointer;"
-          />
-          <span id="coe-audio-duration" style="font-size:12px;font-variant-numeric:tabular-nums;color:#cbd5e1;">00:00</span>
-        </div>
-      </div>
+/* ---------- Mode administrateur ---------- */
+var editing=false,dirty=false,activeEl=null,activeSec=null;
+var CLOUD='wmgnstoi',PRESET='coe_uploads';
+var bar=document.createElement('div');bar.id='coebar';
+bar.innerHTML='<span id="st" style="color:#fbbf24;font-weight:600"></span>'+
+ '<label class="eo"><span>Texte</span><input id="c-text" type="color" value="#ffffff"></label>'+
+ '<label class="eo"><span>Bloc</span><input id="c-bloc" type="color" value="#0b1120"></label>'+
+ '<button type="button" class="eo" id="b-theme" style="background:#64748b;color:#fff">Thème</button>'+
+ '<button type="button" class="eo" id="b-set" style="background:#fb923c;color:#0f172a">Réglages & visites</button>'+
+ '<button type="button" class="eo" id="b-logo" style="background:#a78bfa;color:#0f172a">Logo</button>'+
+ '<button type="button" class="eo" id="b-hero" style="background:#38bdf8;color:#0f172a">Image d\'accueil</button>'+
+ '<button type="button" id="b-edit" style="background:#f59e0b;color:#0f172a">Mode édition</button>'+
+ '<button type="button" class="eo" id="b-save" style="background:#10b981;color:#0f172a">Enregistrer</button>'+
+ '<button type="button" id="b-out" style="background:#334155;color:#fff">Déconnexion</button>';
+document.body.appendChild(bar);
+var modal=document.createElement('div');modal.id='coemodal';
+modal.innerHTML='<div class="mbox" role="dialog" aria-modal="true"><div class="mh"><b id="mt"></b><button type="button" id="mx" class="b2" aria-label="Fermer">✕</button></div><div id="mb"></div><p id="ms"></p><div class="mf"><button type="button" id="mc" class="b2">Annuler</button><button type="button" id="mo" class="b1">Valider</button></div></div>';
+document.body.appendChild(modal);
 
-      <div id="coe-custom-sermons-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:26px;"></div>
-    </div>
-  </section>
+var onOk=null,mgr=null;
+function status(m){$('#st').textContent=m||''}
+function mark(m){dirty=true;status(m||'Modifications non enregistrées — clique Enregistrer')}
+function openModal(title,html,ok,label){$('#mt').textContent=title;$('#mb').innerHTML=html;$('#ms').textContent='';$('#mo').textContent=label||'Valider';$('#mo').style.display=ok?'':'none';onOk=ok;modal.style.display='flex'}
+function closeModal(){modal.style.display='none';$('#mb').innerHTML='';onOk=null;mgr=null}
+$('#mx').addEventListener('click',closeModal);$('#mc').addEventListener('click',closeModal);
+$('#mo').addEventListener('click',async function(){
+  if(!onOk){closeModal();return}var b=$('#mo');b.disabled=true;
+  try{var r=await onOk();if(r!==false)closeModal()}catch(e){$('#ms').textContent=e.message}finally{b.disabled=false}
+});
+async function cloud(f,type){
+  var fd=new FormData();fd.append('file',f);fd.append('upload_preset',PRESET);
+  var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/'+type+'/upload',{method:'POST',body:fd});
+  if(!r.ok)throw new Error("Échec de l'envoi du fichier");return (await r.json()).secure_url;
+}
+function pickFile(accept){return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){res(i.files[0]||null)};i.click()})}
+async function setImg(key){
+  var f=await pickFile('image/*');if(!f)return;status('Envoi en cours…');
+  try{S.img[key]=await cloud(f,'image');applyImages();mark()}catch(e){status(e.message)}
+}
+function form(title,fields,vals,done){
+  var h=fields.map(function(f){var k=f[0],t=f[2],v=vals[k]==null?'':vals[k],inp;
+    if(t==='area')inp='<textarea data-f="'+k+'" rows="3">'+esc(v)+'</textarea>';
+    else if(t==='sel')inp='<select data-f="'+k+'">'+Object.keys(f[3]).map(function(a){return '<option value="'+a+'"'+(a===v?' selected':'')+'>'+esc(f[3][a])+'</option>'}).join('')+'</select>';
+    else if(t==='img'||t==='audio')inp='<input type="file" data-f="'+k+'" accept="'+(t==='img'?'image/*':'audio/*')+'">'+(v?'<small>Fichier actuel conservé si tu n\'en choisis pas un nouveau.</small>':'');
+    else inp='<input data-f="'+k+'" type="'+(t==='num'?'number':'text')+'" value="'+esc(v)+'">';
+    return '<label><span>'+esc(f[1])+'</span>'+inp+'</label>'}).join('');
+  openModal(title,h,async function(){
+    var out={};
+    for(var i=0;i<fields.length;i++){var k=fields[i][0],t=fields[i][2],el=$('[data-f="'+k+'"]',modal);
+      if(t==='img'||t==='audio'){var f=el.files[0];if(f){$('#ms').textContent='Envoi de '+f.name+'…';out[k]=await cloud(f,t==='img'?'image':'video')}else out[k]=vals[k]||''}
+      else out[k]=t==='num'?(Number(el.value)||0):el.value.trim()}
+    return done(out);
+  });
+}
+function editItem(l,i,back){
+  var L=LISTS[l],isNew=i<0,vals=isNew?Object.assign({},L.t):Object.assign({},S[l][i]);
+  form((isNew?'Ajouter — ':'Modifier — ')+L.n,L.f,vals,function(o){
+    if(!o[L.f[0][0]]){$('#ms').textContent='Le premier champ est obligatoire.';return false}
+    if(l==='quiz'&&!(o.answer>=1&&o.answer<=4)){$('#ms').textContent='La bonne réponse doit être un nombre de 1 à 4.';return false}
+    if(isNew)S[l].push(o);else S[l][i]=o;renderList(l);if(l==='bible')renderBible();if(l==='quiz')renderQuiz();mark();
+    if(back)setTimeout(function(){manage(l)},0);
+  });
+}
+function delItem(l,i){if(confirm('Supprimer cet élément ?')){S[l].splice(i,1);renderList(l);if(l==='bible')renderBible();if(l==='quiz')renderQuiz();mark('Élément supprimé — clique Enregistrer')}}
+function manage(l){
+  var draw=function(){$('#mb').innerHTML=(S[l].map(function(x,i){return '<div class="mrow"><span>'+esc(LBL[l](x)||'(sans titre)')+'</span><span><button type="button" data-mi="'+i+'">✎</button> <button type="button" data-md="'+i+'">✕</button></span></div>'}).join('')||'<p>Aucun élément.</p>')+'<button type="button" class="b1" data-mn>+ Ajouter</button>'};
+  openModal('Gérer — '+LISTS[l].n+'s','',null);draw();mgr={l:l,draw:draw};
+}
+modal.addEventListener('click',function(e){
+  if(!mgr)return;var a=e.target.closest('[data-mi],[data-md],[data-mn]');if(!a)return;var l=mgr.l;
+  if(a.hasAttribute('data-mn')){editItem(l,-1,true)}
+  else if(a.hasAttribute('data-mi')){editItem(l,+a.dataset.mi,true)}
+  else if(confirm('Supprimer cet élément ?')){S[l].splice(+a.dataset.md,1);renderList(l);if(l==='bible')renderBible();if(l==='quiz')renderQuiz();mark();mgr.draw()}
+});
+function hex(c){var m=(c||'').match(/\d+(\.\d+)?/g);if(!m||m.length<3)return '#000000';return '#'+m.slice(0,3).map(function(n){return Number(n).toString(16).padStart(2,'0')}).join('')}
+function setEdit(on){
+  editing=on;document.body.classList.toggle('editing',on);
+  $$('[data-k]').forEach(function(el){el.contentEditable=on?'true':'false'});
+  $('#b-edit').textContent=on?"Quitter l'édition":'Mode édition';
+  status(on?'Édition active : clique sur un texte pour le modifier':'');
+}
+$('#b-edit').addEventListener('click',function(){setEdit(!editing)});
+$('#b-logo').addEventListener('click',function(){setImg('logo')});
+$('#b-hero').addEventListener('click',function(){setImg('hero')});
+$('#b-theme').addEventListener('click',function(){
+  var row=function(k,l){return '<label><span>'+l+'</span><input type="color" data-t="'+k+'" value="'+S.theme[k]+'" style="height:42px;padding:2px"></label>'};
+  openModal('Thème du site',row('gold','Couleur d\'accent (boutons, titres dorés)')+row('night','Fond sombre principal')+row('cream','Fond clair principal'),function(){
+    $$('[data-t]',modal).forEach(function(i){S.theme[i.dataset.t]=i.value});applyTheme();mark()});
+});
+$('#b-set').addEventListener('click',function(){
+  form('Réglages & demandes de visite',[
+    ['visitWhatsapp','Numéro WhatsApp qui reçoit les demandes de visite (avec indicatif, ex. 2250707070707)'],
+    ['facebook','Lien Facebook (https://…)'],['youtube','Lien YouTube (https://…)'],['instagram','Lien Instagram (https://…)']],S.settings,function(o){
+    o.visitWhatsapp=o.visitWhatsapp.replace(/\D/g,'');
+    if(o.visitWhatsapp&&o.visitWhatsapp.length<8){$('#ms').textContent="Numéro trop court : ajoute l'indicatif du pays.";return false}
+    Object.assign(S.settings,o);renderSocials();mark();
+  });
+});
+$('#c-text').addEventListener('input',function(e){if(!activeEl)return;S.col[activeEl.dataset.k]=e.target.value;activeEl.style.color=e.target.value;mark()});
+$('#c-bloc').addEventListener('input',function(e){if(!activeSec)return;S.bg[activeSec.id]=e.target.value;activeSec.style.background=e.target.value;mark()});
+$('#b-save').addEventListener('click',async function(){
+  if(!COE.save){status('Enregistrement indisponible (hors ligne)');return}
+  status('Enregistrement…');
+  try{await COE.save({config:JSON.parse(JSON.stringify(S)),updatedAt:new Date().toISOString()});dirty=false;setEdit(false);status('Tout est enregistré ✓')}
+  catch(e){status('Erreur : '+e.message)}
+});
+$('#b-out').addEventListener('click',function(){if(COE.logout)COE.logout()});
+$('#admin-link').addEventListener('click',function(e){
+  e.preventDefault();if(editing)return;
+  openModal('Connexion administrateur','<label><span>E-mail</span><input id="a-m" type="email" autocomplete="username"></label><label><span>Mot de passe</span><input id="a-p" type="password" autocomplete="current-password"></label>',async function(){
+    if(!COE.login){$('#ms').textContent='Service de connexion indisponible.';return false}
+    try{await COE.login($('#a-m').value.trim(),$('#a-p').value)}catch(err){$('#ms').textContent='Identifiants incorrects.';return false}
+  },'Se connecter');
+});
 
-  <!-- ÉVÉNEMENTS -->
-  <section id="evenements" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
-    <div class="coe-container">
-      <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:8px;">
-        AGENDA COMMUNAUTAIRE
-      </div>
-      <h2 style="margin:0 0 28px;font-size:clamp(1.9rem,3.6vw,2.75rem);">Événements à venir</h2>
+/* Interception en mode édition */
+document.addEventListener('click',function(e){
+  if(!editing)return;var t=e.target;
+  if(t.closest('.ed,.edbar,#coebar,#coemodal,#burger'))return;
+  var im=t.closest('[data-img]');
+  if(im){e.preventDefault();e.stopPropagation();setImg(im.dataset.img);return}
+  if(t.closest('a,button,label')){e.preventDefault();e.stopPropagation()}
+},true);
+document.addEventListener('click',function(e){
+  if(!editing)return;var a=e.target.closest('[data-ed],[data-del],[data-add],[data-mng]');
+  if(a){if(a.dataset.ed){var p=a.dataset.ed.split(':');editItem(p[0],+p[1])}
+    else if(a.dataset.del){var q=a.dataset.del.split(':');delItem(q[0],+q[1])}
+    else if(a.dataset.add)editItem(a.dataset.add,-1);
+    else manage(a.dataset.mng);return}
+  var s=e.target.closest('section[id],footer[id]');if(s){activeSec=s;$('#c-bloc').value=hex(getComputedStyle(s).backgroundColor)}
+});
+document.addEventListener('focusin',function(e){if(!editing)return;var k=e.target.closest&&e.target.closest('[data-k]');if(k){activeEl=k;$('#c-text').value=hex(getComputedStyle(k).color)}});
+document.addEventListener('input',function(e){if(!editing)return;var el=e.target.closest&&e.target.closest('[data-k]');if(el){S.texts[el.dataset.k]=el.textContent.trim();links();mark()}});
+document.addEventListener('keydown',function(e){if(editing&&e.key==='Enter'&&e.target.closest&&e.target.closest('[data-k]'))e.preventDefault()});
+document.addEventListener('paste',function(e){if(!editing||!e.target.closest||!e.target.closest('[data-k]'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
 
-      <div id="coe-events-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;">
-        <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div>14</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">DÉC</div>
-            </div>
-            <span style="background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">Entrée Libre</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;">Grande Soirée de Louange & Grâce</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">
-            Une soirée spéciale d'adoration avec la chorale du Centre Œuvre Évangélique pour rendre grâce à Dieu pour l'année écoulée.
-          </p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 18h00 - 21h00</span>
-            <span>📍 Grand Temple, Centre Œuvre Évangélique</span>
-          </div>
-        </article>
-
-        <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div>20</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">DÉC</div>
-            </div>
-            <span style="background:#d1fae5;color:#065f46;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">Action Sociale</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;">Arbre de Noël & Partage Solidaire</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">
-            Un moment festif pour les enfants de l'église et du quartier : chants, spectacles bibliques, repas fraternel et remise de cadeaux.
-          </p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 14h00 - 17h30</span>
-            <span>📍 Salle Polyvalente COE</span>
-          </div>
-        </article>
-
-        <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div>31</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">DÉC</div>
-            </div>
-            <span style="background:#ede9fe;color:#5b21b6;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">Veillée Spéciale</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;">Grande Veillée de Traversée 2027</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">
-            Entrons ensemble dans la nouvelle année dans la prière, la prophétie et l'adoration sous le regard bienveillant de Dieu.
-          </p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 21h00 - 01h00</span>
-            <span>📍 Grand Temple, Centre Œuvre Évangélique</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ESPACE DONS -->
-  <section id="espace-dons" style="background:#0f172a;color:#f8fafc;padding:72px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-        <div>
-          <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">ESPACE DONS</div>
-          <h2 style="margin:4px 0 0;font-size:28px;">Offrandes, Dîmes & Soutien</h2>
-        </div>
-        <button type="button" class="coe-nav-btn" data-go="#contact">Aller à Contact →</button>
-      </div>
-      <p id="site-donations" style="margin:0 0 24px;color:#cbd5e1;line-height:1.6;">
-        Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-        <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
-          <strong style="color:#fbbf24;">Wave</strong>
-          <p id="site-don-wave" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 01</p>
-        </div>
-        <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
-          <strong style="color:#fbbf24;">Orange Money</strong>
-          <p id="site-don-om" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 02</p>
-        </div>
-        <div style="background:#1e293b;border-radius:16px;padding:18px;border:1px solid #334155;">
-          <strong style="color:#fbbf24;">Moov Money</strong>
-          <p id="site-don-moov" style="margin:6px 0 0;color:#e2e8f0;">+225 01 00 00 00 03</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ESPACE CONTACT & PRIÈRE -->
-  <footer id="contact" style="background:#070d19;color:#cbd5e1;padding:56px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
-        <div>
-          <strong style="color:#f8fafc;">Adresse</strong>
-          <p id="site-contact-address" style="margin:6px 0 0;">Abidjan, Côte d'Ivoire — Centre Œuvre Évangélique</p>
-        </div>
-        <div>
-          <strong style="color:#f8fafc;">Téléphone</strong>
-          <p id="site-contact-phone" style="margin:6px 0 0;">+225 27 00 00 00 00</p>
-        </div>
-        <div>
-          <strong style="color:#f8fafc;">Email</strong>
-          <p id="site-contact-email" style="margin:6px 0 0;">contact@centre-oeuvre-evangelique.org</p>
-        </div>
-      </div>
-
-      <div id="priere-requete" style="margin-top:36px;background:#0f172a;border:1px solid #334155;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;">
-        <h3 style="margin:0;font-size:22px;color:#f8fafc;">🙏 Besoin de prière ?</h3>
-        <p style="margin:0;color:#94a3b8;line-height:1.6;">
-          Confie-nous ton sujet de prière. Notre équipe d'intercession portera ta demande devant Dieu.
-        </p>
-        <input id="req-name" type="text" placeholder="Ton prénom (facultatif)"
-          style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;font-size:14px;" />
-        <textarea id="req-msg" rows="3" placeholder="Ton sujet de prière..."
-          style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;font-size:14px;"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-req-wa" type="button" class="coe-btn-gold">💬 Envoyer par WhatsApp</button>
-          <button id="btn-req-mail" type="button" class="coe-btn-ghost">✉️ Envoyer par e-mail</button>
-        </div>
-      </div>
-
-      <p style="margin:28px 0 0;font-size:12.5px;color:#64748b;text-align:center;">
-        © Centre Œuvre Évangélique — « Allez, faites de toutes les nations des disciples. » (Matthieu 28:19)
-      </p>
-    </div>
-  </footer>
-
-  <!-- NAVIGATION + DEMANDE DE PRIÈRE (indépendant de Firebase) -->
-  <script>
-  (function () {
-    var header = document.getElementById("site-header");
-    function setHeaderH() {
-      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+/* Interface exposée au module Firebase */
+var COE=window.COE={
+  S:S,
+  setUser:function(u){bar.style.display=u?'flex':'none';if(!u&&editing)setEdit(false);$('#admin-link').style.display=u?'none':''},
+  applyRemote:function(d){
+    var c=d.config||{};
+    ['texts','col','bg','img','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
+    ['values','schedule','pastors','sermons','events','donations','prayers','bible','quiz'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
+    if(!d.config){ /* anciennes données du site : on les récupère */
+      if(Array.isArray(d.sermons))S.sermons=d.sermons;if(Array.isArray(d.pastors))S.pastors=d.pastors;
+      if(Array.isArray(d.events))S.events=DEF.events.concat(d.events);
+      if(d.logoUrl)S.img.logo=d.logoUrl;if(d.images&&d.images['site-pastor-photo'])S.img.pastor=d.images['site-pastor-photo'];
     }
-    setHeaderH();
-    window.addEventListener("resize", setHeaderH);
-
-    function go(sel) {
-      var el = document.querySelector(sel);
-      if (!el) return;
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (history.replaceState) history.replaceState(null, "", sel);
-    }
-
-    document.addEventListener("click", function (e) {
-      if (window.__coeEditing) return;
-      var t = e.target.closest("[data-go]");
-      if (t) {
-        e.preventDefault();
-        go(t.getAttribute("data-go"));
-      }
-    });
-
-    // Surligne le bouton de la section visible
-    var ids = ["accueil","apropos","espace-priere","espace-bible","espace-jeux","predications","evenements","espace-dons","contact"];
-    var navBtns = document.querySelectorAll(".coe-nav [data-go]");
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          navBtns.forEach(function (b) {
-            b.classList.toggle("is-active", b.getAttribute("data-go") === "#" + en.target.id);
-          });
-          }, { rootMargin: "-40% 0px -45% 0px", threshold: 0 });
-      ids.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) io.observe(el);
-      });
-    }
-
-    // Envoi de la demande de prière (WhatsApp ou e-mail)
-    function getPrayerText() {
-      var nameEl = document.getElementById("req-name");
-      var msgEl = document.getElementById("req-msg");
-      var name = nameEl ? nameEl.value.trim() : "";
-      var msg = msgEl ? msgEl.value.trim() : "";
-      return { name: name, msg: msg };
-    }
-
-    var btnWa = document.getElementById("btn-req-wa");
-    if (btnWa) {
-      btnWa.addEventListener("click", function () {
-        if (window.__coeEditing) return;
-        var p = getPrayerText();
-        if (!p.msg) {
-          alert("Merci d'écrire ton sujet de prière avant l'envoi.");
-          return;
-        }
-        var phoneEl = document.getElementById("site-contact-phone");
-        var rawPhone = phoneEl ? phoneEl.textContent.replace(/\D/g, "") : "2252700000000";
-        var text = "Bonjour Centre Œuvre Évangélique, demande de prière" +
-          (p.name ? " de " + p.name : "") + " : " + p.msg;
-        window.open("https://wa.me/" + rawPhone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      });
-    }
-
-    var btnMail = document.getElementById("btn-req-mail");
-    if (btnMail) {
-      btnMail.addEventListener("click", function () {
-        if (window.__coeEditing) return;
-        var p = getPrayerText();
-        if (!p.msg) {
-          alert("Merci d'écrire ton sujet de prière avant l'envoi.");
-          return;
-        }
-        var emailEl = document.getElementById("site-contact-email");
-        var toEmail = emailEl ? emailEl.textContent.trim() : "contact@centre-oeuvre-evangelique.org";
-        var subject = "Demande de prière" + (p.name ? " — " + p.name : "");
-        window.location.href =
-          "mailto:" + encodeURIComponent(toEmail) +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(p.msg);
-      });
-    }
-  })();
-  </script>
-
-  <!-- PRIÈRE, BIBLE, QUIZ + BOOSTERS, AUDIO, CLOUDINARY & FIRESTORE -->
-  <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
-      authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
-      projectId: "centre-oeuvre-evangelique",
-      storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
-      messagingSenderId: "364452640963",
-      appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
-      measurementId: "G-J6SJYD4BYV"
-    };
-
-    const CLOUDINARY_CLOUD_NAME = "wmgnstoi";
-    const CLOUDINARY_UPLOAD_PRESET = "coe_uploads";
-
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const siteDocRef = doc(db, "coe_site", "main_content");
-
-    ["coe-live-edit-bar", "coe-universal-modal"].forEach((id) => {
-      document.getElementById(id)?.remove();
-    });
-
-    // --- ESPACE PRIÈRE QUOTIDIENNE ---
-    const PRAYERS_BY_THEME = {
-      foi: [
-        "Père céleste, ravive la flamme de ma foi aujourd'hui et aide-moi à avancer avec assurance même lorsque le chemin semble étroit. Amen.",
-        "Seigneur, apprends-moi à m'appuyer sur Ta fidélité plutôt que sur mes seules forces, afin de tenir ferme dans chaque épreuve. Amen."
-      ],
-      famille: [
-        "Dieu de paix, bénis ma famille et mon foyer, apporte l'unité, l'écoute et la tendresse entre chacun de nous. Amen.",
-        "Seigneur, protège nos maisons, guide nos enfants et fais régner l'harmonie et le pardon au milieu de nous. Amen."
-      ],
-      louange: [
-        "Mon Dieu, je Te dis merci pour le souffle de vie, pour Tes bienfaits discrets et pour Ta grâce renouvelée à chaque matin. Amen.",
-        "Seigneur, que mon cœur chante Ta bonté et garde la mémoire de tout ce que Tu as déjà accompli dans ma vie. Amen."
-      ],
-      esperance: [
-        "Dieu d'espérance, dépose une lumière nouvelle dans mon esprit aujourd'hui et ouvre des portes de bénédiction et de joie. Amen.",
-        "Seigneur, restaure ce qui a été fatigué et donne-moi un regard confiant tourné vers l'avenir que Tu prépares. Amen."
-      ]
-    };
-
-    const prayerSelect = document.getElementById("prayer-theme-select");
-    const prayerOutput = document.getElementById("daily-prayer-output");
-
-    document.getElementById("btn-generate-prayer")?.addEventListener("click", () => {
-      if (isEditing) return;
-      const theme = prayerSelect?.value || "foi";
-      const list = PRAYERS_BY_THEME[theme] || PRAYERS_BY_THEME.foi;
-      const current = prayerOutput?.textContent?.trim() || "";
-      const candidates = list.filter((p) => p !== current);
-      const pool = candidates.length ? candidates : list;
-      if (prayerOutput) prayerOutput.textContent = pool[Math.floor(Math.random() * pool.length)];
-    });
-
-    document.getElementById("btn-copy-prayer")?.addEventListener("click", async () => {
-      if (isEditing || !prayerOutput?.textContent) return;
-      try {
-        await navigator.clipboard.writeText(prayerOutput.textContent.trim());
-        if (liveStatus) liveStatus.textContent = "Prière copiée !";
-      } catch (_) {}
-    });
-
-    // --- ESPACE BIBLE ---
-    const BIBLE_ENTRIES = [
-      { book: "Genèse", ref: "Genèse 12", topic: "Appel & Promesse", summary: "Dieu invite Abram à partir vers un pays qu'Il lui montrera et lui promet une descendance et une bénédiction." },
-      { book: "Psaumes", ref: "Psaume 23", topic: "Berger & Paix", summary: "L'image du berger qui conduit, apaise et restaure l'âme, offrant sécurité même dans les passages sombres." },
-      { book: "Proverbes", ref: "Proverbes 3", topic: "Sagesse & Confiance", summary: "Appel à placer sa confiance dans le Seigneur de tout son cœur et à cultiver la droiture et la bienveillance." },
-      { book: "Évangiles", ref: "Matthieu 5", topic: "Béatitudes & Lumière", summary: "Enseignement sur la douceur, la miséricorde et la paix, et invitation à être lumière et sel dans son entourage." },
-      { book: "Épîtres", ref: "Romains 8", topic: "Espérance & Soutien", summary: "Assurance que l'amour de Dieu accompagne les croyants et que l'Esprit soutient dans la faiblesse." }
-    ];
-
-    const bibleBookSelect = document.getElementById("bible-book-select");
-    const bibleSearchInput = document.getElementById("bible-search-input");
-    const bibleListEl = document.getElementById("bible-passages-list");
-
-    function renderBibleEntries() {
-      if (!bibleListEl) return;
-      const selectedBook = bibleBookSelect?.value || "all";
-      const query = (bibleSearchInput?.value || "").trim().toLowerCase();
-
-      const filtered = BIBLE_ENTRIES.filter((entry) => {
-        const matchBook = selectedBook === "all" || entry.book === selectedBook;
-        const matchQuery =
-          !query ||
-          entry.ref.toLowerCase().includes(query) ||
-          entry.topic.toLowerCase().includes(query) ||
-          entry.summary.toLowerCase().includes(query);
-        return matchBook && matchQuery;
-      });
-
-      if (!filtered.length) {
-        bibleListEl.innerHTML = `<div style="font-size:13px;color:#94a3b8;">Aucun passage trouvé pour ce filtre.</div>`;
-        return;
-      }
-
-      bibleListEl.innerHTML = filtered
-        .map(
-          (item) => `
-          <div style="background:#0b1120;border:1px solid #334155;border-radius:12px;padding:14px;">
-            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
-              <strong style="color:#fbbf24;font-size:13.5px;">${item.ref}</strong>
-              <span style="font-size:11px;color:#38bdf8;font-weight:700;">${item.topic}</span>
-            </div>
-            <p style="margin:0;font-size:13px;color:#cbd5e1;line-height:1.55;">${item.summary}</p>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    bibleBookSelect?.addEventListener("change", renderBibleEntries);
-    bibleSearchInput?.addEventListener("input", renderBibleEntries);
-    document.getElementById("btn-bible-reset")?.addEventListener("click", () => {
-      if (bibleBookSelect) bibleBookSelect.value = "all";
-      if (bibleSearchInput) bibleSearchInput.value = "";
-      renderBibleEntries();
-    });
-    renderBibleEntries();
-
-    // --- ESPACE JEUX (QUIZ BIBLIQUE + BOOSTERS + TABLEAU DES JOUEURS) ---
-    const QUIZ_QUESTIONS = [
-      {
-        q: "Quel personnage biblique a construit une arche pour traverser le déluge ?",
-        options: ["Noé", "Moïse", "David", "Salomon"],
-        answer: 0,
-        hint: "Il a reçu des instructions précises sur les dimensions de l'arche."
-      },
-      {
-        q: "Dans quel livre biblique trouve-t-on le Psaume 23 ?",
-        options: ["Genèse", "Psaumes", "Exode", "Actes"],
-        answer: 1,
-        hint: "C'est un recueil de chants et de prières poétiques."
-      },
-      {
-        q: "Qui a affronté Goliath avec une fronde et une pierre ?",
-        options: ["Josué", "Élie", "David", "Daniel"],
-        answer: 2,
-        hint: "Il deviendra plus tard roi d'Israël."
-      },
-      {
-        q: "Quel don spirituel est particulièrement associé à la sagesse demandée par Salomon ?",
-        options: ["Le discernement", "La richesse seule", "La colère", "L'orgueil"],
-        answer: 0,
-        hint: "Il a demandé un cœur attentif pour discerner le bien et le mal."
-      }
-    ];
-
-    let quizIndex = 0;
-    let quizScore = 0;
-    let quizStreak = 0;
-    let quizAnswered = false;
-    let boosters = { b5050: 2, hint: 2, double: 2 };
-    let doubleActive = false;
-    let leaderboard = JSON.parse(localStorage.getItem("coe_quiz_scores") || "[]");
-
-    const quizCounterEl = document.getElementById("quiz-question-counter");
-    const quizQuestionEl = document.getElementById("quiz-question-text");
-    const quizOptionsEl = document.getElementById("quiz-options-list");
-    const quizFeedbackEl = document.getElementById("quiz-feedback");
-    const quizHintBoxEl = document.getElementById("quiz-hint-box");
-    const quizScoreEl = document.getElementById("quiz-score-val");
-    const quizStreakEl = document.getElementById("quiz-streak-val");
-    const count5050El = document.getElementById("count-5050");
-    const countHintEl = document.getElementById("count-hint");
-    const countDoubleEl = document.getElementById("count-double");
-    const leaderboardEl = document.getElementById("quiz-leaderboard");
-
-    function syncQuizHud() {
-      if (quizScoreEl) quizScoreEl.textContent = String(quizScore);
-      if (quizStreakEl) quizStreakEl.textContent = String(quizStreak);
-      if (count5050El) count5050El.textContent = String(boosters.b5050);
-      if (countHintEl) countHintEl.textContent = String(boosters.hint);
-      if (countDoubleEl) countDoubleEl.textContent = String(boosters.double);
-    }
-
-    function renderLeaderboard() {
-      if (!leaderboardEl) return;
-      if (!leaderboard.length) {
-        leaderboardEl.innerHTML = `<div style="font-size:12.5px;color:#94a3b8;">Aucun score enregistré pour l'instant.</div>`;
-        return;
-      }
-      const sorted = [...leaderboard].sort((a, b) => b.score - a.score).slice(0, 6);
-      leaderboardEl.innerHTML = sorted
-        .map(
-          (row, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px 12px;border-radius:10px;font-size:13px;">
-            <span><strong>#${i + 1}</strong> ${row.name}</span>
-            <span style="color:#fbbf24;font-weight:700;">${row.score} pts</span>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function renderQuizQuestion() {
-      const item = QUIZ_QUESTIONS[quizIndex % QUIZ_QUESTIONS.length];
-      quizAnswered = false;
-      doubleActive = false;
-      if (quizCounterEl) {
-        quizCounterEl.textContent = `Question ${(quizIndex % QUIZ_QUESTIONS.length) + 1} / ${QUIZ_QUESTIONS.length}`;
-      }
-      if (quizQuestionEl) quizQuestionEl.textContent = item.q;
-      if (quizFeedbackEl) quizFeedbackEl.textContent = "";
-      if (quizHintBoxEl) {
-        quizHintBoxEl.style.display = "none";
-        quizHintBoxEl.textContent = "";
-      }
-      if (!quizOptionsEl) return;
-
-      quizOptionsEl.innerHTML = "";
-      item.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.optIdx = String(idx);
-        btn.textContent = opt;
-        btn.style.cssText =
-          "text-align:left;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;";
-        btn.addEventListener("click", () => {
-          if (isEditing || quizAnswered) return;
-          quizAnswered = true;
-          const isCorrect = idx === item.answer;
-          if (isCorrect) {
-            const gained = doubleActive ? 20 : 10;
-            quizScore += gained;
-            quizStreak += 1;
-            btn.style.background = "#dcfce7";
-            btn.style.borderColor = "#16a34a";
-            if (quizFeedbackEl) {
-              quizFeedbackEl.style.color = "#15803d";
-              quizFeedbackEl.textContent = `Bonne réponse ! +${gained} pts${doubleActive ? " (Booster x2 actif)" : ""}.`;
-            }
-          } else {
-            quizStreak = 0;
-            btn.style.background = "#fee2e2";
-            btn.style.borderColor = "#dc2626";
-            const rightBtn = quizOptionsEl.querySelector(`[data-opt-idx="${item.answer}"]`);
-            if (rightBtn) {
-              rightBtn.style.background = "#dcfce7";
-              rightBtn.style.borderColor = "#16a34a";
-            }
-            if (quizFeedbackEl) {
-              quizFeedbackEl.style.color = "#b91c1c";
-              quizFeedbackEl.textContent = `Réponse attendue : ${item.options[item.answer]}.`;
-            }
-          }
-          doubleActive = false;
-          syncQuizHud();
-        });
-        quizOptionsEl.appendChild(btn);
-      });
-      syncQuizHud();
-    }
-
-    document.getElementById("booster-5050")?.addEventListener("click", () => {
-      if (isEditing || quizAnswered || boosters.b5050 <= 0) return;
-      const item = QUIZ_QUESTIONS[quizIndex % QUIZ_QUESTIONS.length];
-      const wrongBtns = Array.from(quizOptionsEl?.querySelectorAll("button") || []).filter(
-        (b) => Number(b.dataset.optIdx) !== item.answer
-      );
-      wrongBtns.slice(0, 2).forEach((b) => {
-        b.disabled = true;
-        b.style.opacity = "0.35";
-      });
-      boosters.b5050 -= 1;
-      syncQuizHud();
-    });
-
-    document.getElementById("booster-hint")?.addEventListener("click", () => {
-      if (isEditing || boosters.hint <= 0) return;
-      const item = QUIZ_QUESTIONS[quizIndex % QUIZ_QUESTIONS.length];
-      if (quizHintBoxEl) {
-        quizHintBoxEl.textContent = `Indice : ${item.hint}`;
-        quizHintBoxEl.style.display = "block";
-      }
-      boosters.hint -= 1;
-      syncQuizHud();
-    });
-
-    document.getElementById("booster-double")?.addEventListener("click", () => {
-      if (isEditing || quizAnswered || doubleActive || boosters.double <= 0) return;
-      doubleActive = true;
-      boosters.double -= 1;
-      if (quizFeedbackEl) {
-        quizFeedbackEl.style.color = "#15803d";
-        quizFeedbackEl.textContent = "Booster x2 activé pour cette question !";
-      }
-      syncQuizHud();
-    });
-
-    document.getElementById("btn-quiz-next")?.addEventListener("click", () => {
-      if (isEditing) return;
-      quizIndex += 1;
-      renderQuizQuestion();
-    });
-
-    document.getElementById("btn-quiz-reset")?.addEventListener("click", () => {
-      if (isEditing) return;
-      boosters = { b5050: 2, hint: 2, double: 2 };
-      quizScore = 0;
-      quizStreak = 0;
-      renderQuizQuestion();
-    });
-
-    document.getElementById("btn-save-player-score")?.addEventListener("click", () => {
-      if (isEditing) return;
-      const nameInput = document.getElementById("quiz-player-name");
-      const playerName = (nameInput?.value || "").trim() || "Joueur";
-      leaderboard.push({ name: playerName, score: quizScore });
-      localStorage.setItem("coe_quiz_scores", JSON.stringify(leaderboard));
-      if (nameInput) nameInput.value = "";
-      renderLeaderboard();
-    });
-
-    renderQuizQuestion();
-    renderLeaderboard();
-
-    // --- ÉDITION EN DIRECT, AUDIO, CLOUDINARY & FIRESTORE ---
-    let isEditing = false;
-    window.__coeEditing = false;
-    let hasUnsavedChanges = false;
-    let activeTextEl = null;
-    let activeBgEl = null;
-    let savedImages = {};
-    let customLogoUrl = "";
-    let customPageBgColor = "";
-    let customPageBgImage = "";
-    let customSermons = [];
-    let customEvents = [];
-    let customPastors = [];
-    let pendingConfirmAction = null;
-
-    const audioEl = new Audio();
-    const mainAudioBtn = document.getElementById("coe-main-audio-btn");
-    const nowPlayingTitle = document.getElementById("coe-now-playing-title");
-    const nowPlayingSpeaker = document.getElementById("coe-now-playing-speaker");
-    const audioCurrent = document.getElementById("coe-audio-current");
-    const audioDuration = document.getElementById("coe-audio-duration");
-    const audioSeek = document.getElementById("coe-audio-seek");
-
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return "00:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function syncSermonButtonsState() {
-      document.querySelectorAll("[data-play-sr]").forEach((btn) => {
-        const idx = Number(btn.getAttribute("data-play-sr"));
-        const item = customSermons[idx];
-        const isThisPlaying = item && item.audioUrl && audioEl.src === item.audioUrl && !audioEl.paused;
-        btn.textContent = isThisPlaying ? "❚❚ Pause" : "▶ Écouter";
-      });
-    }
-
-    function playTrack(url, title, speaker) {
-      if (!url) {
-        if (liveStatus) liveStatus.textContent = "Aucun fichier audio sur cette prédication";
-        return;
-      }
-      if (title && nowPlayingTitle) nowPlayingTitle.textContent = title;
-      if (speaker && nowPlayingSpeaker) nowPlayingSpeaker.textContent = speaker;
-
-      if (audioEl.src === url && !audioEl.paused) {
-        audioEl.pause();
-        if (mainAudioBtn) mainAudioBtn.textContent = "▶";
-        syncSermonButtonsState();
-        return;
-      }
-
-      audioEl.src = url;
-      audioEl.play().then(() => {
-        if (mainAudioBtn) mainAudioBtn.textContent = "❚❚";
-        syncSermonButtonsState();
-      }).catch(() => {
-        if (liveStatus) liveStatus.textContent = "Impossible de lire ce fichier audio";
-      });
-    }
-
-    mainAudioBtn?.addEventListener("click", (e) => {
-      if (isEditing) return;
-      e.preventDefault();
-      if (!audioEl.src && customSermons[0]?.audioUrl) {
-        playTrack(customSermons[0].audioUrl, customSermons[0].title, customSermons[0].speaker);
-        return;
-      }
-      if (audioEl.paused) {
-        if (audioEl.src) {
-          audioEl.play();
-          mainAudioBtn.textContent = "❚❚";
-          syncSermonButtonsState();
-        } else if (liveStatus) {
-          liveStatus.textContent = "Ajoute une prédication avec un fichier audio via + Prédication";
-        }
-      } else {
-        audioEl.pause();
-        mainAudioBtn.textContent = "▶";
-        syncSermonButtonsState();
-      }
-    });
-
-    audioEl.addEventListener("timeupdate", () => {
-      if (audioCurrent) audioCurrent.textContent = formatTime(audioEl.currentTime);
-      if (audioDuration && Number.isFinite(audioEl.duration)) {
-        audioDuration.textContent = formatTime(audioEl.duration);
-      }
-      if (audioSeek && audioEl.duration) {
-        audioSeek.value = String(Math.round((audioEl.currentTime / audioEl.duration) * 100));
-      }
-    });
-
-    audioSeek?.addEventListener("input", () => {
-      if (audioEl.duration) {
-        audioEl.currentTime = (Number(audioSeek.value) / 100) * audioEl.duration;
-      }
-    });
-
-    audioEl.addEventListener("ended", () => {
-      if (mainAudioBtn) mainAudioBtn.textContent = "▶";
-      syncSermonButtonsState();
-    });
-
-    const bar = document.createElement("div");
-    bar.id = "coe-live-edit-bar";
-    bar.style.cssText =
-      "position:fixed;bottom:16px;right:16px;z-index:99999;display:none;gap:7px;align-items:center;flex-wrap:wrap;max-width:96vw;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:12.5px;box-shadow:0 12px 28px rgba(0,0,0,.55)";
-    bar.innerHTML = `
-      <span id="live-edit-status" style="color:#fbbf24;font-weight:600;"></span>
-      <label id="text-color-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
-        <span>Texte</span>
-        <input id="live-text-color" type="color" value="#ffffff" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
-      </label>
-      <label id="bg-color-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
-        <span>Bloc</span>
-        <input id="live-bg-color" type="color" value="#1e293b" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
-      </label>
-      <label id="page-bg-wrap" style="display:none;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px;cursor:pointer;">
-        <span>Fond page</span>
-        <input id="live-page-bg-color" type="color" value="#0b1120" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;" />
-      </label>
-      <button id="btn-page-bg-img" type="button" style="display:none;background:#475569;color:#f8fafc;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Img fond</button>
-      <button id="btn-change-logo" type="button" style="display:none;background:#a78bfa;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">Logo</button>
-      <button id="btn-add-event" type="button" style="display:none;background:#c084fc;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Événement</button>
-      <button id="btn-add-sermon" type="button" style="display:none;background:#38bdf8;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Prédication</button>
-      <button id="btn-add-pastor" type="button" style="display:none;background:#f472b6;color:#0f172a;font-weight:700;border:none;padding:6px 9px;border-radius:8px;cursor:pointer;">+ Pasteur</button>
-      <button id="btn-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Mode édition</button>
-      <button id="btn-live-save" type="button" style="display:none;background:#10b981;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Enregistrer</button>
-    `;
-    document.body.appendChild(bar);
-
-    const modal = document.createElement("div");
-    modal.id = "coe-universal-modal";
-    modal.style.cssText =
-      "position:fixed;inset:0;z-index:100005;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.8);padding:16px;font-family:sans-serif;";
-    modal.innerHTML = `
-      <div style="width:100%;max-width:450px;max-height:90vh;overflow-y:auto;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:20px;box-shadow:0 25px 50px rgba(0,0,0,0.65);display:flex;flex-direction:column;gap:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong id="coe-modal-title" style="font-size:16px;color:#fbbf24;"></strong>
-          <button id="coe-modal-close" type="button" style="background:#1e293b;color:#f8fafc;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
-        </div>
-        <div id="coe-modal-body" style="display:flex;flex-direction:column;gap:10px;"></div>
-        <span id="coe-modal-status" style="font-size:12px;color:#38bdf8;min-height:16px;"></span>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
-          <button id="coe-modal-cancel" type="button" style="background:#334155;color:#f8fafc;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;">Annuler</button>
-          <button id="coe-modal-confirm" type="button" style="background:#10b981;color:#0f172a;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;">Valider</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-
-    const modalTitle = document.getElementById("coe-modal-title");
-    const modalBody = document.getElementById("coe-modal-body");
-    const modalStatus = document.getElementById("coe-modal-status");
-    const modalConfirm = document.getElementById("coe-modal-confirm");
-
-    const btnToggleEdit = document.getElementById("btn-toggle-edit");
-    const btnLiveSave = document.getElementById("btn-live-save");
-    const btnAddEvent = document.getElementById("btn-add-event");
-    const btnAddSermon = document.getElementById("btn-add-sermon");
-    const btnAddPastor = document.getElementById("btn-add-pastor");
-    const btnChangeLogo = document.getElementById("btn-change-logo");
-    const btnPageBgImg = document.getElementById("btn-page-bg-img");
-    const liveStatus = document.getElementById("live-edit-status");
-    const textColorWrap = document.getElementById("text-color-wrap");
-    const bgColorWrap = document.getElementById("bg-color-wrap");
-    const pageBgWrap = document.getElementById("page-bg-wrap");
-    const textColorPicker = document.getElementById("live-text-color");
-    const bgColorPicker = document.getElementById("live-bg-color");
-    const pageBgColorPicker = document.getElementById("live-page-bg-color");
-
-    function markDirty(message = "Modifications prêtes, clique Enregistrer") {
-      hasUnsavedChanges = true;
-      if (liveStatus) liveStatus.textContent = message;
-    }
-
-    function closeModal() {
-      modal.style.display = "none";
-      modalBody.innerHTML = "";
-      modalStatus.textContent = "";
-      pendingConfirmAction = null;
-    }
-
-    document.getElementById("coe-modal-close").addEventListener("click", closeModal);
-    document.getElementById("coe-modal-cancel").addEventListener("click", closeModal);
-
-    function rgbToHex(rgb) {
-      if (!rgb || !rgb.startsWith("rgb")) return "#1e293b";
-      const nums = rgb.match(/\d+/g);
-      if (!nums || nums.length < 3) return "#1e293b";
-      return (
-        "#" +
-        nums
-          .slice(0, 3)
-          .map((n) => Number(n).toString(16).padStart(2, "0"))
-          .join("")
-      );
-    }
-
-    async function uploadToCloudinary(file, resourceType = "auto") {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`, {
-        method: "POST",
-        body: formData
-      });
-      if (!res.ok) throw new Error("Échec de l'envoi vers Cloudinary");
-      const data = await res.json();
-      return data.secure_url;
-    }
-
-    function findLogoTarget() {
-      return document.getElementById("coe-custom-logo-img") || document.getElementById("coe-logo-cross");
-    }
-
-    function applyLogoImage(url) {
-      if (!url) return;
-      customLogoUrl = url;
-      let logoImg = document.getElementById("coe-custom-logo-img");
-      if (!logoImg) {
-        const target = findLogoTarget();
-        logoImg = document.createElement("img");
-        logoImg.id = "coe-custom-logo-img";
-        logoImg.alt = "Logo Centre Œuvre Évangélique";
-        logoImg.style.cssText =
-          "width:44px;height:44px;object-fit:cover;border-radius:12px;display:inline-block;flex-shrink:0;";
-        if (target && target.parentNode) {
-          target.parentNode.replaceChild(logoImg, target);
-        }
-      }
-      logoImg.src = url;
-      if (isEditing) {
-        logoImg.style.outline = "3px dashed #a78bfa";
-        logoImg.style.cursor = "pointer";
-      }
-    }
-
-    function applyPageBackground(color, imageUrl) {
-      if (color) {
-        customPageBgColor = color;
-        document.documentElement.style.backgroundColor = color;
-        document.body.style.backgroundColor = color;
-        pageBgColorPicker.value = color;
-      }
-      if (imageUrl) {
-        customPageBgImage = imageUrl;
-        document.body.style.backgroundImage = `url("${imageUrl}")`;
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundPosition = "center";
-        document.body.style.backgroundAttachment = "fixed";
-      }
-    }
-
-    function openPcPhotoModal(titleText, onUploaded) {
-      modalTitle.textContent = titleText;
-      modalBody.innerHTML = `
-        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#cbd5e1;">
-          Choisir une photo sur ton PC (JPG, PNG, WEBP...)
-          <input id="pc-photo-input" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px;font-size:12px;" />
-        </label>
-        <div id="pc-photo-preview-wrap" style="display:none;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:8px;text-align:center;">
-          <img id="pc-photo-preview" src="" alt="Aperçu" style="max-height:150px;max-width:100%;object-fit:contain;border-radius:8px;margin:0 auto;" />
-        </div>
-      `;
-      modal.style.display = "flex";
-
-      const inputEl = document.getElementById("pc-photo-input");
-      const previewWrap = document.getElementById("pc-photo-preview-wrap");
-      const previewImg = document.getElementById("pc-photo-preview");
-
-      inputEl.addEventListener("change", () => {
-        const f = inputEl.files?.[0];
-        if (!f) return;
-        previewImg.src = URL.createObjectURL(f);
-        previewWrap.style.display = "block";
-        modalStatus.textContent = `Fichier : ${f.name}`;
-      });
-
-      pendingConfirmAction = async () => {
-        const f = inputEl.files?.[0];
-        if (!f) {
-          modalStatus.textContent = "Sélectionne une photo depuis ton PC.";
-          return false;
-        }
-        modalStatus.textContent = "Envoi vers Cloudinary...";
-        const url = await uploadToCloudinary(f, "image");
-        await onUploaded(url);
-        return true;
-      };
-    }
-
-    function renderCustomEvents(list) {
-      customEvents = Array.isArray(list) ? list : [];
-      const grid = document.getElementById("coe-events-grid");
-      if (!grid) return;
-      grid.querySelectorAll("[data-coe-dyn-event='true']").forEach((el) => el.remove());
-
-      customEvents.forEach((ev, idx) => {
-        const card = document.createElement("article");
-        card.dataset.coeDynEvent = "true";
-        card.style.cssText =
-          "background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);";
-        card.innerHTML = `
-          ${ev.imageUrl ? `<img src="${ev.imageUrl}" alt="${ev.title || "Événement"}" style="width:100%;height:145px;object-fit:cover;border-radius:12px;" />` : ""}
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div>${ev.day || "01"}</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">${ev.month || "DÉC"}</div>
-            </div>
-            <span style="background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">${ev.badge || "Événement"}</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;color:#0f172a;">${ev.title || "Nouvel événement"}</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">${ev.description || ""}</p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 ${ev.time || ""}</span>
-            <span>📍 ${ev.place || ""}</span>
-          </div>
-          <button type="button" data-del-ev="${idx}" style="align-self:flex-end;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">Supprimer</button>
-        `;
-        card.querySelector("[data-del-ev]")?.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          customEvents.splice(idx, 1);
-          renderCustomEvents(customEvents);
-          markDirty("Événement retiré, clique Enregistrer");
-        });
-        grid.appendChild(card);
-      });
-      if (isEditing) setEditMode(true);
-    }
-
-    function renderCustomSermons(list) {
-      customSermons = Array.isArray(list) ? list : [];
-      const grid = document.getElementById("coe-custom-sermons-grid");
-      if (!grid) return;
-      grid.innerHTML = "";
-
-      customSermons.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.style.cssText =
-          "background:#0f172a;color:#f8fafc;border-radius:16px;overflow:hidden;border:1px solid #1e293b;display:flex;flex-direction:column;";
-        card.innerHTML = `
-          <img src="${item.imageUrl || ""}" alt="${item.title || "Prédication"}" style="width:100%;height:150px;object-fit:cover;background:#1e293b;" />
-          <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
-            <span style="font-size:11px;color:#fbbf24;font-weight:700;">${item.category || "Prédication"}</span>
-            <strong style="font-size:16px;">${item.title || "Nouveau message"}</strong>
-            <span style="font-size:13px;color:#cbd5e1;">${item.speaker || ""}</span>
-            <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;">
-              <button type="button" data-play-sr="${idx}" style="flex:1;background:#eab308;color:#0f172a;font-weight:700;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;">▶ Écouter</button>
-              <button type="button" data-del-sr="${idx}" style="background:#fee2e2;color:#b91c1c;font-weight:700;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;">✕</button>
-            </div>
-          </div>
-        `;
-        card.querySelector("[data-play-sr]")?.addEventListener("click", (e) => {
-          if (isEditing) return;
-          e.preventDefault();
-          playTrack(item.audioUrl, item.title, item.speaker);
-        });
-        card.querySelector("[data-del-sr]")?.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          customSermons.splice(idx, 1);
-          renderCustomSermons(customSermons);
-          markDirty("Prédication retirée, clique Enregistrer");
-        });
-        grid.appendChild(card);
-      });
-      syncSermonButtonsState();
-      if (isEditing) setEditMode(true);
-    }
-
-    function renderCustomPastors(list) {
-      customPastors = Array.isArray(list) ? list : [];
-      const grid = document.getElementById("coe-custom-pastors-grid");
-      if (!grid) return;
-      grid.innerHTML = "";
-
-      customPastors.forEach((p, idx) => {
-        const card = document.createElement("div");
-        card.style.cssText =
-          "background:#ffffff;color:#0f172a;border-radius:20px;padding:22px;border:1px solid #e2e8f0;box-shadow:0 10px 25px rgba(15,23,42,0.05);display:flex;flex-direction:column;gap:10px;";
-        card.innerHTML = `
-          ${p.photoUrl ? `<img src="${p.photoUrl}" alt="${p.name || "Pasteur"}" style="width:96px;height:96px;object-fit:cover;border-radius:16px;" />` : ""}
-          <span style="font-size:11px;font-weight:800;color:#d97706;text-transform:uppercase;">${p.role || "Pasteur"}</span>
-          <h4 style="font-size:20px;font-weight:800;margin:0;color:#0f172a;">${p.name || "Nouveau pasteur"}</h4>
-          <p style="font-size:14px;color:#475569;margin:0;line-height:1.5;">${p.bio || ""}</p>
-          <button type="button" data-del-ps="${idx}" style="align-self:flex-end;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">Supprimer</button>
-        `;
-        card.querySelector("[data-del-ps]")?.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          customPastors.splice(idx, 1);
-          renderCustomPastors(customPastors);
-          markDirty("Pasteur retiré, clique Enregistrer");
-        });
-        grid.appendChild(card);
-      });
-      if (isEditing) setEditMode(true);
-    }
-
-    function getEditableTextElements() {
-      return Array.from(
-        document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label, strong, div, blockquote")
-      ).filter((el) => {
-        if (bar.contains(el) || modal.contains(el)) return false;
-        if (el.children.length > 2) return false;
-        const hasNestedTextEl = el.querySelector("h1, h2, h3, h4, p, a, button, li, strong, label, blockquote");
-        if (hasNestedTextEl) return false;
-        const directText = Array.from(el.childNodes)
-          .filter((node) => node.nodeType === Node.TEXT_NODE)
-          .map((node) => node.textContent.trim())
-          .join(" ")
-          .trim();
-        return directText.length > 0;
-      });
-    }
-
-    function getEditableBgElements() {
-      return Array.from(document.querySelectorAll("section, header, footer, article")).filter(
-        (el) => !bar.contains(el) && !modal.contains(el)
-      );
-    }
-
-    function getEditableImages() {
-      return Array.from(document.querySelectorAll("img")).filter(
-        (img) => !bar.contains(img) && !modal.contains(img)
-      );
-    }
-
-    function ensureKeys() {
-      const textEls = getEditableTextElements();
-      textEls.forEach((el, i) => {
-        if (!el.dataset.coeKey) el.dataset.coeKey = el.id || `coe_txt_${i}`;
-      });
-      const bgEls = getEditableBgElements();
-      bgEls.forEach((el, i) => {
-        if (!el.dataset.coeBgKey) el.dataset.coeBgKey = el.id || `coe_bg_${i}`;
-      });
-      const imgEls = getEditableImages();
-      imgEls.forEach((img, i) => {
-        if (!img.dataset.coeImgKey) img.dataset.coeImgKey = img.id || `coe_img_${i}`;
-      });
-      return { textEls, bgEls, imgEls };
-    }
-
-    function applySavedVisuals(data) {
-      if (!data) return;
-      const { imgEls } = ensureKeys();
-
-      if (data.pageBgColor || data.pageBgImage) {
-        applyPageBackground(data.pageBgColor || "", data.pageBgImage || "");
-      }
-      if (data.logoUrl) applyLogoImage(data.logoUrl);
-
-      if (data.images && typeof data.images === "object") {
-        savedImages = { ...data.images };
-        imgEls.forEach((img) => {
-          const url = data.images[img.dataset.coeImgKey];
-          if (url && img.id !== "coe-custom-logo-img") img.src = url;
-        });
-      }
-      if (Array.isArray(data.sermons)) renderCustomSermons(data.sermons);
-      if (Array.isArray(data.events)) renderCustomEvents(data.events);
-      if (Array.isArray(data.pastors)) renderCustomPastors(data.pastors);
-    }
-
-    document.addEventListener(
-      "click",
-      (e) => {
-        if (!isEditing) return;
-        if (bar.contains(e.target) || modal.contains(e.target)) return;
-        const linkOrBtn = e.target.closest("a, button");
-        if (linkOrBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      },
-      true
-    );
-
-    function setEditMode(active) {
-      isEditing = active;
-      window.__coeEditing = active;
-      btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
-      [btnLiveSave, btnAddEvent, btnAddSermon, btnAddPastor, btnChangeLogo, btnPageBgImg].forEach((b) => {
-        b.style.display = active ? "inline-block" : "none";
-      });
-      [textColorWrap, bgColorWrap, pageBgWrap].forEach((w) => {
-        w.style.display = active ? "inline-flex" : "none";
-      });
-
-      const { textEls, bgEls, imgEls } = ensureKeys();
-
-      textEls.forEach((el) => {
-        el.contentEditable = active ? "true" : "false";
-        el.style.outline = active ? "2px dashed #f59e0b" : "";
-        el.style.outlineOffset = active ? "3px" : "";
-        el.style.cursor = active ? "text" : "";
-        el.oninput = active ? () => markDirty() : null;
-        el.onfocus = active
-          ? () => {
-              activeTextEl = el;
-              textColorPicker.value = rgbToHex(getComputedStyle(el).color);
-              const sec = el.closest("section, header, footer");
-              if (sec) {
-                activeBgEl = sec;
-                bgColorPicker.value = rgbToHex(getComputedStyle(sec).backgroundColor);
-              }
-            }
-          : null;
-      });
-
-      bgEls.forEach((sec) => {
-        sec.onclick = active
-          ? () => {
-              activeBgEl = sec;
-              bgColorPicker.value = rgbToHex(getComputedStyle(sec).backgroundColor);
-            }
-          : null;
-      });
-
-      imgEls.forEach((img) => {
-        img.style.outline = active ? "3px dashed #10b981" : "";
-        img.style.cursor = active ? "pointer" : "";
-        img.onclick = active
-          ? (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              openPcPhotoModal("Changer cette photo (depuis le PC)", (url) => {
-                img.src = url;
-                savedImages[img.dataset.coeImgKey] = url;
-                markDirty("Photo prête, clique Enregistrer");
-              });
-            }
-          : null;
-      });
-
-      const logoEl = findLogoTarget();
-      if (logoEl) {
-        logoEl.style.outline = active ? "3px dashed #a78bfa" : "";
-        logoEl.style.cursor = active ? "pointer" : "";
-        logoEl.onclick = active
-          ? (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              openPcPhotoModal("Remplacer le logo par une photo (depuis le PC)", (url) => {
-                applyLogoImage(url);
-                markDirty("Nouveau logo prêt, clique Enregistrer");
-              });
-            }
-          : null;
-      }
-
-      if (!active) {
-        activeTextEl = null;
-        activeBgEl = null;
-      }
-      liveStatus.textContent = active
-        ? hasUnsavedChanges
-          ? "Édition active (modifs non enregistrées)"
-          : "Édition active (liens bloqués)"
-        : "";
-    }
-
-    textColorPicker.addEventListener("input", () => {
-      if (isEditing && activeTextEl) {
-        activeTextEl.style.color = textColorPicker.value;
-        markDirty();
-      }
-    });
-
-    bgColorPicker.addEventListener("input", () => {
-      if (isEditing && activeBgEl) {
-        activeBgEl.style.backgroundColor = bgColorPicker.value;
-        markDirty();
-      }
-    });
-
-    pageBgColorPicker.addEventListener("input", () => {
-      if (isEditing) {
-        applyPageBackground(pageBgColorPicker.value, customPageBgImage);
-        markDirty();
-      }
-    });
-
-    btnChangeLogo.addEventListener("click", () => {
-      openPcPhotoModal("Remplacer le logo par une photo (depuis le PC)", (url) => {
-        applyLogoImage(url);
-        markDirty("Nouveau logo prêt, clique Enregistrer");
-      });
-    });
-
-    btnPageBgImg.addEventListener("click", () => {
-      openPcPhotoModal("Changer l'image de fond de la page (depuis le PC)", (url) => {
-        applyPageBackground(customPageBgColor || pageBgColorPicker.value, url);
-        markDirty("Image de fond prête, clique Enregistrer");
-      });
-    });
-
-    btnAddEvent.addEventListener("click", () => {
-      modalTitle.textContent = "Ajouter une carte d'événement";
-      modalBody.innerHTML = `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-            Jour
-            <input id="f-ev-day" type="text" placeholder="Ex. 25" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-          </label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-            Mois
-            <input id="f-ev-month" type="text" value="DÉC" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-          </label>
-        </div>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Badge
-          <input id="f-ev-badge" type="text" value="Entrée Libre" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Titre
-          <input id="f-ev-title" type="text" placeholder="Titre de l'événement" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Description
-          <textarea id="f-ev-desc" rows="2" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;"></textarea>
-        </label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-            Horaire
-            <input id="f-ev-time" type="text" placeholder="18h00 - 21h00" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-          </label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-            Lieu
-            <input id="f-ev-place" type="text" value="Grand Temple, Centre Œuvre Évangélique" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-          </label>
-        </div>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Photo / Affiche depuis le PC (optionnel)
-          <input id="f-ev-img" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:6px;font-size:12px;" />
-        </label>
-      `;
-      modal.style.display = "flex";
-
-      pendingConfirmAction = async () => {
-        const title = document.getElementById("f-ev-title").value.trim();
-        if (!title) {
-          modalStatus.textContent = "Ajoute un titre pour l'événement.";
-          return false;
-        }
-        const imgFile = document.getElementById("f-ev-img").files?.[0];
-        let imageUrl = "";
-        if (imgFile) {
-          modalStatus.textContent = "Envoi de l'affiche vers Cloudinary...";
-          imageUrl = await uploadToCloudinary(imgFile, "image");
-        }
-        customEvents.push({
-          day: document.getElementById("f-ev-day").value.trim() || "01",
-          month: document.getElementById("f-ev-month").value.trim() || "DÉC",
-          badge: document.getElementById("f-ev-badge").value.trim() || "Événement",
-          title,
-          description: document.getElementById("f-ev-desc").value.trim(),
-          time: document.getElementById("f-ev-time").value.trim(),
-          place: document.getElementById("f-ev-place").value.trim(),
-          imageUrl
-        });
-        renderCustomEvents(customEvents);
-        markDirty("Événement ajouté, clique Enregistrer");
-        return true;
-      };
-    });
-
-    btnAddSermon.addEventListener("click", () => {
-      modalTitle.textContent = "Ajouter une prédication / audio (depuis le PC)";
-      modalBody.innerHTML = `
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Titre de la prédication
-          <input id="f-sr-title" type="text" placeholder="Ex. La puissance de la prière" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Orateur / Pasteur
-          <input id="f-sr-speaker" type="text" value="Évangéliste Marc Kouassi" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Catégorie / Série
-          <input id="f-sr-cat" type="text" value="Prédication" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Fichier audio depuis ton PC (MP3, WAV, M4A...)
-          <input id="f-sr-audio" type="file" accept="audio/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:6px;font-size:12px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Image / Miniature depuis ton PC (optionnel)
-          <input id="f-sr-img" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:6px;font-size:12px;" />
-        </label>
-      `;
-      modal.style.display = "flex";
-
-      pendingConfirmAction = async () => {
-        const title = document.getElementById("f-sr-title").value.trim();
-        if (!title) {
-          modalStatus.textContent = "Ajoute un titre pour la prédication.";
-          return false;
-        }
-        const audioFile = document.getElementById("f-sr-audio").files?.[0];
-        const imgFile = document.getElementById("f-sr-img").files?.[0];
-        let audioUrl = "";
-        let imageUrl = "";
-
-        if (audioFile) {
-          modalStatus.textContent = "Envoi de l'audio vers Cloudinary...";
-          audioUrl = await uploadToCloudinary(audioFile, "video");
-        }
-        if (imgFile) {
-          modalStatus.textContent = "Envoi de la miniature vers Cloudinary...";
-          imageUrl = await uploadToCloudinary(imgFile, "image");
-        }
-
-        customSermons.push({
-          title,
-          speaker: document.getElementById("f-sr-speaker").value.trim(),
-          category: document.getElementById("f-sr-cat").value.trim() || "Prédication",
-          audioUrl,
-          imageUrl
-        });
-        renderCustomSermons(customSermons);
-        markDirty("Prédication ajoutée, clique Enregistrer");
-        return true;
-      };
-    });
-
-    btnAddPastor.addEventListener("click", () => {
-      modalTitle.textContent = "Ajouter un pasteur / membre (depuis le PC)";
-      modalBody.innerHTML = `
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Nom complet
-          <input id="f-ps-name" type="text" placeholder="Ex. Pasteur Jean Koffi" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Rôle / Ministère
-          <input id="f-ps-role" type="text" value="Pasteur Associé" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Présentation / Citation
-          <textarea id="f-ps-bio" rows="2" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px;"></textarea>
-        </label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;">
-          Photo depuis ton PC (optionnel)
-          <input id="f-ps-photo" type="file" accept="image/*" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:6px;font-size:12px;" />
-        </label>
-      `;
-      modal.style.display = "flex";
-
-      pendingConfirmAction = async () => {
-        const name = document.getElementById("f-ps-name").value.trim();
-        if (!name) {
-          modalStatus.textContent = "Ajoute au moins le nom du pasteur.";
-          return false;
-        }
-        const photoFile = document.getElementById("f-ps-photo").files?.[0];
-        let photoUrl = "";
-        if (photoFile) {
-          modalStatus.textContent = "Envoi de la photo vers Cloudinary...";
-          photoUrl = await uploadToCloudinary(photoFile, "image");
-        }
-        customPastors.push({
-          name,
-          role: document.getElementById("f-ps-role").value.trim() || "Pasteur",
-          bio: document.getElementById("f-ps-bio").value.trim(),
-          photoUrl
-        });
-        renderCustomPastors(customPastors);
-        markDirty("Pasteur ajouté, clique Enregistrer");
-        return true;
-      };
-    });
-
-    modalConfirm.addEventListener("click", async () => {
-      if (!pendingConfirmAction) return;
-      modalConfirm.disabled = true;
-      try {
-        const ok = await pendingConfirmAction();
-        if (ok) closeModal();
-      } catch (err) {
-        modalStatus.textContent = err.message;
-      } finally {
-        modalConfirm.disabled = false;
-      }
-    });
-
-    btnToggleEdit.addEventListener("click", () => setEditMode(!isEditing));
-
-    btnLiveSave.addEventListener("click", async () => {
-      liveStatus.textContent = "Enregistrement dans Firestore...";
-      const { textEls, bgEls, imgEls } = ensureKeys();
-      const texts = {};
-      const textColors = {};
-      const bgColors = {};
-      const images = { ...savedImages };
-
-      textEls.forEach((el) => {
-        const key = el.dataset.coeKey;
-        texts[key] = el.textContent.trim();
-        textColors[key] = rgbToHex(getComputedStyle(el).color);
-      });
-      bgEls.forEach((sec) => {
-        bgColors[sec.dataset.coeBgKey] = rgbToHex(getComputedStyle(sec).backgroundColor);
-      });
-      imgEls.forEach((img) => {
-        if (img.id !== "coe-custom-logo-img") {
-          images[img.dataset.coeImgKey] = img.src;
-        }
-      });
-
-      const payload = {
-        texts,
-        textColors,
-        bgColors,
-        images,
-        pageBgColor: customPageBgColor || pageBgColorPicker.value,
-        pageBgImage: customPageBgImage || "",
-        sermons: customSermons,
-        events: customEvents,
-        pastors: customPastors,
-        updatedAt: new Date().toISOString()
-      };
-      if (customLogoUrl) payload.logoUrl = customLogoUrl;
-
-      try {
-        await setDoc(siteDocRef, payload, { merge: true });
-        hasUnsavedChanges = false;
-        setEditMode(false);
-        liveStatus.textContent = "Tout est enregistré !";
-      } catch (err) {
-        liveStatus.textContent = "Erreur : " + err.message;
-      }
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      bar.style.display = user ? "flex" : "none";
-      if (!user && isEditing) setEditMode(false);
-
-      try {
-        const snap = await getDoc(siteDocRef);
-        if (snap.exists()) {
-          applySavedVisuals(snap.data());
-        }
-      } catch (_) {}
-    });
-  </script>
+    applyAll();
+  }
+};
+initPrayer();applyAll();$('#admin-link').style.display='';
+})();
+</script>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+  authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
+  projectId: "centre-oeuvre-evangelique",
+  storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
+  messagingSenderId: "364452640963",
+  appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
+  measurementId: "G-J6SJYD4BYV"
+};
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const ref = doc(getFirestore(app), "coe_site", "main_content");
+
+window.COE.login = (email, pw) => signInWithEmailAndPassword(auth, email, pw);
+window.COE.logout = () => signOut(auth);
+window.COE.save = (payload) => setDoc(ref, payload, { merge: true });
+
+onAuthStateChanged(auth, (user) => window.COE.setUser(user));
+getDoc(ref).then((snap) => { if (snap.exists()) window.COE.applyRemote(snap.data()); }).catch(() => {});
+</script>
 </body>
 </html>
-        });
-      }, { rootMargin: "-40% 0px
