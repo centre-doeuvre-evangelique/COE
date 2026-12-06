@@ -1303,9 +1303,13 @@ window.COE.save = p => {
   return setDoc(configRef, p, { merge: true });
 };
 /* Contenu du site (pasteurs, dons, cultes, médias…) */
-getDoc(configRef)
-  .then(s => { if (s.exists()) window.COE.applyRemote(s.data()); window.COE.reveal(); })
-  .catch(() => window.COE.reveal());
+let configLoaded = false;
+function loadConfig(){
+  return getDoc(configRef)
+    .then(s => { configLoaded = true; if (s.exists()) window.COE.applyRemote(s.data()); window.COE.reveal(); })
+    .catch(err => { console.error('Lecture du contenu refusée :', err); window.COE.reveal(); window.COE.toast('Contenu non chargé : ' + (err.code || err.message)); });
+}
+loadConfig();
 /* Compteur public de fidèles (temps réel) */
 onSnapshot(doc(db, 'stats', 'members'), s => {
   const n = s.exists() ? (s.data().count || 0) : 0;
@@ -1412,7 +1416,7 @@ onAuthStateChanged(auth, async u => {
   $('#btn-census').style.display = initialAdmin ? 'inline-flex' : 'none';
   $('#btn-admins').style.display = isOwner(u) ? 'inline-flex' : 'none';
   $('#btn-prayers').style.display = initialAdmin ? 'inline-flex' : 'none';
-  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+     if (!configLoaded) loadConfig();
   if (u) {
     try {
       await ensureMemberRecord(u);
