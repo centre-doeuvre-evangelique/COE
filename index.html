@@ -767,7 +767,7 @@ window.COE.logout = () => signOut(auth);
 window.COE.save = (payload) => setDoc(ref, payload, { merge: true });
 
 onAuthStateChanged(auth, (user) => window.COE.setUser(user));
-getDoc(ref).then((snap) => { if (snap.exists()) window.COE.applyRemote(snap.data()); }).catch(() => {});
+getDoc(ref).then((snap) => { if (snap.exists()) window.COE.applyRemote(snap.data()); document.documentElement.classList.remove('coe-hydrating'); }).catch(() => { document.documentElement.classList.remove('coe-hydrating'); });
 </script>
 </body>
 </html>
