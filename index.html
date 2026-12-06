@@ -8,7 +8,7 @@
     document.documentElement.classList.remove('coe-hydrating');
     var l = document.getElementById('coe-loader');
     if (l) l.classList.add('hide');
-  }, 900);
+  }, 5000);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="HdtRJUWPQmLJXM_ggU3NiLuY8okvzo9Ti0Lc86PuZQ8" />
@@ -1186,13 +1186,28 @@ COE.setUser=function(user,isAdmin){
   if(!isAdminUser&&editing)setEdit(false);
   if(isAdminUser)$('#st').textContent='Connecté comme administrateur';
 };
-COE.applyRemote=function(d){
-  var c=(d&&d.config)||{};
+var CACHE_KEY='coe_cfg_v1',lastRaw=null;
+function mergeConfig(c){
   ['texts','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
   ['pastors','schedule','donations','medias','quiz','announcements'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
+}
+COE.applyRemote=function(d){
+  var c=(d&&d.config)||{},raw;
+  try{raw=JSON.stringify(c)}catch(e){raw=null}
+  /* Si le contenu distant est identique à celui déjà affiché (cache), on évite tout nouveau rendu */
+  if(raw&&raw===lastRaw)return;
+  mergeConfig(c);
   renderAll();
+  if(raw){lastRaw=raw;try{localStorage.setItem(CACHE_KEY,raw)}catch(e){}}
 };
+/* Affichage instantané du dernier contenu connu (visites suivantes) : plus de page par défaut visible */
+var hadCache=false;
+try{
+  var cached=localStorage.getItem(CACHE_KEY);
+  if(cached){mergeConfig(JSON.parse(cached));lastRaw=cached;hadCache=true}
+}catch(e){}
 renderAll();
+if(hadCache)COE.reveal();
 })();
 </script>
 <script type="module">
