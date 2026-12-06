@@ -234,6 +234,41 @@
       nav.nav-links.open { display: flex; }
       .nav-container { flex-wrap: wrap; }
     }
+    /* Barre flottante de couleur & style pour chaque texte en mode édition */
+#textStyleToolbar {
+  position: fixed;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 3500;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  border: 1px solid #334155;
+}
+body.edit-mode #textStyleToolbar { display: flex; }
+#textStyleToolbar input[type="color"] {
+  width: 30px; height: 30px; padding: 0; margin: 0; border: none; border-radius: 50%; cursor: pointer; background: none;
+}
+#textStyleToolbar button {
+  background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700;
+}
+#textStyleToolbar button:hover { background: var(--accent); }
+body.edit-mode [data-auto-edit] {
+  outline: 1px dashed rgba(217, 119, 6, 0.65);
+  outline-offset: 2px;
+  cursor: text;
+}
+body.edit-mode [data-auto-edit]:focus {
+  outline: 2px solid var(--accent);
+  background: rgba(254, 243, 199, 0.25);
+}
+
   </style>
 </head>
 <body>
@@ -813,11 +848,40 @@
     </div>
   </div>
 </div>
+<!-- BARRE FLOTTANTE COULEUR & STYLE DE CHAQUE TEXTE -->
+<div id="textStyleToolbar">
+  <span style="font-size:0.8rem; color:#fbbf24;">🎨 Texte :</span>
+  <input type="color" id="selTextColor" title="Couleur du texte sélectionné" onchange="applyFormatToSelection('foreColor', this.value)" />
+  <button type="button" onclick="applyFormatToSelection('bold')" title="Gras">B</button>
+  <button type="button" onclick="applyFormatToSelection('italic')" title="Italique"><em>I</em></button>
+  <button type="button" onclick="applyFormatToSelection('underline')" title="Souligné"><u>U</u></button>
+  <button type="button" onclick="resetSelectedElementStyle()" title="Réinitialiser la couleur">↺</button>
+</div>
+
+<!-- MODALE GESTION COMPLÈTE DES 3 JEUX -->
+<div id="gamesAdminModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🎮 Éditeur complet des Jeux Bibliques</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('gamesAdminModal')">✕</button>
+    </div>
+
+    <div style="display:flex; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="addCustomQuestion()">+ Question Quiz</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="addCustomTfQuestion()">+ Vrai ou Faux</button>
+      <button type="button" class="btn btn-accent btn-sm" onclick="editMemorySymbols()">🧠 Modifier les 8 symboles Mémoire</button>
+    </div>
+
+    <h4 style="margin-bottom:0.5rem; color:var(--primary);">Questions personnalisées ajoutées :</h4>
+    <div id="customGamesList"></div>
+  </div>
+</div>
 
 <!-- BARRE D'ADMINISTRATION COMPLÈTE (AVEC TOUTES VOS OPTIONS D'ORIGINE) -->
 <div class="admin-bar" id="adminBar">
   <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
-    <button class="btn btn-sm btn-outline" onclick="openThemeModal()">🎨 Thème & Fonts</button>
+    <button class="btn btn-sm btn-outline" onclick="openThemeModal()">🎨 Thème & Fonts</button><button class="btn btn-sm btn-outline" onclick="openGamesAdminModal()">🎮 Éditer les Jeux</button>
+
     <button class="btn btn-sm btn-outline" onclick="openLogoMediaModal()">🖼️ Logo & Médias</button>
     <button class="btn btn-sm btn-outline" onclick="openSettingsModal()">⚙️ Cultes & Réglages</button>
     <button class="btn btn-sm btn-accent" id="toggleEditBtn" onclick="toggleEditMode()">✎ Mode édition : OFF</button>
@@ -1006,6 +1070,236 @@
     };
     reader.readAsText(file);
   }
+    // ==========================================
+  // MOTEUR D'ÉDITION UNIVERSELLE (100% DU SITE)
+  // ==========================================
+
+  // 1. Indexation automatique de TOUS les textes du site (titres, paragraphes, liens, boutons, labels)
+  function indexAllEditableElements() {
+    const selectors = 'h1, h2, h3, h4, p, label, nav a, footer a, section .btn, .section-tag, li';
+    let autoIdx = 1;
+    document.querySelectorAll(selectors).forEach(el => {
+      // Exclure les éléments techniques ou modales d'administration
+      if (el.closest('.admin-bar') || el.closest('.modal-backdrop') || el.closest('#textStyleToolbar')) return;
+      if (el.children.length > 0 && !['H1','H2','H3','P','LI'].includes(el.tagName)) return;
+
+      if (!el.getAttribute('data-editable')) {
+        el.setAttribute('data-editable', 'auto_txt_' + autoIdx++);
+      }
+      el.setAttribute('data-auto-edit', '1');
+    });
+  }
+
+  // 2. Application de couleur / gras / italique sur le texte sélectionné ou le bloc actif
+  let lastFocusedEditable = null;
+  document.addEventListener('focusin', (e) => {
+    if (isEditMode && e.target.hasAttribute('data-editable')) {
+      lastFocusedEditable = e.target;
+    }
+  });
+
+  function applyFormatToSelection(cmd, val = null) {
+    if (!isEditMode) return;
+    const sel = window.getSelection();
+    if (sel && sel.toString().length > 0) {
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand(cmd, false, val);
+    } else if (lastFocusedEditable) {
+      if (cmd === 'foreColor') lastFocusedEditable.style.color = val;
+      if (cmd === 'bold') lastFocusedEditable.style.fontWeight = lastFocusedEditable.style.fontWeight === 'bold' ? 'normal' : 'bold';
+      if (cmd === 'italic') lastFocusedEditable.style.fontStyle = lastFocusedEditable.style.fontStyle === 'italic' ? 'normal' : 'italic';
+      if (cmd === 'underline') lastFocusedEditable.style.textDecoration = lastFocusedEditable.style.textDecoration === 'underline' ? 'none' : 'underline';
+    }
+    saveAllEdits();
+  }
+
+  function resetSelectedElementStyle() {
+    if (lastFocusedEditable) {
+      lastFocusedEditable.removeAttribute('style');
+      lastFocusedEditable.innerHTML = lastFocusedEditable.textContent;
+      saveAllEdits();
+      showToast('Style du texte réinitialisé.');
+    }
+  }
+
+  // 3. Compression d'image locale (téléphone/PC) pour sauvegarde durable sans saturer le navigateur
+  function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ratio = Math.min(1, maxWidth / img.width);
+          canvas.width = img.width * ratio;
+          canvas.height = img.height * ratio;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Remplacement de l'ajout de photo galerie & photo d'accueil par upload direct OU URL
+  changeHeroImage = function() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file, 900, 0.75);
+      appState.heroImage = dataUrl;
+      document.getElementById('heroImage').src = dataUrl;
+      persistState();
+      showToast('📸 Photo d\'accueil mise à jour et sauvegardée !');
+    };
+    input.click();
+  };
+
+  addMedia = function() {
+    const title = prompt('Titre de la photo :');
+    if (!title) return;
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file, 750, 0.72);
+      appState.media.push({ id: Date.now(), title, url: dataUrl });
+      persistState();
+      renderMedia();
+      showToast('🖼️ Photo ajoutée à la galerie !');
+    };
+    input.click();
+  };
+
+  // Upload d'une image comme Logo dans "Logo & Médias"
+  const _origOpenLogoMediaModal = openLogoMediaModal;
+  openLogoMediaModal = function() {
+    _origOpenLogoMediaModal();
+    const box = document.querySelector('#logoMediaModal .modal-box');
+    if (!document.getElementById('logoFileUploadWrap')) {
+      const div = document.createElement('div');
+      div.id = 'logoFileUploadWrap';
+      div.innerHTML = `
+        <label>Ou importer une image de Logo (PNG / JPG)</label>
+        <input type="file" id="cfgLogoImageFile" accept="image/*" />
+        <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:0.8rem;" onclick="clearLogoImage()">Utiliser le symbole texte à la place</button>
+      `;
+      box.insertBefore(div, box.lastElementChild);
+    }
+  };
+
+  const _origSaveLogoMediaSettings = saveLogoMediaSettings;
+  saveLogoMediaSettings = async function() {
+    const fileInput = document.getElementById('cfgLogoImageFile');
+    if (fileInput && fileInput.files[0]) {
+      appState.config = appState.config || {};
+      appState.config.logoImage = await compressImageFile(fileInput.files[0], 180, 0.85);
+    }
+    _origSaveLogoMediaSettings();
+    applyLogoImageIfAny();
+  };
+
+  function clearLogoImage() {
+    if (appState.config) delete appState.config.logoImage;
+    persistState();
+    const crossEl = document.querySelector('.brand .cross');
+    if (crossEl) crossEl.innerHTML = (appState.config && appState.config.logoSymbol) || '✝';
+    showToast('Symbole texte rétabli.');
+  }
+
+  function applyLogoImageIfAny() {
+    const crossEl = document.querySelector('.brand .cross');
+    if (crossEl && appState.config && appState.config.logoImage) {
+      crossEl.innerHTML = `<img src="${appState.config.logoImage}" alt="Logo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
+    }
+  }
+
+  // 4. Édition complète des 3 Jeux (Quiz, Vrai/Faux, Mémoire)
+  function openGamesAdminModal() {
+    renderCustomGamesList();
+    openModal('gamesAdminModal');
+  }
+
+  function addCustomTfQuestion() {
+    const s = prompt('Affirmation Vrai ou Faux (ex: David a écrit tous les Psaumes) :');
+    if (!s) return;
+    const isTrue = confirm('Cette affirmation est-elle VRAIE ?\n(OK = Vrai / Annuler = Faux)');
+    appState.customTf = appState.customTf || [];
+    appState.customTf.push({ s, a: isTrue });
+    persistState();
+    renderCustomGamesList();
+    showToast('✅ Question Vrai ou Faux ajoutée !');
+  }
+
+  function editMemorySymbols() {
+    const current = (appState.customMemSymbols || MEM_SYMBOLS).join(' ');
+    const input = prompt('Entrez exactement 8 emojis ou symboles séparés par un espace :', current);
+    if (!input) return;
+    const parts = input.trim().split(/\s+/);
+    if (parts.length !== 8) {
+      showToast('⚠️ Vous devez entrer exactement 8 symboles séparés par un espace.');
+      return;
+    }
+    appState.customMemSymbols = parts;
+    persistState();
+    initMemoryGame();
+    showToast('🧠 Symboles du jeu de mémoire mis à jour !');
+  }
+
+  function renderCustomGamesList() {
+    const el = document.getElementById('customGamesList');
+    const qList = (appState.customQuiz || []).map((item, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem; border-bottom:1px solid var(--border);">
+        <span><strong>[Quiz]</strong> ${escapeHTML(item.q)}</span>
+        <button class="btn btn-sm btn-danger" onclick="appState.customQuiz.splice(${i},1); persistState(); initQuizGame(); renderCustomGamesList();">✕</button>
+      </div>
+    `).join('');
+
+    const tfList = (appState.customTf || []).map((item, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem; border-bottom:1px solid var(--border);">
+        <span><strong>[Vrai/Faux]</strong> ${escapeHTML(item.s)} (${item.a ? 'Vrai' : 'Faux'})</span>
+        <button class="btn btn-sm btn-danger" onclick="appState.customTf.splice(${i},1); persistState(); renderCustomGamesList();">✕</button>
+      </div>
+    `).join('');
+
+    el.innerHTML = (qList + tfList) || '<p style="color:var(--muted);">Aucune question personnalisée pour le moment.</p>';
+  }
+
+  // Intégration des questions Vrai/Faux personnalisées
+  const _origNextTfQuestion = nextTfQuestion;
+  nextTfQuestion = function() {
+    const fullTfPool = [...TF_QUESTIONS, ...(appState.customTf || [])];
+    tfAnswered = false;
+    tfIdx = (tfIdx + 1) % fullTfPool.length;
+    document.getElementById('tfStatement').textContent = fullTfPool[tfIdx].s;
+    document.getElementById('tfFeedback').textContent = '';
+  };
+
+  // Intégration des symboles Mémoire personnalisés
+  const _origInitMemoryGame = initMemoryGame;
+  initMemoryGame = function() {
+    if (appState.customMemSymbols && appState.customMemSymbols.length === 8) {
+      MEM_SYMBOLS.splice(0, 8, ...appState.customMemSymbols);
+    }
+    _origInitMemoryGame();
+  };
+
+  // Initialisation au chargement
+  window.addEventListener('DOMContentLoaded', () => {
+    indexAllEditableElements();
+    applySavedTexts();
+    applyLogoImageIfAny();
+  });
+
 </script>
 <script>
   // ==========================================
