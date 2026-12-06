@@ -1,428 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Centre Œuvre Évangélique — Église Chrétienne & Communauté</title>
-  <style>
-    :root {
-      --bg-main: #0b1120;
-      --bg-surface: #fdfbf7;
-      --ink-dark: #0f172a;
-      --ink-light: #f8fafc;
-      --gold: #eab308;
-      --gold-soft: #fef3c7;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-main);
-      color: var(--ink-light);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .coe-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .coe-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .coe-logo-cross-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f59e0b, #ca8a04);
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .coe-brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .coe-brand-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .coe-brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: #fbbf24;
-      font-weight: 700;
-    }
-
-    .coe-nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .coe-btn-gold {
-      background: #eab308;
-      color: #0f172a;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .coe-btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .coe-hero {
-      min-height: 76vh;
-      padding: 64px 24px;
-      display: flex;
-      align-items: center;
-      background: radial-gradient(circle at top right, rgba(234, 179, 8, 0.16), transparent 45%),
-                  linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-    }
-
-    .coe-container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-    }
-
-    .coe-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    .coe-hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.8rem);
-      line-height: 1.12;
-      margin: 0 0 18px;
-      max-width: 780px;
-    }
-
-    .coe-hero h1 em {
-      color: #fbbf24;
-      font-style: italic;
-    }
-
-    .coe-hero p {
-      font-size: 17px;
-      line-height: 1.65;
-      color: #cbd5e1;
-      max-width: 660px;
-      margin: 0 0 28px;
-    }
-
-    .coe-hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-  </style>
-</head>
-<body>
-  <header class="coe-header" id="site-header">
-    <div class="coe-brand">
-      <div class="coe-logo-cross-box" id="coe-logo-cross" title="Logo">+</div>
-      <div class="coe-brand-text">
-        <span class="coe-brand-title" id="site-brand-name">Centre Œuvre</span>
-        <span class="coe-brand-sub" id="site-brand-sub">ÉVANGÉLIQUE</span>
-      </div>
-    </div>
-
-    <nav class="coe-nav" aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a>
-      <a href="#apropos">À propos</a>
-      <a href="#horaires">Horaires des cultes</a>
-      <a href="#predications">Prédications</a>
-      <a href="#evenements">Événements</a>
-      <a href="#dons">Dons</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <a href="#contact" class="coe-btn-gold" id="site-cta-visit">Planifier une visite →</a>
-  </header>
-
-  <section class="coe-hero" id="accueil">
-    <div class="coe-container">
-      <div class="coe-pill" id="site-announcement">
-        <span>●</span>
-        <span>Bienvenue dans la maison de Dieu — Vous êtes chez vous</span>
-      </div>
-      <h1 id="site-hero-title">
-        Une famille ancrée dans la <em>Foi</em>, l'Amour et la Grâce.
-      </h1>
-      <p id="site-hero-subtitle">
-        Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole de Dieu transforme les cœurs et restaure les familles.
-      </p>
-      <div class="coe-hero-actions">
-        <a href="#contact" class="coe-btn-gold">📅 Planifier une visite</a>
-        <a href="#horaires" class="coe-btn-ghost">🕒 Voir les horaires</a>
-      </div>
-        
-    </div>
-  </section>
-  <section id="apropos" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;">
-    <div class="coe-container">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:start;">
-        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;box-shadow:0 12px 30px rgba(15,23,42,0.06);">
-          <img
-            id="site-pastor-photo"
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-            alt="Pasteur Samuel Konan"
-            style="width:110px;height:110px;object-fit:cover;border-radius:18px;margin-bottom:16px;"
-          />
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#d97706;">MOT DE BIENVENUE</div>
-          <h2 id="site-pastor-name" style="margin:6px 0 4px;font-size:26px;">Pasteur Samuel Konan</h2>
-          <div id="site-pastor-role" style="font-size:14px;color:#64748b;margin-bottom:16px;">Pasteur Principal & Fondateur</div>
-          <p id="site-pastor-quote" style="font-style:italic;line-height:1.65;color:#334155;margin:0 0 12px;">
-            « Bien-aimé(e), quelle que soit l'étape de votre parcours spirituel, sachez que Dieu vous aime d'un amour éternel. Notre désir le plus profond est que vous puissiez expérimenter Sa présence vivante. »
-          </p>
-          <p id="site-pastor-subquote" style="line-height:1.65;color:#475569;margin:0;">
-            Au Centre Œuvre Évangélique, vous trouverez des bras ouverts, une écoute bienveillante et un enseignement biblique fidèle pour grandir chaque jour.
-          </p>
-        </div>
-
-        <div id="horaires" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;">
-            <div style="font-size:24px;margin-bottom:10px;">📖</div>
-            <h3 style="margin:0 0 8px;font-size:22px;">Foi & Parole</h3>
-            <p style="margin:0;color:#475569;line-height:1.6;">
-              Nous fondons notre vie et nos enseignements sur l'autorité de la Bible, Parole vivante de Dieu qui éclaire notre chemin.
-            </p>
-          </div>
-
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;">
-            <div style="font-size:24px;margin-bottom:10px;">🤝</div>
-            <h3 style="margin:0 0 8px;font-size:22px;">Communauté Fraternelle</h3>
-            <p style="margin:0;color:#475569;line-height:1.6;">
-              Une famille spirituelle chaleureuse où personne ne marche seul, unie par l'amour du Christ et l'accueil de chacun.
-            </p>
-          </div>
-
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;grid-column:1 / -1;">
-            <h3 style="margin:0 0 10px;font-size:20px;">Horaires des cultes</h3>
-            <p id="site-schedule" style="margin:0;color:#334155;line-height:1.7;">
-              Dimanche : Culte de célébration à 08h30 et 10h30 • Mercredi : Soirée d'étude biblique et prière à 18h00 • Vendredi : Veillée de prière à 21h00.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Grille dédiée aux pasteurs / membres ajoutés en mode édition -->
-      <div id="coe-pastors-section" style="margin-top:44px;">
-        <h3 style="margin:0 0 16px;font-size:24px;color:#0f172a;">Équipe Pastorale</h3>
-        <div id="coe-custom-pastors-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;"></div>
-      </div>
-    </div>
-  </section>
-  <section id="predications" style="background:#f8fafc;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
-    <div class="coe-container">
-      <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:8px;">
-        NOURRITURE SPIRITUELLE
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px;">
-        <h2 style="margin:0;font-size:clamp(2rem,4vw,3rem);line-height:1.1;">
-          Prédications & Médias<br />Récents
-        </h2>
-        <p style="margin:0;max-width:460px;color:#475569;line-height:1.6;">
-          Écoutez ou réécoutez les derniers messages apportés à l'église pour fortifier votre marche quotidienne avec Dieu.
-        </p>
-      </div>
-
-      <!-- Barre de lecture audio principale -->
-      <div style="background:#071326;color:#f8fafc;border-radius:20px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 16px 32px rgba(7,19,38,0.2);">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <button
-            id="coe-main-audio-btn"
-            type="button"
-            aria-label="Lire ou mettre en pause"
-            style="width:48px;height:48px;border-radius:999px;border:none;background:#eab308;color:#0f172a;font-size:18px;font-weight:800;cursor:pointer;flex-shrink:0;"
-          >▶</button>
-          <div>
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:#fbbf24;">EN ÉCOUTE</div>
-            <div id="coe-now-playing-title" style="font-size:18px;font-weight:700;">La puissance de la prière fervente du juste</div>
-            <div id="coe-now-playing-speaker" style="font-size:13px;color:#cbd5e1;">Évangéliste Marc Kouassi</div>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;max-width:440px;">
-          <span id="coe-audio-current" style="font-size:12px;font-variant-numeric:tabular-nums;color:#cbd5e1;">00:00</span>
-          <input
-            id="coe-audio-seek"
-            type="range"
-            min="0"
-            max="100"
-            value="0"
-            style="flex:1;accent-color:#eab308;cursor:pointer;"
-          />
-          <span id="coe-audio-duration" style="font-size:12px;font-variant-numeric:tabular-nums;color:#cbd5e1;">00:00</span>
-        </div>
-      </div>
-
-      <!-- Grille des prédications ajoutées dynamiquement (avec fichiers audio et images PC) -->
-      <div id="coe-custom-sermons-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:26px;"></div>
-    </div>
-  </section>
-  <section id="evenements" style="background:#fdfbf7;color:#0f172a;padding:72px 24px;border-top:1px solid #e2e8f0;">
-    <div class="coe-container">
-      <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#d97706;margin-bottom:8px;">
-        AGENDA COMMUNAUTAIRE
-      </div>
-      <h2 style="margin:0 0 28px;font-size:clamp(1.9rem,3.6vw,2.75rem);">Événements à venir</h2>
-
-      <div id="coe-events-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;">
-        <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div style="font-size:17px;font-weight:800;">14</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">DÉC</div>
-            </div>
-            <span style="background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">Entrée Libre</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;">Grande Soirée de Louange & Grâce</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">
-            Une soirée spéciale d'adoration avec la chorale du Centre Œuvre Évangélique pour rendre grâce à Dieu pour l'année écoulée.
-          </p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 18h00 - 21h00</span>
-            <span>📍 Grand Temple, Centre Œuvre Évangélique</span>
-          </div>
-        </article>
-
-        <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div style="font-size:17px;font-weight:800;">20</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">DÉC</div>
-            </div>
-            <span style="background:#d1fae5;color:#065f46;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">Action Sociale</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;">Arbre de Noël & Partage Solidaire</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">
-            Un moment festif pour les enfants de l'église et du quartier : chants, spectacles bibliques, repas fraternel et remise de cadeaux.
-          </p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 14h00 - 17h30</span>
-            <span>📍 Salle Polyvalente COE</span>
-          </div>
-        </article>
-
-        <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 25px rgba(15,23,42,0.05);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="background:#0f172a;color:#ffffff;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.1;">
-              <div style="font-size:17px;font-weight:800;">31</div>
-              <div style="font-size:10px;font-weight:700;color:#fbbf24;">DÉC</div>
-            </div>
-            <span style="background:#ede9fe;color:#5b21b6;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">Veillée Spéciale</span>
-          </div>
-          <h3 style="margin:0;font-size:21px;">Grande Veillée de Traversée 2027</h3>
-          <p style="margin:0;color:#475569;line-height:1.6;">
-            Entrons ensemble dans la nouvelle année dans la prière, la prophétie et l'adoration sous le regard bienveillant de Dieu.
-          </p>
-          <div style="font-size:13px;color:#334155;display:flex;flex-direction:column;gap:4px;margin-top:auto;">
-            <span>🕒 21h00 - 01h00</span>
-            <span>📍 Grand Temple, Centre Œuvre Évangélique</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="dons" style="background:#0f172a;color:#f8fafc;padding:64px 24px;">
-    <div class="coe-container">
-      <h2 style="margin:0 0 12px;font-size:28px;">Soutenir l'Œuvre & Dons</h2>
-      <p id="site-donations" style="margin:0 0 24px;color:#cbd5e1;line-height:1.6;">
-        Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-        <div style="background:#1e293b;border-radius:16px;padding:18px;">
-          <strong style="color:#fbbf24;">Wave</strong>
-          <p id="site-don-wave" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 01</p>
-        </div>
-        <div style="background:#1e293b;border-radius:16px;padding:18px;">
-          <strong style="color:#fbbf24;">Orange Money</strong>
-          <p id="site-don-om" style="margin:6px 0 0;color:#e2e8f0;">+225 07 00 00 00 02</p>
-        </div>
-        <div style="background:#1e293b;border-radius:16px;padding:18px;">
-          <strong style="color:#fbbf24;">Moov Money</strong>
-          <p id="site-don-moov" style="margin:6px 0 0;color:#e2e8f0;">+225 01 00 00 00 03</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer id="contact" style="background:#070d19;color:#cbd5e1;padding:48px 24px;border-top:1px solid rgba(255,255,255,0.08);">
-    <div class="coe-container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
-      <div>
-        <strong style="color:#f8fafc;">Adresse</strong>
-        <p id="site-contact-address" style="margin:6px 0 0;">Abidjan, Côte d'Ivoire — Centre Œuvre Évangélique</p>
-      </div>
-      <div>
-        <strong style="color:#f8fafc;">Téléphone</strong>
-        <p id="site-contact-phone" style="margin:6px 0 0;">+225 27 00 00 00 00</p>
-      </div>
-      <div>
-        <strong style="color:#f8fafc;">Email</strong>
-        <p id="site-contact-email" style="margin:6px 0 0;">contact@centre-oeuvre-evangelique.org</p>
-      </div>
-    </div>
-  </footer>
-  <script type="module">
+<script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -444,6 +20,10 @@
   const auth = getAuth(app);
   const db = getFirestore(app);
   const siteDocRef = doc(db, "coe_site", "main_content");
+
+  ["coe-live-edit-bar", "coe-universal-modal"].forEach((id) => {
+    document.getElementById(id)?.remove();
+  });
 
   let isEditing = false;
   let activeTextEl = null;
@@ -760,6 +340,7 @@
       });
       grid.appendChild(card);
     });
+    if (isEditing) setEditMode(true);
   }
 
   // --- RENDU DYNAMIQUE DES PRÉDICATIONS / AUDIOS ---
@@ -799,6 +380,7 @@
       });
       grid.appendChild(card);
     });
+    if (isEditing) setEditMode(true);
   }
 
   // --- RENDU DYNAMIQUE DES PASTEURS ---
@@ -828,10 +410,29 @@
       });
       grid.appendChild(card);
     });
+    if (isEditing) setEditMode(true);
   }
 
-  // --- ÉLÉMENTS MODIFIABLES ---
- 
+  // --- ÉLÉMENTS TEXTE MODIFIABLES (INCLUANT DATES 14, DÉC, BADGES, ETC.) ---
+  function getEditableTextElements() {
+    return Array.from(
+      document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label, strong, div")
+    ).filter((el) => {
+      if (bar.contains(el) || modal.contains(el)) return false;
+      if (el.children.length > 2) return false;
+
+      const hasNestedTextEl = el.querySelector("h1, h2, h3, h4, p, a, button, li, strong, label");
+      if (hasNestedTextEl) return false;
+
+      const directText = Array.from(el.childNodes)
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent.trim())
+        .join(" ")
+        .trim();
+
+      return directText.length > 0;
+    });
+  }
 
   function getEditableBgElements() {
     return Array.from(document.querySelectorAll("section, header, footer, article")).filter(
@@ -842,29 +443,7 @@
   function getEditableImages() {
     return Array.from(document.querySelectorAll("img")).filter(
       (img) => !bar.contains(img) && !modal.contains(img)
-    );function getEditableTextElements() {
-    return Array.from(
-      document.querySelectorAll("h1, h2, h3, h4, p, span, a, button, li, label, strong, div")
-    ).filter((el) => {
-      if (bar.contains(el) || modal.contains(el)) return false;
-
-      // Ignore les grands conteneurs qui ont beaucoup d'enfants
-      if (el.children.length > 2) return false;
-
-      // Vérifie qu'il n'y a pas d'autre élément texte enfant
-      const hasNestedTextEl = el.querySelector("h1, h2, h3, h4, p, a, button, li, strong, label");
-      if (hasNestedTextEl) return false;
-
-      // Garde si l'élément a du texte direct visible (ex: "14", "DÉC", etc.)
-      const directText = Array.from(el.childNodes)
-        .filter((node) => node.nodeType === Node.TEXT_NODE)
-        .map((node) => node.textContent.trim())
-        .join(" ")
-        .trim();
-
-      return directText.length > 0;
-    });
-  }
+    );
   }
 
   function ensureKeys() {
@@ -1297,5 +876,3 @@
     } catch (_) {}
   });
 </script>
-</body>
-</html>
