@@ -668,7 +668,7 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]})};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var safeUrl=function(u){return /^https?:\/\//i.test(u||'')?String(u).replace(/"/g,'%22'):''};
 var DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 var CLOUD='wmgnstoi',PRESET='coe_uploads';
@@ -1069,7 +1069,7 @@ const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const configRef = doc(db, 'coe_site', 'main_content');
 
 async function ensureMemberRecord(user) {
@@ -1450,7 +1450,7 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstati
 const extraConfig={apiKey:"AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",authDomain:"centre-oeuvre-evangelique.firebaseapp.com",projectId:"centre-oeuvre-evangelique",storageBucket:"centre-oeuvre-evangelique.firebasestorage.app",messagingSenderId:"364452640963",appId:"1:364452640963:web:a08009bcf82e80b2e3ca76"};
 const extraApp=getApps().length?getApps()[0]:initializeApp(extraConfig),extraAuth=getAuth(extraApp),extraDb=getFirestore(extraApp),extraStorage=getStorage(extraApp);
 const byId=id=>document.getElementById(id);
-const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>{switch(c){case '&':return '&amp;';case '<':return '&lt;';case '>':return '&gt;';case '"':return '&quot;';case "'":return '&#39;';default:return c;}});
 let extraUser=null;
 onAuthStateChanged(extraAuth,u=>{extraUser=u;const form=byId('community-video-form');if(form){form.querySelector('button').disabled=!u;byId('community-video-status').textContent=u?'Vous êtes connecté : vous pouvez publier une vidéo.':'Connectez-vous dans l’espace membres pour publier une vidéo.';}});
 
