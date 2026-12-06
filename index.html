@@ -1,2025 +1,1718 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --accent: #d97706;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 80px;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 0.85rem 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .brand span.cross {
-      background: var(--primary);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-    }
-    nav.nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      align-items: center;
-    }
-    nav.nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.35rem 0.6rem;
-      border-radius: 8px;
-      transition: 0.2s;
-    }
-    nav.nav-links a:hover { background: #eff6ff; color: var(--primary); }
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      font-size: 1.3rem;
-      padding: 0.3rem 0.6rem;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* Sections & Cartes */
-    section {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 3.5rem 1.2rem;
-    }
-    .section-tag {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.6rem;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { line-height: 1.25; }
-    h2 { font-size: 1.9rem; margin-bottom: 0.75rem; color: var(--primary); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
-
-    /* Boutons & Formulaires */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.65rem 1.2rem;
-      border-radius: 10px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #1e40af; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      margin-top: 0.3rem;
-      margin-bottom: 0.9rem;
-      font-family: inherit;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--primary-light);
-      border-color: transparent;
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2rem;
-      align-items: center;
-      padding-top: 2.5rem;
-    }
-    .hero h1 { font-size: 2.5rem; margin: 0.6rem 0 1rem; }
-    .hero h1 em { color: var(--accent); font-style: normal; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.5rem 0; }
-    .next-event-box {
-      background: #eff6ff;
-      border-left: 4px solid var(--primary);
-      padding: 1rem;
-      border-radius: 10px;
-      margin-top: 1rem;
-    }
-    .hero-img-wrap { position: relative; }
-    .hero-img-wrap img {
-      width: 100%;
-      border-radius: var(--radius);
-      object-fit: cover;
-      max-height: 400px;
-    }
-
-    /* Mode Édition */
-    body.edit-mode [data-editable] {
-      outline: 2px dashed var(--accent);
-      outline-offset: 3px;
-      cursor: text;
-      border-radius: 4px;
-    }
-    .admin-only { display: none !important; }
-    body.edit-mode .admin-only { display: inline-flex !important; }
-
-    /* Barre Admin Flottante */
-    .admin-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #0f172a;
-      color: #fff;
-      padding: 0.75rem 1.2rem;
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      z-index: 2000;
-    }
-    body.is-admin .admin-bar { display: flex; }
-
-    /* Toast Notification */
-    #toast {
-      position: fixed;
-      top: 80px; right: 20px;
-      background: #0f172a;
-      color: #fff;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
-      z-index: 3000;
-      display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; }
-      .menu-toggle { display: block; }
-      nav.nav-links {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        padding-top: 1rem;
-      }
-      nav.nav-links.open { display: flex; }
-      .nav-container { flex-wrap: wrap; }
-    }
-    /* Barre flottante de couleur & style pour chaque texte en mode édition */
-#textStyleToolbar {
-  position: fixed;
-  top: 75px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0f172a;
-  color: #fff;
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  display: none;
-  align-items: center;
-  gap: 0.6rem;
-  z-index: 3500;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-  border: 1px solid #334155;
-}
-body.edit-mode #textStyleToolbar { display: flex; }
-#textStyleToolbar input[type="color"] {
-  width: 30px; height: 30px; padding: 0; margin: 0; border: none; border-radius: 50%; cursor: pointer; background: none;
-}
-#textStyleToolbar button {
-  background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700;
-}
-#textStyleToolbar button:hover { background: var(--accent); }
-body.edit-mode [data-auto-edit] {
-  outline: 1px dashed rgba(217, 119, 6, 0.65);
-  outline-offset: 2px;
-  cursor: text;
-}
-body.edit-mode [data-auto-edit]:focus {
-  outline: 2px solid var(--accent);
-  background: rgba(254, 243, 199, 0.25);
-}
-
-  </style>
+<meta charset="UTF-8">
+<script>
+  document.documentElement.classList.add('coe-hydrating');
+  window.__coeHydrateTimer = setTimeout(function () {
+    document.documentElement.classList.remove('coe-hydrating');
+    var l = document.getElementById('coe-loader');
+    if (l) l.classList.add('hide');
+  }, 5000);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="HdtRJUWPQmLJXM_ggU3NiLuY8okvzo9Ti0Lc86PuZQ8" />
+<title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
+<meta name="description" content="Centre Œuvre Évangélique, église évangélique à Abidjan : cultes, équipe pastorale, prédications, communauté et espace membres.">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
+<!-- Polices par défaut chargées sans bloquer l'affichage ; les autres sont chargées à la demande -->
+<link id="coe-fonts-link" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"></noscript>
+<style>
+ :root{--night:#0f172a;--night2:#1e293b;--cream:#fdfbf7;--soft:#f8fafc;--ink:#334155;--muted:#64748b;--gold:#d97706;--gold-light:#fbbf24;--line:#e2e8f0;--hh:70px;--radius:16px;--font-body:'DM Sans',system-ui,sans-serif;--font-heading:'Playfair Display',serif}
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 10px)}
+ body{margin:0;background:var(--night);color:#f8fafc;font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+ h1,h2,h3,h4,p{margin:0}
+ h1,h2,h3{font-family:var(--font-heading);line-height:1.2;font-weight:600}
+ a{color:inherit;text-decoration:none}
+ img{max-width:100%;display:block}
+ button{font-family:inherit}
+ :focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+ /* Loader */
+ html.coe-hydrating body{opacity:0}
+ body{transition:opacity .25s ease}
+ #coe-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--night);color:#fff;transition:opacity .3s}
+ #coe-loader.hide{opacity:0;pointer-events:none}
+ .spin{width:42px;height:42px;border:3px solid rgba(251,191,36,.25);border-top-color:var(--gold-light);border-radius:50%;animation:spin 1s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ html:not(.coe-hydrating) #coe-loader{display:none}
+ /* Layout */
+ .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+ .sec{padding:80px 0}
+ .grid{display:grid;gap:24px}
+ .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ .grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+ .flex{display:flex;align-items:center;gap:12px}
+ .justify-between{justify-content:space-between}
+ .wrap-flex{flex-wrap:wrap}
+ .eyebrow{font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);margin-bottom:12px}
+ .light-sec .eyebrow{color:var(--gold)}
+ .lead{font-size:17px;color:#cbd5e1;max-width:620px;margin-top:14px}
+ .light-sec .lead{color:var(--muted)}
+ .text-muted{color:var(--muted)}
+ .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+ /* Header */
+ .hd{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);height:var(--hh);display:flex;align-items:center}
+ .hd-inner{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:0 24px;gap:14px}
+ .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:#fff}
+ .logo-box{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0f172a;font-weight:800;font-size:20px;flex-shrink:0;overflow:hidden}
+ .logo-box img{width:100%;height:100%;object-fit:cover}
+ .nav-desktop{display:flex;gap:4px;align-items:center}
+ .nav-desktop a{font-size:13.5px;font-weight:500;color:#cbd5e1;padding:8px 10px;border-radius:99px;white-space:nowrap}
+ .nav-desktop a:hover{color:var(--gold-light);background:rgba(251,191,36,.1)}
+ .burger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+ @media(max-width:1080px){
+  .nav-desktop{display:none;position:absolute;top:var(--hh);left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:16px 24px;border-bottom:1px solid #334155;max-height:calc(100vh - var(--hh));overflow:auto}
+  .nav-desktop.open{display:flex}
+  .nav-desktop a{padding:12px 14px;font-size:15px}
+  .burger{display:block}
+ }
+ /* Boutons */
+ .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s;border:none}
+ .btn-gold{background:var(--gold);color:#fff}
+ .btn-gold:hover{background:var(--gold-light);color:#0f172a;transform:translateY(-2px);box-shadow:0 4px 14px rgba(217,119,6,.4)}
+ .btn-outline{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff}
+ .btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light)}
+ .btn-sm{padding:8px 16px;font-size:13px}
+ .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+ /* Hero */
+ .hero{min-height:82vh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at top right,var(--night2),var(--night));padding:70px 0}
+ .hero::before{content:'';position:absolute;top:-10%;right:-10%;width:50vw;height:50vw;background:radial-gradient(circle,rgba(217,119,6,.15),transparent 70%);border-radius:50%}
+ .hero-content{position:relative;z-index:2;max-width:720px}
+ .hero h1{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:22px;color:#fff}
+ .hero em{color:var(--gold-light);font-style:normal}
+ /* Prochain culte */
+ .next-service-widget{position:relative;z-index:2;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 30px;margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:26px;backdrop-filter:blur(10px)}
+ .ns-date{text-align:center;min-width:90px;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 16px}
+ .ns-day{font-size:32px;font-weight:800;color:var(--gold-light);line-height:1}
+ .ns-month{font-size:13px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:#cbd5e1}
+ .ns-info h3{font-size:22px;margin-bottom:4px;color:#fff}
+ .ns-timer{margin-left:auto;font-family:ui-monospace,monospace;background:rgba(0,0,0,.35);padding:10px 16px;border-radius:10px;color:var(--gold-light);font-size:14px;font-weight:700}
+ /* Cartes */
+ .card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);border:1px solid var(--line);transition:transform .2s;position:relative}
+ .card:hover{transform:translateY(-3px)}
+ .card-dark{background:var(--night2);color:#f8fafc;border-color:rgba(255,255,255,.1)}
+ .light-sec{background:var(--cream);color:var(--ink)}
+ .dark-sec{background:var(--night)}
+ .dark2-sec{background:var(--night2);border-top:1px solid rgba(255,255,255,.06)}
+ /* Pasteurs */
+ .pastor-photo{width:110px;height:110px;border-radius:20px;object-fit:cover;margin-bottom:16px;background:#e2e8f0}
+ .pastor-ph{display:flex;align-items:center;justify-content:center;font-size:40px}
+ .pastor-role{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+ /* Cultes */
+ .slot{position:relative}
+ .slot .row{display:flex;justify-content:space-between;gap:10px;font-size:17px}
+ .slot .tg{color:var(--gold-light);font-weight:700}
+ .slot .prochain{display:none;position:absolute;top:-10px;right:16px;background:var(--gold-light);color:#0f172a;font-size:11px;font-weight:800;padding:3px 12px;border-radius:99px;letter-spacing:.05em}
+ .slot.next{border-color:var(--gold-light);box-shadow:0 0 0 1px var(--gold-light)}
+ .slot.next .prochain{display:block}
+ /* Formulaires */
+ label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+ input,select,textarea{font:inherit;background:var(--night);color:#fff;border:1px solid #475569;border-radius:10px;padding:11px 13px;width:100%}
+ input::placeholder,textarea::placeholder{color:#64748b}
+ .f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+ @media(max-width:520px){.f2{grid-template-columns:1fr}}
+ .form-stack{display:flex;flex-direction:column;gap:14px}
+ .err{color:#f87171;font-size:13px;font-weight:600;min-height:18px}
+ .note{font-size:12.5px;opacity:.7}
+ /* Galerie */
+ .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+ .gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:var(--night)}
+ .gallery-item img,.gallery-item video{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+ .gallery-item:hover img,.gallery-item:hover video{transform:scale(1.05)}
+ .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff;font-size:42px}
+ .del-btn{position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:800;cursor:pointer;display:none;z-index:5}
+ body.editing .del-btn{display:block}
+ /* Quiz */
+ .quiz-container{background:#fff;border-radius:20px;padding:30px;max-width:820px;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.08);color:var(--ink)}
+ .opt{text-align:left;padding:15px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;transition:all .15s;color:var(--ink)}
+ .opt:hover:not(:disabled){border-color:var(--gold);background:#fffbeb}
+ .opt.correct{background:#dcfce7;border-color:#22c55e;color:#15803d}
+ .opt.wrong{background:#fee2e2;border-color:#ef4444;color:#b91c1c}
+ .opt:disabled{cursor:default}
+ .chip{padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:700;background:#f1f5f9;color:#475569}
+ .q-opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ @media(max-width:600px){.q-opts-grid{grid-template-columns:1fr}}
+ /* Dons */
+ .don-icon{font-size:30px}
+ .don-name{color:var(--gold-light);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+ .don-number{font-size:21px;font-weight:800;font-family:ui-monospace,monospace;letter-spacing:.02em}
+ .verse{font-style:italic;color:#94a3b8;font-size:14.5px;max-width:640px;margin-top:28px}
+ .verse b{color:var(--gold-light);font-style:normal}
+ /* Espace membres */
+ .stat-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:var(--gold-light);padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px}
+ .tabs{display:flex;gap:8px;margin-bottom:20px}
+ .tab{flex:1;padding:10px;border-radius:10px;background:var(--night);border:1px solid #334155;color:#cbd5e1;font-weight:700;font-size:13.5px;cursor:pointer}
+ .tab.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+ .avatar-circle{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0}
+ .chat-box{display:flex;flex-direction:column;height:460px}
+ .chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px;background:#0b1120;border-radius:12px;border:1px solid #334155;margin-bottom:12px}
+ .msg{max-width:82%;padding:9px 14px;border-radius:14px;background:var(--night2);border:1px solid #334155;font-size:14px;align-self:flex-start}
+ .msg.me{align-self:flex-end;background:var(--gold);border-color:var(--gold);color:#fff}
+ .msg .who{font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:2px}
+ .msg.me .who{color:rgba(255,255,255,.85)}
+ .msg .txt{word-break:break-word;white-space:pre-wrap}
+ .msg .who{display:flex;align-items:center;gap:6px}
+ .msg-actions{margin-left:auto;display:inline-flex;gap:4px;padding-left:10px}
+ .msg-act{background:rgba(0,0,0,.25);color:#fff;border:none;border-radius:6px;width:22px;height:22px;font-size:11px;font-weight:700;cursor:pointer;line-height:1}
+ .msg-act:hover{background:rgba(0,0,0,.5)}
+ .chat-empty{color:#64748b;font-size:13.5px;text-align:center;margin:auto}
+ .chat-input-row{display:flex;gap:10px}
+ .chat-input-row input{flex:1}
+ .chat-lock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:#0b1120;border-radius:12px;border:1px dashed #334155;padding:30px;color:#94a3b8}
+ .chat-lock .lock-ico{font-size:42px}
+ #chat-status{font-size:12px;color:#f87171;min-height:16px;margin-top:6px}
+ /* Modals */
+ .modal-backdrop{position:fixed;inset:0;z-index:1500;background:rgba(2,6,23,.85);display:none;align-items:center;justify-content:center;padding:16px}
+ .modal-backdrop.active{display:flex}
+ .modal-box{width:100%;max-width:600px;max-height:90vh;overflow:auto;background:var(--night);color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+ .modal-box.wide{max-width:820px}
+ .mh{display:flex;justify-content:space-between;align-items:center;color:var(--gold-light);font-weight:700}
+ .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+ .b1{background:#10b981;color:#0f172a;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
+ .b2{background:#334155;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
+ #ms{font-size:12.5px;color:#38bdf8;min-height:16px}
+ #media-modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:20px}
+ #media-modal.active{display:flex}
+ #mm-content img,#mm-content video{max-width:90vw;max-height:85vh;border-radius:10px}
+ .mm-close{position:fixed;top:20px;right:20px;color:#0f172a;background:#fff;font-size:20px;cursor:pointer;border:none;border-radius:50%;width:40px;height:40px;font-weight:800;z-index:2001}
+ .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+ .tbl th{text-align:left;color:var(--gold-light);padding:8px 10px;border-bottom:1px solid #334155;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+ .tbl td{padding:8px 10px;border-bottom:1px solid #1e293b;color:#e2e8f0}
+ /* Admin */
+ .ed{display:none;position:absolute;top:10px;right:10px;z-index:10;gap:6px}
+ .ed button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:700}
+ body.editing .ed{display:flex}
+ .edbar{display:none}
+ body.editing .edbar{display:inline-flex}
+ body.editing [data-k]{outline:2px dashed rgba(251,191,36,.7);outline-offset:3px;cursor:text}
+ #coebar{position:fixed;bottom:20px;right:20px;z-index:900;background:var(--night);padding:10px 14px;border-radius:12px;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:96vw;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid #334155;font-size:12.5px}
+ #st{color:var(--gold-light);font-weight:600}
+ #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--night);color:#fff;border:1px solid #334155;padding:10px 20px;border-radius:99px;z-index:3000;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center;font-size:14px}
+ #toast.show{opacity:1}
+ /* Footer */
+ .foot{background:#020617;padding:60px 0 24px;border-top:1px solid rgba(255,255,255,.05);font-size:14px;color:#94a3b8}
+ .foot h3,.foot h4{color:#fff;margin-bottom:14px}
+ .foot a:hover{color:var(--gold-light)}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* ===== COMPLEMENTS : vidéos, jeux, prières et responsive ===== */
+.extra-section{padding:72px 0;background:var(--night);border-top:1px solid rgba(255,255,255,.07)}
+.extra-card{background:var(--night2);border:1px solid #334155;border-radius:16px;padding:22px;color:#f8fafc}
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.extra-section h2,.extra-section h3{color:#fff}
+.extra-section p{color:#cbd5e1}
+.extra-section .game-panel h3{color:#0f172a}
+.extra-section input,.extra-section textarea{background:#0b1120}
+.video-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px}
+.video-post{background:#0b1120;border:1px solid #334155;border-radius:14px;overflow:hidden;position:relative}
+.video-post video{display:block;width:100%;max-height:300px;background:#000}
+.video-post-body{padding:14px}
+.video-post small{color:#94a3b8}
+.game-panel{background:#fff;color:var(--ink);border-radius:18px;padding:22px;margin-top:18px}
+.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.game-btn{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);padding:12px 15px;border-radius:10px;font-weight:700;cursor:pointer}
+.game-btn:hover{border-color:var(--gold);background:#fffbeb}
+.game-btn:disabled{opacity:.55;cursor:default}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(50px,1fr));gap:9px;max-width:430px;margin-top:15px}
+.memory-card{min-height:72px;border-radius:10px;border:0;background:var(--night2);color:#fff;font-size:24px;cursor:pointer}
+.memory-card.open,.memory-card.done{background:#fef3c7;color:#78350f}
+.prayer-success{color:#86efac!important;min-height:22px}
+@media(max-width:600px){.extra-section{padding:52px 0}.extra-card{padding:17px}.memory-card{min-height:58px}}
+</style>
 </head>
 <body>
-
-<div id="toast"></div>
-
-<header>
-  <div class="nav-container">
+<div id="coe-loader" aria-label="Chargement du site">
+  <div class="logo-box loader-logo" style="width:52px;height:52px;font-size:26px">✝</div>
+  <div class="spin" aria-hidden="true"></div>
+  <p style="font-size:14px;opacity:.7">Chargement…</p>
+</div>
+<header class="hd">
+  <div class="hd-inner">
     <a href="#accueil" class="brand">
-      <span class="cross">✝</span>
-      <span>Centre Œuvre ÉVANGÉLIQUE</span>
+      <div class="logo-box" id="brand-logo-box">✝</div>
+      <span><span id="brand-name-txt" data-k="brand.name">Centre Œuvre</span><small id="brand-sub-txt" data-k="brand.sub" style="font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--gold-light);display:block">ÉVANGÉLIQUE</small></span>
     </a>
-    <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
-    <nav class="nav-links" id="mainNav">
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav-desktop" id="nav">
       <a href="#accueil">Accueil</a>
       <a href="#apropos">À propos</a>
       <a href="#pasteurs">Pasteurs</a>
-      <a href="#cultes">Cultes</a>
+      <a href="#visite">Cultes</a>
       <a href="#medias">Médias</a>
-      <a href="#jeux">Jeux bibliques</a>
+      <a href="#jeux">Jeux</a>
       <a href="#annonces">Annonces</a>
+      <a href="#publications-video">Vidéos</a>
+      <a href="#jeux-plus">Autres jeux</a>
+      <a href="#priere">Prière</a>
       <a href="#dons">Dons</a>
       <a href="#membres">Membres</a>
-      <a href="#priere">Prière</a>
       <a href="#contact">Contact</a>
+      <a href="#membres" class="btn btn-gold btn-sm" style="margin-left:8px;color:#fff">Se connecter</a>
     </nav>
   </div>
 </header>
-
-<section id="accueil" class="hero">
-  <div>
-    <span class="section-tag" data-editable="hero_welcome">Bienvenue à la maison — vous êtes chez vous</span>
-    <h1 data-editable="hero_title">Une famille ancrée dans la <em>Foi</em>, l'Amour et la Grâce.</h1>
-    <p data-editable="hero_desc">Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole transforme les cœurs et restaure les familles.</p>
-    <div class="hero-actions">
-      <a href="#cultes" class="btn btn-primary">📅 Planifier ma visite</a>
-      <a href="#membres" class="btn btn-outline">👥 Espace membres</a>
+<main id="main">
+<!-- ACCUEIL -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow" data-k="hero.eyebrow">Bienvenue à la maison — vous êtes chez vous</span>
+      <h1><span data-k="hero.title.start">Une famille ancrée dans la</span> <em data-k="hero.title.highlight">Foi</em><span data-k="hero.title.end">, l'Amour et la Grâce.</span></h1>
+      <p class="lead" data-k="hero.description">Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole transforme les cœurs et restaure les familles.</p>
+      <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#visite" class="btn btn-gold">📅 Planifier ma visite</a>
+        <a href="#membres" class="btn btn-outline">👥 Espace membres</a>
+      </div>
     </div>
-    <div class="next-event-box">
-      <small style="font-weight:700; color:var(--primary);">PROCHAIN RENDEZ-VOUS</small>
-      <h3 id="nextEventTitle" style="margin-top:0.2rem;">Culte de célébration — Dimanche à 09h00</h3>
-      <p id="nextEventSub" style="font-size:0.9rem; color:var(--muted);">Abidjan — Entrée libre et accueil chaleureux</p>
-    </div>
-  </div>
-  <div class="hero-img-wrap">
-    <img id="heroImage" src="https://unsplash.com" alt="Moment de communion">
-    <button class="btn btn-accent btn-sm admin-only" style="position:absolute; bottom:12px; right:12px;" onclick="changeHeroImage()">✎ Changer la photo</button>
-  </div>
-  <!-- SECTION VISION / À PROPOS -->
-<section id="apropos">
-  <span class="section-tag">Notre vision</span>
-  <h2 data-editable="vision_title">Plus qu'une église, une famille.</h2>
-  <p data-editable="vision_desc" style="max-width:750px; color:var(--muted); margin-bottom:1.5rem;">
-    Nous sommes une communauté passionnée par Jésus et par les gens. Notre mission est simple : aimer Dieu, aimer les autres et servir notre ville. Que vous soyez croyant depuis longtemps ou simplement curieux, il y a une place pour vous ici.
-  </p>
-  <div class="grid-2">
-    <div class="card" style="text-align:center;">
-      <div id="statMembers" style="font-size:2.4rem; font-weight:800; color:var(--primary);">0</div>
-      <div style="color:var(--muted); font-weight:600;">Fidèles recensés</div>
-    </div>
-    <div class="card" style="text-align:center;">
-      <div id="statServices" style="font-size:2.4rem; font-weight:800; color:var(--accent);">3</div>
-      <div style="color:var(--muted); font-weight:600;">Rendez-vous par semaine</div>
+    <div class="next-service-widget">
+      <div class="ns-date"><div class="ns-day" id="ns-day">--</div><div class="ns-month" id="ns-month">--</div></div>
+      <div class="ns-info">
+        <span class="eyebrow" style="color:#fff;opacity:.55;margin-bottom:4px">PROCHAIN RENDEZ-VOUS</span>
+        <h3 id="ns-title">Chargement…</h3>
+        <p id="ns-time" style="color:#cbd5e1;font-size:14.5px">--</p>
+      </div>
+      <div class="ns-timer" id="ns-countdown">…</div>
     </div>
   </div>
 </section>
-
-<!-- SECTION ÉQUIPE PASTORALE -->
-<section id="pasteurs">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
-    <div>
-      <span class="section-tag">Équipe pastorale</span>
-      <h2>Des serviteurs à votre écoute</h2>
-      <p style="color:var(--muted);">Une équipe dévouée qui enseigne, accompagne et prie avec vous au quotidien.</p>
+<!-- À PROPOS -->
+<section class="sec light-sec" id="apropos">
+  <div class="wrap grid grid-2" style="align-items:center">
+    <div style="position:relative">
+      <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" width="800" height="533" style="border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.12);height:auto" loading="lazy" decoding="async">
+      <div class="ed"><button type="button" id="btn-change-about-img" title="Changer la photo">✎ Photo</button></div>
     </div>
-    <button class="btn btn-primary btn-sm admin-only" onclick="addPastor()">+ Ajouter un pasteur</button>
+    <div>
+      <span class="eyebrow" data-k="about.eyebrow">Notre vision</span>
+      <h2 style="font-size:34px;margin-bottom:18px;color:#0f172a" data-k="about.title">Plus qu'une église, une famille.</h2>
+      <p class="text-muted" data-k="about.text">Nous sommes une communauté passionnée par Jésus et par les gens. Notre mission est simple : aimer Dieu, aimer les autres et servir notre ville. Que vous soyez croyant depuis longtemps ou simplement curieux, il y a une place pour vous ici.</p>
+      <div style="display:flex;gap:32px;margin-top:26px;flex-wrap:wrap">
+        <div><b style="font-size:26px;color:var(--gold)" class="member-count">—</b><br><small class="text-muted">Fidèles recensés</small></div>
+        <div><b style="font-size:26px;color:var(--gold)" id="s-count">—</b><br><small class="text-muted">Rendez-vous par semaine</small></div>
+      </div>
+    </div>
   </div>
-  <div class="grid-3" id="pastorsList"></div>
 </section>
-
-<!-- SECTION CULTES & VISITE -->
-<section id="cultes">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
-    <div>
-      <span class="section-tag">Cultes & visite</span>
-      <h2>Planifiez votre visite</h2>
-      <p style="color:var(--muted);">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
+<!-- ÉQUIPE PASTORALE -->
+<section class="sec light-sec" id="pasteurs" style="background:var(--soft);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="pastors.eyebrow">Équipe pastorale</span>
+        <h2 style="color:#0f172a" data-k="pastors.title">Des serviteurs à votre écoute</h2>
+        <p class="lead" data-k="pastors.description">Une équipe dévouée qui enseigne, accompagne et prie avec vous au quotidien.</p>
+      </div>
+      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="pastors">+ Ajouter un pasteur</button></span>
     </div>
-    <button class="btn btn-primary btn-sm admin-only" onclick="addService()">+ Ajouter un culte</button>
+    <div class="grid grid-3" id="l-pastors"></div>
   </div>
-
-  <div class="grid-2">
-    <div class="card">
-      <h3 style="margin-bottom:1rem; color:var(--primary);">Horaires des cultes</h3>
-      <div id="servicesList"></div>
+</section>
+<!-- CULTES & VISITE -->
+<section class="sec dark-sec" id="visite">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="schedule.eyebrow">Cultes & visite</span>
+        <h2 data-k="schedule.title">Planifiez votre visite</h2>
+        <p class="lead" data-k="schedule.description">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
+      </div>
+      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="schedule">+ Ajouter un culte</button></span>
     </div>
-
-    <div class="card">
-      <h3 style="margin-bottom:1rem; color:var(--primary);">Je prépare ma venue</h3>
-      <form id="visitForm" onsubmit="sendVisitWhatsApp(event)">
-        <label>Nom complet</label>
-        <input type="text" id="visitName" required placeholder="Ex: Kouassi Jean" />
-
-        <label>Téléphone</label>
-        <input type="tel" id="visitPhone" required placeholder="Ex: 07 00 00 00 00" />
-
-        <div class="grid-2" style="gap:0.8rem;">
-          <div>
-            <label>Date souhaitée</label>
-            <input type="date" id="visitDate" required />
+    <div class="grid grid-2">
+      <div>
+        <h3 style="margin-bottom:16px;font-size:21px">Horaires des cultes</h3>
+        <div style="display:grid;gap:14px" id="l-schedule"></div>
+      </div>
+      <form class="card card-dark form-stack" id="visit-form" novalidate>
+        <h3>Je prépare ma venue</h3>
+        <label><span>Nom complet</span><input id="v-name" autocomplete="name" placeholder="Votre nom"></label>
+        <label><span>Téléphone</span><input id="v-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
+        <div class="f2">
+          <label><span>Date souhaitée</span><input id="v-date" type="date"></label>
+          <label><span>Culte</span><select id="v-time"></select></label>
+        </div>
+        <label><span>Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
+        <label><span>Message (facultatif)</span><textarea id="v-msg" rows="2" placeholder="Une question, un besoin de prière…"></textarea></label>
+        <button type="submit" class="btn btn-gold">💬 Envoyer par WhatsApp</button>
+        <p class="note">Votre demande est transmise directement à l'équipe d'accueil.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- MÉDIAS -->
+<section class="sec dark2-sec" id="medias">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="media.eyebrow">Galerie</span>
+        <h2 data-k="media.title">Photos & vidéos</h2>
+        <p class="lead" data-k="media.description">Revivez la louange, la communion et la joie partagée.</p>
+      </div>
+      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" id="add-media-btn">+ Ajouter photo / vidéo</button></span>
+    </div>
+    <div class="gallery-grid" id="l-medias"></div>
+    <p id="medias-empty" class="text-muted" style="text-align:center;padding:40px">Aucun média pour le moment. L'administrateur peut en ajouter via le mode édition.</p>
+  </div>
+</section>
+<!-- JEUX -->
+<section class="sec light-sec" id="jeux">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:36px">
+      <span class="eyebrow" data-k="quiz.eyebrow">Espace ludique</span>
+      <h2 style="color:#0f172a" data-k="quiz.title">Quiz biblique</h2>
+      <p class="lead" style="margin:12px auto 0" data-k="quiz.description">Testez vos connaissances seul ou en famille !</p>
+      <span class="edbar" style="justify-content:center;margin-top:14px"><button type="button" class="btn btn-gold btn-sm" data-add="quiz">+ Ajouter une question</button></span>
+    </div>
+    <div class="quiz-container">
+      <div class="flex justify-between wrap-flex" style="margin-bottom:18px">
+        <div class="flex"><span class="chip">Score : <b id="q-score">0</b></span><span class="chip">Série : <b id="q-streak">0</b></span></div>
+        <div class="flex">
+          <button type="button" class="btn btn-sm" id="bo-50" style="background:#e0e7ff;color:#1e1b4b">🎯 50/50 (<span id="n-50">2</span>)</button>
+          <button type="button" class="btn btn-sm" id="bo-hint" style="background:#fef3c7;color:#92400e">💡 Indice (<span id="n-hint">2</span>)</button>
+        </div>
+      </div>
+      <h3 id="q-text" style="font-size:20px;margin-bottom:20px;color:#0f172a">…</h3>
+      <div id="q-hint" style="display:none;background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px"></div>
+      <div id="q-opts" class="q-opts-grid"></div>
+      <div id="q-fb" style="margin-top:16px;font-weight:700;text-align:center;min-height:24px;font-size:14px"></div>
+      <div class="flex justify-between" style="margin-top:20px">
+        <button type="button" class="btn btn-sm" id="q-reset" style="background:#f1f5f9;color:#334155">Nouvelle partie</button>
+        <button type="button" class="btn btn-gold btn-sm" id="q-next">Question suivante →</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ANNONCES MODIFIABLES PAR L'ADMINISTRATEUR -->
+<section class="sec light-sec" id="annonces" style="background:var(--soft);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="announcements.eyebrow">Vie de l'église</span>
+        <h2 style="color:#0f172a" data-k="announcements.title">Actualités et annonces</h2>
+        <p class="lead" data-k="announcements.description">Retrouvez ici les nouvelles, informations et activités de notre communauté.</p>
+      </div>
+      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="announcements">+ Ajouter une annonce</button></span>
+    </div>
+    <div class="grid grid-3" id="l-announcements"></div>
+    <p id="announcements-empty" class="text-muted" style="text-align:center;padding:24px">Aucune annonce pour le moment.</p>
+  </div>
+</section>
+<!-- DONS -->
+<section class="sec dark-sec" id="dons">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="donations.eyebrow">Offrandes & dîmes</span>
+        <h2 data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
+        <p class="lead" data-k="donations.description">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
+      </div>
+      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="donations">+ Moyen de don</button></span>
+    </div>
+    <div class="grid grid-3" id="l-donations"></div>
+    <p class="verse">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. » <b>2 Corinthiens 9:7</b></p>
+  </div>
+</section>
+<!-- ESPACE MEMBRES -->
+<section class="sec dark2-sec" id="membres">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="members.eyebrow">Communauté</span>
+        <h2 data-k="members.title">Espace membres</h2>
+        <p class="lead" data-k="members.description">Inscrivez-vous pour être recensé parmi les fidèles de l'église et rejoindre la discussion entre membres.</p>
+      </div>
+      <span class="stat-chip">👥 <span class="member-count">—</span> fidèles recensés</span>
+    </div>
+    <div class="grid grid-2" style="align-items:start">
+      <!-- Connexion / Inscription -->
+      <div class="card card-dark" id="auth-card">
+        <div class="tabs">
+          <button type="button" class="tab active" id="tab-login">Connexion</button>
+          <button type="button" class="tab" id="tab-signup">Inscription</button>
+        </div>
+        <form id="login-form" class="form-stack">
+          <label><span>E-mail</span><input id="l-email" type="email" autocomplete="username" required></label>
+          <label><span>Mot de passe</span><input id="l-pass" type="password" autocomplete="current-password" required></label>
+          <p class="err" id="l-err"></p>
+          <button type="submit" class="btn btn-gold">Se connecter</button>
+        </form>
+        <form id="signup-form" class="form-stack" style="display:none">
+          <label><span>Nom complet</span><input id="s-name" autocomplete="name" required placeholder="Ex. Aya Kouadio"></label>
+          <label><span>E-mail</span><input id="s-email" type="email" autocomplete="email" required></label>
+          <div class="f2">
+            <label><span>Téléphone (facultatif)</span><input id="s-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
+            <label><span>Commune</span>
+              <select id="s-commune">
+                <option value="">— Choisir —</option>
+                <option>Abobo</option><option>Adjamé</option><option>Attécoubé</option><option>Cocody</option><option>Koumassi</option><option>Marcory</option><option>Plateau</option><option>Port-Bouët</option><option>Treichville</option><option>Yopougon</option><option>Anyama</option><option>Bingerville</option><option>Songon</option><option>Autre / hors Abidjan</option>
+              </select>
+            </label>
           </div>
+          <label><span>Mot de passe (6 caractères min.)</span><input id="s-pass" type="password" minlength="6" autocomplete="new-password" required></label>
+          <p class="err" id="s-err"></p>
+          <button type="submit" class="btn btn-gold" id="s-submit">✨ Rejoindre la communauté</button>
+          <p class="note">Votre inscription vous ajoute au recensement des fidèles du Centre Œuvre Évangélique.</p>
+        </form>
+      </div>
+      <!-- Profil (connecté) -->
+      <div class="card card-dark form-stack" id="profile-card" style="display:none">
+        <div class="flex" style="gap:16px">
+          <div class="avatar-circle" id="p-avatar">?</div>
           <div>
-            <label>Culte</label>
-            <select id="visitServiceSelect"></select>
+            <h3 id="p-name" style="font-size:20px">—</h3>
+            <p class="text-muted" id="p-meta" style="font-size:13.5px;color:#94a3b8">—</p>
           </div>
         </div>
-
-        <label>Nombre de personnes</label>
-        <input type="number" id="visitCount" min="1" max="50" value="1" required />
-
-        <label>Message (facultatif)</label>
-        <textarea id="visitMessage" rows="2" placeholder="Précisez si vous venez en famille ou avez besoin d'aide..."></textarea>
-
-        <button type="submit" class="btn btn-primary" style="width:100%;">💬 Envoyer par WhatsApp</button>
-        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem; text-align:center;">
-          Votre demande est transmise directement à l'équipe d'accueil.
-        </p>
-      </form>
-    </div>
-  </div>
-</section>
-<!-- SECTION GALERIE MÉDIAS -->
-<section id="medias">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
-    <div>
-      <span class="section-tag">Galerie</span>
-      <h2>Photos & vidéos</h2>
-      <p style="color:var(--muted);">Revivez la louange, la communion et la joie partagée.</p>
-    </div>
-    <button class="btn btn-primary btn-sm admin-only" onclick="addMedia()">+ Ajouter photo / vidéo</button>
-  </div>
-  <div class="grid-3" id="mediaGrid"></div>
-</section>
-
-<!-- SECTION ACTUALITÉS & ANNONCES -->
-<section id="annonces">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
-    <div>
-      <span class="section-tag">Vie de l'église</span>
-      <h2>Actualités et annonces</h2>
-      <p style="color:var(--muted);">Retrouvez ici les nouvelles, informations et activités de notre communauté.</p>
-    </div>
-    <button class="btn btn-primary btn-sm admin-only" onclick="addAnnouncement()">+ Ajouter une annonce</button>
-  </div>
-  <div class="grid-2" id="announcementsList"></div>
-</section>
-
-<!-- SECTION OFFRANDES & DÎMES -->
-<section id="dons">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
-    <div>
-      <span class="section-tag">Offrandes & dîmes</span>
-      <h2>Soutenir l'œuvre de Dieu</h2>
-      <p style="color:var(--muted);">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
-    </div>
-    <button class="btn btn-primary btn-sm admin-only" onclick="addDonationMethod()">+ Moyen de don</button>
-  </div>
-
-  <div class="grid-3" id="donationMethodsList" style="margin-bottom:1.5rem;"></div>
-
-  <div class="card" style="background:#eff6ff; border-color:#bfdbfe; text-align:center;">
-    <p style="font-style:italic; font-size:1.05rem;">
-      « Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. »
-      <strong style="color:var(--primary);">2 Corinthiens 9:7</strong>
-    </p>
-  </div>
-</section>
-
-<!-- SECTION ESPACE MEMBRES & COMMUNAUTÉ -->
-<section id="membres">
-  <span class="section-tag">Communauté</span>
-  <h2>Espace membres</h2>
-  <p style="color:var(--muted); margin-bottom:0.5rem;">
-    Inscrivez-vous pour être recensé parmi les fidèles de l'église et rejoindre la discussion entre membres.
-  </p>
-  <p style="font-weight:700; color:var(--primary); margin-bottom:1.5rem;">
-    👥 <span id="memberCountBadge">0</span> fidèles recensés
-  </p>
-
-  <!-- Formulaire Connexion / Inscription (visible si déconnecté) -->
-  <div id="authBox" class="card" style="max-width:520px; margin-bottom:2rem;">
-    <div style="display:flex; gap:0.5rem; margin-bottom:1.2rem;">
-      <button type="button" class="btn btn-primary btn-sm" id="tabLoginBtn" onclick="switchAuthTab('login')">Connexion</button>
-      <button type="button" class="btn btn-outline btn-sm" id="tabRegisterBtn" onclick="switchAuthTab('register')">Inscription</button>
-    </div>
-
-    <form id="loginForm" onsubmit="handleLogin(event)">
-      <label>E-mail</label>
-      <input type="email" id="loginEmail" required placeholder="votre@email.com" />
-      <label>Mot de passe</label>
-      <input type="password" id="loginPassword" required placeholder="Votre mot de passe" />
-      <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
-    </form>
-
-    <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
-      <label>Nom complet</label>
-      <input type="text" id="regName" required placeholder="Ex: Koné Marie" />
-
-      <label>E-mail</label>
-      <input type="email" id="regEmail" required placeholder="votre@email.com" />
-
-      <label>Téléphone (facultatif)</label>
-      <input type="tel" id="regPhone" placeholder="Ex: 05 00 00 00 00" />
-
-      <label>Commune</label>
-      <select id="regCommune" required>
-        <option value="">— Choisir —</option>
-        <option>Abobo</option>
-        <option>Adjamé</option>
-        <option>Attécoubé</option>
-        <option>Cocody</option>
-        <option>Koumassi</option>
-        <option>Marcory</option>
-        <option>Plateau</option>
-        <option>Port-Bouët</option>
-        <option>Treichville</option>
-        <option>Yopougon</option>
-        <option>Anyama</option>
-        <option>Bingerville</option>
-        <option>Songon</option>
-        <option>Autre / hors Abidjan</option>
-      </select>
-
-      <label>Mot de passe (6 caractères min.)</label>
-      <input type="password" id="regPassword" minlength="6" required placeholder="Minimum 6 caractères" />
-
-      <button type="submit" class="btn btn-primary" style="width:100%;">✨ Rejoindre la communauté</button>
-      <p style="font-size:0.82rem; color:var(--muted); margin-top:0.6rem;">
-        Votre inscription vous ajoute au recensement des fidèles du Centre Œuvre Évangélique.
-      </p>
-    </form>
-  </div>
-
-  <!-- Tableau de bord membre connecté -->
-  <div id="memberDashboard" style="display:none; margin-bottom:2rem;">
-    <div class="card" style="background:#f0fdf4; border-color:#bbf7d0; margin-bottom:1.5rem;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-        <div>
-          <h3 id="welcomeMemberName" style="color:var(--success);">Bienvenue !</h3>
-          <p id="welcomeMemberInfo" style="font-size:0.9rem; color:var(--muted);"></p>
+        <p style="font-size:14.5px;color:#cbd5e1">Bienvenue dans la famille ! Vous faites partie des <b class="member-count" style="color:var(--gold-light)">—</b> fidèles recensés. Échangez avec les autres membres dans la discussion ci-contre. 🙏</p>
+        <div class="flex wrap-flex">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Se déconnecter</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-census" style="display:none">📋 Voir le recensement</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-admins" style="display:none">👑 Gérer les administrateurs</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-prayers" style="display:none">🙏 Intentions de prière</button>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="handleLogout()">Se déconnecter</button>
       </div>
-      <div id="adminQuickButtons" style="display:none; flex-wrap:wrap; gap:0.6rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bbf7d0;">
-        <button class="btn btn-primary btn-sm" onclick="openModal('censusModal')">📋 Voir le recensement</button>
-        <button class="btn btn-primary btn-sm" onclick="openModal('adminsModal')">👑 Gérer les administrateurs</button>
-        <button class="btn btn-primary btn-sm" onclick="openModal('prayersModal')">🙏 Intentions de prière</button>
+      <!-- Discussion -->
+      <div class="card card-dark">
+        <h3 style="margin-bottom:14px;font-size:19px">💬 Discussion des membres</h3>
+        <div class="chat-box">
+          <div class="chat-lock" id="chat-lock">
+            <span class="lock-ico">🔒</span>
+            <p>La discussion est réservée aux membres connectés.<br>Connectez-vous ou inscrivez-vous pour participer.</p>
+            <button type="button" class="btn btn-gold btn-sm" id="lock-btn">Se connecter</button>
+          </div>
+          <div id="chat-ui" style="display:none;flex:1;flex-direction:column;min-height:0">
+            <div class="chat-msgs" id="chat-msgs"></div>
+            <div class="chat-input-row">
+              <input id="chat-input" maxlength="600" placeholder="Écrire un message d'encouragement…" aria-label="Message">
+              <button type="button" class="btn btn-gold btn-sm" id="chat-send">Envoyer</button>
+            </div>
+            <p id="chat-status"></p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- Discussion & Partage Vidéo -->
-  <div class="grid-2">
-    <div class="card">
-      <h3 style="margin-bottom:0.8rem; color:var(--primary);">💬 Discussion des membres</h3>
-      <div id="chatMessages" style="height:280px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:#f8fafc; margin-bottom:0.8rem;"></div>
-
-      <div id="chatLockedNotice" style="text-align:center; padding:0.8rem; background:#fef3c7; border-radius:8px; font-size:0.9rem;">
-        🔒 La discussion est réservée aux membres connectés. Connectez-vous ou inscrivez-vous pour participer.
+</section>
+</main>
+<!-- ===== COMPLEMENTS DU SITE : PUBLICATIONS VIDÉO ===== -->
+<section class="extra-section" id="publications-video">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">La communauté en image</span><h2>Partagez vos vidéos</h2><p class="lead">Les membres connectés peuvent publier une vidéo de témoignage, de louange ou d'un événement de l'église.</p></div></div>
+    <div class="extra-grid">
+      <div class="extra-card">
+        <h3>＋ Publier une vidéo</h3>
+        <p style="font-size:13px;margin:8px 0 16px">Connectez-vous à l'espace membres avant de publier. Formats vidéo acceptés selon les capacités du navigateur. Taille maximale : 100 Mo.</p>
+        <form id="community-video-form" class="form-stack">
+          <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
+          <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="3" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
+          <label><span>Fichier vidéo</span><input id="community-video-file" type="file" accept="video/*" required></label>
+          <button class="btn btn-gold" id="community-video-submit" type="submit">Publier la vidéo</button>
+          <p class="note" id="community-video-status" aria-live="polite">La publication est réservée aux membres connectés.</p>
+        </form>
       </div>
-
-      <form id="chatForm" style="display:none; gap:0.5rem;" onsubmit="sendChatMessage(event)">
-        <input type="text" id="chatInput" placeholder="Écrivez votre message..." style="margin:0;" required />
-        <button type="submit" class="btn btn-primary">Envoyer</button>
+      <div class="extra-card"><h3>Règles de publication</h3><ul style="padding-left:20px;color:#cbd5e1;margin-top:12px"><li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li><li>Demandez l'autorisation des personnes visibles dans la vidéo.</li><li>Ne publiez aucune information personnelle ou confidentielle.</li><li>L'équipe de l'église peut retirer un contenu inapproprié.</li></ul></div>
+    </div>
+    <h3 style="margin-top:34px">Vidéos partagées par la communauté</h3>
+    <div id="community-video-feed" class="video-feed"><p>Chargement des publications…</p></div>
+  </div>
+</section>
+<!-- ===== JEUX BIBLIQUES COMPLÉMENTAIRES ===== -->
+<section class="extra-section light-sec" id="jeux-plus" style="background:var(--cream);color:var(--ink)">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Apprendre en s'amusant</span><h2 style="color:#0f172a">Autres jeux bibliques</h2><p class="lead">En complément du quiz biblique, découvrez le vrai ou faux et le jeu de mémoire.</p></div></div>
+    <div class="extra-grid">
+      <div class="game-panel">
+        <h3>⚖️ Vrai ou faux biblique</h3><p id="tf-question" style="font-weight:700;margin-top:14px;color:#1e293b">La Bible contient 66 livres.</p>
+        <div class="game-actions"><button class="game-btn" id="tf-true" type="button">Vrai</button><button class="game-btn" id="tf-false" type="button">Faux</button><button class="game-btn" id="tf-next" type="button">Question suivante</button></div>
+        <p id="tf-feedback" aria-live="polite" style="margin-top:12px;color:#475569"></p><p style="margin-top:8px;color:#475569">Score : <b id="tf-score">0</b></p>
+      </div>
+      <div class="game-panel">
+        <h3>🧠 Jeu de mémoire</h3><p style="margin-top:8px;color:#475569">Retrouvez les paires de symboles identiques.</p>
+        <div id="memory-grid" class="memory-grid"></div>
+        <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
+        <p id="memory-status" aria-live="polite" style="margin-top:10px;color:#475569">Paires trouvées : 0/8</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== DEMANDE DE PRIÈRE ===== -->
+<section class="extra-section" id="priere">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Nous sommes à votre écoute</span><h2>Besoin de prière ?</h2><p class="lead">Vous pouvez transmettre une intention de prière à l'équipe pastorale.</p></div></div>
+    <div class="extra-card" style="max-width:700px">
+      <form id="prayer-form" class="form-stack">
+        <label><span>Votre nom (facultatif)</span><input id="prayer-name" maxlength="80" placeholder="Votre nom"></label>
+        <label><span>Votre intention de prière</span><textarea id="prayer-text" rows="4" maxlength="1200" required placeholder="Écrivez votre demande de prière…"></textarea></label>
+        <label style="display:flex;flex-direction:row;align-items:center;gap:9px"><input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle</label>
+        <button type="submit" class="btn btn-gold" id="prayer-submit">Envoyer mon intention</button>
+        <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
       </form>
     </div>
-
-    <div class="card">
-      <h3 style="margin-bottom:0.5rem; color:var(--primary);">🎥 Partagez vos vidéos</h3>
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1rem;">
-        Les membres connectés peuvent publier une vidéo de témoignage, de louange ou d'un événement de l'église.
+  </div>
+</section>
+<!-- CONTACT -->
+<footer class="foot" id="contact">
+  <div class="wrap grid grid-3">
+    <div>
+      <h3 data-k="footer.title">Centre Œuvre Évangélique</h3>
+      <p data-k="footer.desc">Abidjan, Côte d'Ivoire.<br>Une église ouverte à tous, une famille pour chacun.</p>
+    </div>
+    <div>
+      <h4>Liens rapides</h4>
+      <p style="display:flex;flex-direction:column;gap:6px">
+        <a href="#pasteurs">Équipe pastorale</a>
+        <a href="#visite">Horaires des cultes</a>
+        <a href="#dons">Faire un don</a>
+        <a href="#membres">Espace membres</a>
       </p>
-
-      <div id="videoLockedNotice" style="padding:0.8rem; background:#f1f5f9; border-radius:8px; font-size:0.9rem; margin-bottom:1rem;">
-        Connectez-vous à l'espace membres avant de publier.
-      </div>
-
-      <form id="videoShareForm" style="display:none;" onsubmit="publishCommunityVideo(event)">
-        <label>Titre de la vidéo</label>
-        <input type="text" id="vidTitle" required placeholder="Ex: Chant de louange du dimanche" />
-        <label>Description (facultatif)</label>
-        <input type="text" id="vidDesc" placeholder="Quelques mots sur ce moment..." />
-        <label>Lien vidéo (YouTube / MP4) ou fichier</label>
-        <input type="file" id="vidFile" accept="video/*" />
-        <button type="submit" class="btn btn-primary" style="width:100%;">＋ Publier la vidéo</button>
-      </form>
-
-      <div style="font-size:0.82rem; color:var(--muted); margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border);">
-        <strong>Règles de publication :</strong>
-        <ul style="padding-left:1.2rem; margin-top:0.3rem;">
-          <li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li>
-          <li>Demandez l'autorisation des personnes visibles dans la vidéo.</li>
-          <li>L'équipe de l'église peut retirer un contenu inapproprié.</li>
-        </ul>
-      </div>
     </div>
-  </div>
-
-  <div style="margin-top:2rem;">
-    <h3 style="margin-bottom:1rem; color:var(--primary);">Vidéos partagées par la communauté</h3>
-    <div class="grid-3" id="communityVideosList"></div>
-  </div>
-</section>
-<!-- SECTION JEUX BIBLIQUES REGROUPÉS -->
-<section id="jeux">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
     <div>
-      <span class="section-tag">Espace ludique</span>
-      <h2>Jeux bibliques</h2>
-      <p style="color:var(--muted);">Apprenez la Parole de Dieu en vous amusant seul ou en famille !</p>
-    </div>
-    <button class="btn btn-primary btn-sm admin-only" onclick="addCustomQuestion()">+ Ajouter une question</button>
-  </div>
-
-  <!-- Onglets de navigation entre les 3 jeux -->
-  <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:1.5rem;">
-    <button type="button" class="btn btn-primary" id="tabGameQuiz" onclick="switchGameTab('quiz')">❓ Quiz biblique</button>
-    <button type="button" class="btn btn-outline" id="tabGameTf" onclick="switchGameTab('tf')">⚖ Vrai ou Faux</button>
-    <button type="button" class="btn btn-outline" id="tabGameMem" onclick="switchGameTab('mem')">🧠 Jeu de mémoire</button>
-  </div>
-
-  <!-- JEU 1 : QUIZ BIBLIQUE -->
-  <div id="gamePanelQuiz" class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border);">
-      <div>
-        <span style="font-weight:700; color:var(--primary); margin-right:1rem;">Score : <span id="quizScore">0</span></span>
-        <span style="font-weight:700; color:var(--accent);">Série : <span id="quizStreak">0</span></span>
-      </div>
-      <div style="display:flex; gap:0.5rem;">
-        <button type="button" class="btn btn-outline btn-sm" id="btn5050" onclick="use5050()">🎯 50/50 (<span id="count5050">2</span>)</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btnHint" onclick="useHint()">💡 Indice (<span id="countHint">2</span>)</button>
-      </div>
-    </div>
-
-    <h3 id="quizQuestionText" style="margin-bottom:1rem; font-size:1.25rem;">Chargement de la question...</h3>
-    <p id="quizHintText" style="display:none; background:#fef3c7; padding:0.7rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem; color:#92400e;"></p>
-
-    <div id="quizOptionsGrid" class="grid-2" style="gap:0.8rem; margin-bottom:1.2rem;"></div>
-    <div id="quizFeedback" style="font-weight:600; margin-bottom:1rem; min-height:24px;"></div>
-
-    <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
-      <button type="button" class="btn btn-outline" onclick="initQuizGame()">🔄 Nouvelle partie</button>
-      <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">Question suivante →</button>
+      <h4>Contact</h4>
+      <p><a href="tel:+2252700000000" data-k="contact.phone">+225 27 00 00 00 00</a><br><a href="mailto:contact@centre-oeuvre-evangelique.org" data-k="contact.email">contact@centre-oeuvre-evangelique.org</a></p>
     </div>
   </div>
-
-  <!-- JEU 2 : VRAI OU FAUX BIBLIQUE -->
-  <div id="gamePanelTf" class="card" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border);">
-      <h3 style="color:var(--primary);">⚖ Vrai ou Faux biblique</h3>
-      <span style="font-weight:700; color:var(--primary);">Score : <span id="tfScore">0</span></span>
-    </div>
-
-    <p id="tfStatement" style="font-size:1.2rem; font-weight:600; margin-bottom:1.2rem;">La Bible contient 66 livres.</p>
-    <div id="tfFeedback" style="font-weight:600; margin-bottom:1rem; min-height:24px;"></div>
-
-    <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
-      <button type="button" class="btn btn-primary" id="btnTfTrue" onclick="answerTf(true)">✅ Vrai</button>
-      <button type="button" class="btn btn-danger" id="btnTfFalse" onclick="answerTf(false)">❌ Faux</button>
-      <button type="button" class="btn btn-outline" onclick="nextTfQuestion()">Question suivante →</button>
-    </div>
-  </div>
-
-  <!-- JEU 3 : JEU DE MÉMOIRE -->
-  <div id="gamePanelMem" class="card" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border);">
-      <div>
-        <h3 style="color:var(--primary);">🧠 Jeu de mémoire biblique</h3>
-        <p style="font-size:0.9rem; color:var(--muted);">Retrouvez les 8 paires de symboles bibliques identiques.</p>
-      </div>
-      <div style="display:flex; align-items:center; gap:1rem;">
-        <span style="font-weight:700; color:var(--primary);">Paires : <span id="memPairs">0</span>/8</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="initMemoryGame()">🔄 Recommencer</button>
-      </div>
-    </div>
-
-    <div id="memoryBoard" style="display:grid; grid-template-columns:repeat(4, minmax(60px, 1fr)); gap:0.75rem; max-width:440px; margin:1rem auto;"></div>
-  </div>
-</section>
-
-<!-- SECTION DEMANDE DE PRIÈRE -->
-<section id="priere">
-  <div class="card" style="max-width:700px; margin:0 auto;">
-    <span class="section-tag">Nous sommes à votre écoute</span>
-    <h2>Besoin de prière ?</h2>
-    <p style="color:var(--muted); margin-bottom:1.2rem;">
-      Vous pouvez transmettre une intention de prière à l'équipe pastorale.
-    </p>
-
-    <form id="prayerForm" onsubmit="submitPrayer(event)">
-      <label>Votre nom (facultatif)</label>
-      <input type="text" id="prayerName" placeholder="Anonyme ou votre nom" />
-
-      <label>Votre intention de prière</label>
-      <textarea id="prayerText" rows="4" required placeholder="Partagez votre sujet de prière..."></textarea>
-
-      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; margin-bottom:1.2rem;">
-        <input type="checkbox" id="prayerConfidential" style="width:auto; margin:0;" />
-        <span>Je souhaite que cette demande reste confidentielle</span>
-      </label>
-
-      <button type="submit" class="btn btn-primary" style="width:100%;">🙏 Envoyer mon intention</button>
-      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem; text-align:center;">
-        Votre demande sera transmise à l'équipe pastorale.
-      </p>
-    </form>
-  </div>
-</section>
-
-<!-- PIED DE PAGE -->
-<footer id="contact" style="background:#0f172a; color:#cbd5e1; padding:3rem 1.2rem 5rem; margin-top:2rem;">
-  <div style="max-width:1150px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:2rem;">
-    <div>
-      <h3 style="color:#fff; margin-bottom:0.6rem;">Centre Œuvre Évangélique</h3>
-      <p data-editable="footer_address">Abidjan, Côte d'Ivoire.</p>
-      <p data-editable="footer_slogan" style="margin-top:0.4rem;">Une église ouverte à tous, une famille pour chacun.</p>
-    </div>
-
-    <div>
-      <h4 style="color:#fff; margin-bottom:0.6rem;">Liens rapides</h4>
-      <ul style="list-style:none; line-height:2;">
-        <li><a href="#pasteurs" style="color:#cbd5e1; text-decoration:none;">Équipe pastorale</a></li>
-        <li><a href="#cultes" style="color:#cbd5e1; text-decoration:none;">Horaires des cultes</a></li>
-        <li><a href="#dons" style="color:#cbd5e1; text-decoration:none;">Faire un don</a></li>
-        <li><a href="#membres" style="color:#cbd5e1; text-decoration:none;">Espace membres</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h4 style="color:#fff; margin-bottom:0.6rem;">Contact</h4>
-      <p data-editable="contact_phone">+225 27 00 00 00 00</p>
-      <p data-editable="contact_email">contact@centre-oeuvre-evangelique.org</p>
-    </div>
-  </div>
-
-  <div style="max-width:1150px; margin:2rem auto 0; padding-top:1.2rem; border-top:1px solid #1e293b; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.9rem;">
-    <span>© 2026 Centre Œuvre Évangélique — Fait avec ❤ et foi à Abidjan.</span>
-    <a href="javascript:void(0)" onclick="openAdminLogin()" style="color:#94a3b8; text-decoration:underline;">Administration</a>
+  <div style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">
+    <span data-k="footer.copy">© 2026 Centre Œuvre Évangélique — Fait avec ❤️ et foi à Abidjan.</span>
+    <a href="#membres" id="admin-link" style="margin-left:10px;opacity:.5;font-size:12px">Administration</a>
   </div>
 </footer>
-<!-- MODALES D'ADMINISTRATION -->
-<style>
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-    display: none; place-items: center; z-index: 2500; padding: 1rem;
-  }
-  .modal-backdrop.open { display: grid; }
-  .modal-box {
-    background: #fff; border-radius: 14px; width: 100%; max-width: 650px;
-    max-height: 85vh; overflow-y: auto; padding: 1.5rem; position: relative;
-  }
-  .modal-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 0.8rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border);
-  }
-</style>
-
-<!-- Modale Recensement -->
-<div id="censusModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>📋 Recensement des fidèles — <span id="modalCensusCount">0</span> inscrits</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('censusModal')">✕</button>
-    </div>
-    <div id="censusListContent"></div>
+<!-- Modal média -->
+<div id="media-modal">
+  <button class="mm-close" id="mm-close" aria-label="Fermer">✕</button>
+  <div id="mm-content"></div>
+</div>
+<!-- Modal générique (admin) -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="mh"><b id="mt"></b><button type="button" id="mx" class="b2" aria-label="Fermer">✕</button></div>
+    <div id="mb" class="form-stack"></div>
+    <p id="ms"></p>
+    <div class="mf"><button type="button" id="mc" class="b2">Annuler</button><button type="button" id="mo" class="b1">Valider</button></div>
   </div>
 </div>
-
-<!-- Modale Administrateurs -->
-<div id="adminsModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>👑 Gestion des administrateurs</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('adminsModal')">✕</button>
-    </div>
-    <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1rem;">
-      Seuls les membres déjà inscrits peuvent être nommés administrateurs. L'administrateur principal conserve le contrôle des nominations.
-    </p>
-    <input type="text" id="searchAdminMember" placeholder="Rechercher un membre par nom ou e-mail..." oninput="renderAdminCandidates()" />
-    <div id="adminCandidatesList"></div>
+<!-- Modal recensement (admin) -->
+<div class="modal-backdrop" id="census-modal">
+  <div class="modal-box wide" role="dialog" aria-modal="true">
+    <div class="mh"><b>📋 Recensement des fidèles — <span id="census-total">0</span> inscrits</b><button type="button" id="census-close" class="b2">✕</button></div>
+    <div id="census-body" style="overflow:auto"></div>
   </div>
 </div>
-
-<!-- Modale Demandes de prière -->
-<div id="prayersModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>🙏 Demandes de prière</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('prayersModal')">✕</button>
-    </div>
-    <div id="prayersListContent"></div>
+<!-- Modal de gestion des administrateurs -->
+<div class="modal-backdrop" id="admins-modal">
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="admins-title">
+    <div class="mh"><b id="admins-title">👑 Gestion des administrateurs</b><button type="button" id="admins-close" class="b2" aria-label="Fermer">✕</button></div>
+    <p style="font-size:13px;color:#cbd5e1">Seuls les membres déjà inscrits peuvent être nommés administrateurs. L'administrateur principal conserve le contrôle des nominations.</p>
+    <label><span>Rechercher un membre</span><input id="admin-search" type="search" placeholder="Nom ou adresse e-mail"></label>
+    <div id="admins-body" style="overflow:auto;max-height:55vh"><p style="padding:12px">Chargement…</p></div>
+    <p id="admins-status" aria-live="polite" style="font-size:12.5px;color:#38bdf8;min-height:16px"></p>
   </div>
 </div>
-
-<!-- BARRE D'ADMINISTRATION EN BAS D'ÉCRAN -->
-<!-- MODALES DES OPTIONS D'ORIGINE (THÈME, LOGO, RÉGLAGES) -->
-<div id="themeModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>🎨 Thème & Fonts</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('themeModal')">✕</button>
-    </div>
-    <label>Couleur principale (Bleu par défaut)</label>
-    <input type="color" id="cfgPrimaryColor" value="#1e3a8a" style="height:45px; padding:4px;" />
-
-    <label>Couleur d'accentuation (Or / Ambre par défaut)</label>
-    <input type="color" id="cfgAccentColor" value="#d97706" style="height:45px; padding:4px;" />
-
-    <label>Police d'écriture (Font)</label>
-    <select id="cfgFontFamily">
-      <option value="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Moderne (Sans-serif par défaut)</option>
-      <option value="Georgia, 'Times New Roman', serif">Classique & Solennelle (Serif)</option>
-      <option value="'Trebuchet MS', Helvetica, sans-serif">Chaleureuse (Trebuchet)</option>
-    </select>
-
-    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="closeModal('themeModal')">Annuler</button>
-      <button type="button" class="btn btn-primary" onclick="saveThemeSettings()">Valider</button>
-    </div>
+<!-- Modal des demandes de prière (admin) -->
+<div class="modal-backdrop" id="prayers-modal">
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="prayers-title">
+    <div class="mh"><b id="prayers-title">🙏 Demandes de prière</b><button type="button" id="prayers-close" class="b2" aria-label="Fermer">✕</button></div>
+    <div id="prayers-body" style="overflow:auto;max-height:60vh"><p style="padding:12px">Chargement…</p></div>
   </div>
 </div>
-
-<div id="logoMediaModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>🖼️ Logo & Médias</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('logoMediaModal')">✕</button>
-    </div>
-    <label>Symbole ou texte du Logo (ex: ✝ ou initiales)</label>
-    <input type="text" id="cfgLogoSymbol" maxlength="4" placeholder="✝" />
-
-    <label>Nom affiché dans l'en-tête</label>
-    <input type="text" id="cfgBrandName" placeholder="Centre Œuvre ÉVANGÉLIQUE" />
-
-    <label>Lien URL de la photo d'accueil</label>
-    <input type="url" id="cfgHeroImgUrl" placeholder="https://..." />
-
-    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="closeModal('logoMediaModal')">Annuler</button>
-      <button type="button" class="btn btn-primary" onclick="saveLogoMediaSettings()">Valider</button>
-    </div>
-  </div>
+<!-- Barre admin -->
+<div id="coebar">
+  <span id="st"></span>
+  <button type="button" class="btn btn-sm" id="b-theme" style="background:#a855f7;color:#fff">Thème & Fonts</button>
+  <button type="button" class="btn btn-sm" id="b-logo" style="background:#38bdf8;color:#0f172a">Logo & Médias</button>
+  <button type="button" class="btn btn-sm" id="b-set" style="background:#fb923c;color:#0f172a">Cultes & Réglages</button>
+  <button type="button" class="btn btn-sm" id="b-edit" style="background:#f59e0b;color:#0f172a">Mode édition</button>
+  <span style="color:#cbd5e1;font-size:11px">Texte : cliquez dessus · Listes : + / ✎ / ✕</span>
+  <button type="button" class="btn btn-sm" id="b-save" style="background:#10b981;color:#0f172a">Enregistrer</button>
+  <button type="button" class="btn btn-sm btn-outline" id="b-out">Déconnexion</button>
 </div>
-
-<div id="settingsModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>⚙️ Cultes & Réglages</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('settingsModal')">✕</button>
-    </div>
-    <label>Numéro WhatsApp d'accueil (avec indicatif, sans +)</label>
-    <input type="text" id="cfgWhatsapp" placeholder="2250700000000" />
-
-    <label>Sous-titre du Prochain Rendez-vous (Accueil)</label>
-    <input type="text" id="cfgNextEventSub" placeholder="Abidjan — Entrée libre et accueil chaleureux" />
-
-    <label>Nouveau code PIN Administrateur</label>
-    <input type="text" id="cfgAdminPin" placeholder="2026" />
-
-    <div style="margin:1rem 0; padding-top:0.8rem; border-top:1px solid var(--border);">
-      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('settingsModal'); addService();">+ Ajouter un horaire de culte</button>
-    </div>
-
-    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="closeModal('settingsModal')">Annuler</button>
-      <button type="button" class="btn btn-primary" onclick="saveGeneralSettings()">Valider</button>
-    </div>
-  </div>
-</div>
-<!-- BARRE FLOTTANTE COULEUR & STYLE DE CHAQUE TEXTE -->
-<div id="textStyleToolbar">
-  <span style="font-size:0.8rem; color:#fbbf24;">🎨 Texte :</span>
-  <input type="color" id="selTextColor" title="Couleur du texte sélectionné" onchange="applyFormatToSelection('foreColor', this.value)" />
-  <button type="button" onclick="applyFormatToSelection('bold')" title="Gras">B</button>
-  <button type="button" onclick="applyFormatToSelection('italic')" title="Italique"><em>I</em></button>
-  <button type="button" onclick="applyFormatToSelection('underline')" title="Souligné"><u>U</u></button>
-  <button type="button" onclick="resetSelectedElementStyle()" title="Réinitialiser la couleur">↺</button>
-</div>
-
-<!-- MODALE GESTION COMPLÈTE DES 3 JEUX -->
-<div id="gamesAdminModal" class="modal-backdrop">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>🎮 Éditeur complet des Jeux Bibliques</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeModal('gamesAdminModal')">✕</button>
-    </div>
-
-    <div style="display:flex; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary btn-sm" onclick="addCustomQuestion()">+ Question Quiz</button>
-      <button type="button" class="btn btn-primary btn-sm" onclick="addCustomTfQuestion()">+ Vrai ou Faux</button>
-      <button type="button" class="btn btn-accent btn-sm" onclick="editMemorySymbols()">🧠 Modifier les 8 symboles Mémoire</button>
-    </div>
-
-    <h4 style="margin-bottom:0.5rem; color:var(--primary);">Questions personnalisées ajoutées :</h4>
-    <div id="customGamesList"></div>
-  </div>
-</div>
-
-<!-- BARRE D'ADMINISTRATION COMPLÈTE (AVEC TOUTES VOS OPTIONS D'ORIGINE) -->
-<div class="admin-bar" id="adminBar">
-  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
-    <button class="btn btn-sm btn-outline" onclick="openThemeModal()">🎨 Thème & Fonts</button><button class="btn btn-sm btn-outline" onclick="openGamesAdminModal()">🎮 Éditer les Jeux</button>
-
-    <button class="btn btn-sm btn-outline" onclick="openLogoMediaModal()">🖼️ Logo & Médias</button>
-    <button class="btn btn-sm btn-outline" onclick="openSettingsModal()">⚙️ Cultes & Réglages</button>
-    <button class="btn btn-sm btn-accent" id="toggleEditBtn" onclick="toggleEditMode()">✎ Mode édition : OFF</button>
-    <button class="btn btn-sm btn-primary" onclick="saveAllEdits()">💾 Enregistrer</button>
-    <button class="btn btn-sm btn-outline" onclick="exportBackupJSON()">⬇ Sauvegarde</button>
-    <label class="btn btn-sm btn-outline" style="margin:0; cursor:pointer;">
-      ⬆ Restaurer <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
-    </label>
-  </div>
-  <button class="btn btn-sm btn-danger" onclick="exitAdminMode()">Déconnexion</button>
-</div>
-
-  <button class="btn btn-sm btn-danger" onclick="exitAdminMode()">Déconnexion Admin</button>
-</div>
-
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
-  const STORAGE_KEY = 'coe_abidjan_site_data_v2';
-  const ADMIN_MASTER_PIN = '2026'; // Code PIN d'accès rapide administrateur (modifiable)
+/* ================= LOGIQUE DU SITE ================= */
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var safeUrl=function(u){return /^https?:\/\//i.test(u||'')?String(u).replace(/"/g,'%22'):''};
+var DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+var CLOUD='wmgnstoi',PRESET='coe_uploads';
 
-  const DEFAULT_STATE = {
-    texts: {},
-    heroImage: 'https://unsplash.com',
-    whatsappNumber: '2250700000000',
-    pastors: [
-      { id: 1, name: 'Pasteur Principal', role: 'Pasteur Fondateur', bio: 'Au service de la Parole et de l\'édification des familles à Abidjan.' }
-    ],
-    services: [
-      { id: 1, day: 'Dimanche', time: '09h00 - 11h30', title: 'Grand Culte de Célébration & Louange' },
-      { id: 2, day: 'Mercredi', time: '18h30 - 20h00', title: 'Étude Biblique & Enseignement' },
-      { id: 3, day: 'Vendredi', time: '18h30 - 20h30', title: 'Veillée de Prière & Intercession' }
-    ],
-    media: [],
-    announcements: [],
-    donations: [
-      { id: 1, label: 'Wave / Orange Money / MTN MoMo', details: '+225 07 00 00 00 00 (Centre Œuvre Évangélique)' }
-    ],
-    members: [],
-    chat: [],
-    communityVideos: [],
-    prayers: [],
-    customQuiz: []
-  };
+/* ---- Optimisation des médias Cloudinary (format/qualité/taille automatiques) ---- */
+function optImg(u,w){
+  u=safeUrl(u);
+  if(!u||u.indexOf('res.cloudinary.com')<0||u.indexOf('/upload/')<0||/\/upload\/[^/]*(f_auto|q_auto)/.test(u))return u;
+  return u.replace('/upload/','/upload/f_auto,q_auto'+(w?',w_'+w:'')+'/');
+}
+function optVideo(u){
+  u=safeUrl(u);
+  if(!u||u.indexOf('res.cloudinary.com')<0||u.indexOf('/upload/')<0||/\/upload\/[^/]*q_auto/.test(u))return u;
+  return u.replace('/upload/','/upload/q_auto/');
+}
+function videoPoster(u){
+  u=safeUrl(u);
+  if(!u||u.indexOf('res.cloudinary.com')<0||u.indexOf('/upload/')<0)return '';
+  return u.replace('/upload/','/upload/so_0,w_500,f_jpg,q_auto/').replace(/\.[a-z0-9]+(\?.*)?$/i,'.jpg');
+}
 
-  let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-  let currentUser = null;
-  let isAdminSession = false;
-  let isEditMode = false;
+var FONT_MAP={
+  "DM Sans":"'DM Sans',system-ui,sans-serif",
+  "Playfair Display":"'Playfair Display',serif",
+  "Inter":"'Inter',system-ui,sans-serif",
+  "Lora":"'Lora',serif",
+  "Montserrat":"'Montserrat',system-ui,sans-serif",
+  "Poppins":"'Poppins',system-ui,sans-serif"
+};
+var FONT_QS={
+  "Inter":"Inter:wght@400;500;700",
+  "Lora":"Lora:ital,wght@0,600;1,600",
+  "Montserrat":"Montserrat:wght@400;600;700",
+  "Poppins":"Poppins:wght@400;500;700"
+};
+var fontsLoaded={"DM Sans":1,"Playfair Display":1};
+function ensureFont(name){
+  if(fontsLoaded[name]||!FONT_QS[name])return;
+  fontsLoaded[name]=1;
+  var l=document.createElement('link');
+  l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+FONT_QS[name]+'&display=swap';
+  document.head.appendChild(l);
+}
 
-  // 1. CHARGEMENT SÉCURISÉ + MIGRATION DES ANCIENNES DONNÉES
-  function loadStateSafely() {
-    try {
-      const savedRaw = localStorage.getItem(STORAGE_KEY);
-      if (savedRaw) {
-        const parsed = JSON.parse(savedRaw);
-        appState = {
-          ...DEFAULT_STATE,
-          ...parsed,
-          texts: { ...DEFAULT_STATE.texts, ...(parsed.texts || {}) }
-        };
-      } else {
-        // Recherche automatique d'anciennes données dans le navigateur pour ne rien perdre
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k !== STORAGE_KEY) {
-            try {
-              const oldData = JSON.parse(localStorage.getItem(k));
-              if (oldData && typeof oldData === 'object') {
-                if (oldData.texts) appState.texts = { ...appState.texts, ...oldData.texts };
-                if (Array.isArray(oldData.pastors) && oldData.pastors.length) appState.pastors = oldData.pastors;
-                if (Array.isArray(oldData.services) && oldData.services.length) appState.services = oldData.services;
-                if (Array.isArray(oldData.members) && oldData.members.length) appState.members = oldData.members;
-                if (Array.isArray(oldData.announcements) && oldData.announcements.length) appState.announcements = oldData.announcements;
-                if (Array.isArray(oldData.media) && oldData.media.length) appState.media = oldData.media;
-                if (Array.isArray(oldData.prayers) && oldData.prayers.length) appState.prayers = oldData.prayers;
-              }
-            } catch (_) {}
-          }
-        }
-        persistState();
-      }
-    } catch (e) {
-      console.error('Erreur lecture sauvegarde:', e);
+var DEF={
+ texts:{},
+ theme:{
+   gold:'#d97706',
+   goldLight:'#fbbf24',
+   night:'#0f172a',
+   night2:'#1e293b',
+   cream:'#fdfbf7',
+   fontHeading:'Playfair Display',
+   fontBody:'DM Sans',
+   logoSymbol:'✝',
+   logoUrl:'',
+   aboutImageUrl:'https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70'
+ },
+ settings:{
+   visitWhatsapp:'',
+   nextServiceMode:'auto', /* 'auto' ou 'index:0', 'index:1', etc. */
+   customNextLabel:''
+ },
+ pastors:[
+  {name:'Pasteur Samuel Konan',role:'Pasteur principal & fondateur',bio:"Un berger au cœur de père, passionné par l'enseignement de la Parole et la restauration des familles.",photoUrl:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=70'},
+  {name:'Pasteur Marc Adjoumani',role:'Pasteur associé — Enseignement',bio:"Il conduit les études bibliques et accompagne les nouveaux convertis dans leurs premiers pas de foi.",photoUrl:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=70'},
+  {name:'Pasteure Esther Konan',role:'Intercession & familles',bio:"Elle anime les veillées de prière et le ministère des femmes, avec douceur et sagesse.",photoUrl:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=70'}
+ ],
+ schedule:[
+  {day:'Dimanche',time:'08:30',label:'Culte de célébration'},
+  {day:'Dimanche',time:'10:30',label:'Deuxième culte'},
+  {day:'Mercredi',time:'18:00',label:'Étude biblique & prière'},
+  {day:'Vendredi',time:'21:00',label:'Veillée de prière'}
+ ],
+ donations:[
+  {name:'Wave',number:'+225 07 00 00 00 01',note:'Envoi rapide, frais réduits.',icon:'🌊'},
+  {name:'Orange Money',number:'+225 07 00 00 00 02',note:'Indiquez « Dîme » ou « Offrande » en motif.',icon:'🟠'},
+  {name:'Moov Money',number:'+225 01 00 00 00 03',note:'Merci pour votre générosité.',icon:'🔵'}
+ ],
+ medias:[],
+ announcements:[],
+ quiz:[
+  {q:"Qui a construit l'arche pour survivre au déluge ?",o:['Noé','Moïse','Abraham','David'],a:0,hint:"Il a plu pendant 40 jours et 40 nuits."},
+  {q:"Quel est le dernier livre de la Bible ?",o:['Genèse','Actes','Apocalypse','Jude'],a:2,hint:"Les révélations données à Jean."},
+  {q:"Où Jésus est-il né ?",o:['Nazareth','Bethléhem','Jérusalem','Capernaüm'],a:1,hint:"Dans une humble crèche."},
+  {q:"Combien de disciples Jésus a-t-il choisis ?",o:['10','7','12','3'],a:2,hint:"Autant que les tribus d'Israël."},
+  {q:"Qui a été avalé par un grand poisson ?",o:['Pierre','Jonas','Paul','Élie'],a:1,hint:"Il fuyait Ninive."},
+  {q:"Quelle mer Moïse a-t-il ouverte ?",o:['Mer Morte','Mer Rouge','Mer de Galilée','Le Jourdain'],a:1,hint:"Les eaux se sont séparées en deux murailles."},
+  {q:"Qui a vaincu Goliath avec une fronde ?",o:['Saül','Salomon','David','Samson'],a:2,hint:"Un jeune berger, futur roi."},
+  {q:"Qui a été jeté dans la fosse aux lions ?",o:['Daniel','Ézéchiel','Osée','Joël'],a:0,hint:"Dieu a fermé la gueule des lions."},
+  {q:"Qui a trahi Jésus pour 30 pièces d'argent ?",o:['Pierre','Jean','Judas','Thomas'],a:2,hint:"Il l'a désigné par un baiser."},
+  {q:"Dans quel livre trouve-t-on le Psaume 23 ?",o:['Genèse','Psaumes','Exode','Proverbes'],a:1,hint:"« L'Éternel est mon berger… »"},
+  {q:"Que demanda Salomon à Dieu pour gouverner ?",o:['La richesse','La sagesse','Une longue vie','La victoire'],a:1,hint:"Un cœur intelligent pour discerner le bien du mal."},
+  {q:"Qui a baptisé Jésus dans le Jourdain ?",o:['Pierre','Jean-Baptiste','Paul','Jacques'],a:1,hint:"On l'appelle le précurseur."},
+  {q:"Combien de jours Jésus resta-t-il au tombeau ?",o:['1','2','3','7'],a:2,hint:"Il ressuscita le troisième jour."},
+  {q:"Quel est le premier livre de la Bible ?",o:['Exode','Psaumes','Matthieu','Genèse'],a:3,hint:"Il raconte les commencements."}
+ ]
+};
+var S=JSON.parse(JSON.stringify(DEF));
+var editing=false,dirty=false,isAdminUser=false;
+
+/* ---- Toast ---- */
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3000)}
+
+/* ---- Upload Cloudinary ---- */
+async function cloud(f,type){
+  var fd=new FormData();fd.append('file',f);fd.append('upload_preset',PRESET);
+  var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/'+(type==='audio'?'video':type)+'/upload',{method:'POST',body:fd});
+  if(!r.ok)throw new Error("Échec de l'envoi du fichier");
+  return (await r.json()).secure_url;
+}
+function pickFile(accept){return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){res(i.files[0]||null)};i.click()})}
+
+/* ---- Application du thème, des polices, du logo et des images ---- */
+function applyThemeAndBrand(){
+  var th=S.theme||DEF.theme;
+  var root=document.documentElement.style;
+  if(th.gold)root.setProperty('--gold',th.gold);
+  if(th.goldLight)root.setProperty('--gold-light',th.goldLight);
+  if(th.night)root.setProperty('--night',th.night);
+  if(th.night2)root.setProperty('--night2',th.night2);
+  if(th.cream)root.setProperty('--cream',th.cream);
+  if(th.fontHeading&&FONT_MAP[th.fontHeading]){ensureFont(th.fontHeading);root.setProperty('--font-heading',FONT_MAP[th.fontHeading])}
+  if(th.fontBody&&FONT_MAP[th.fontBody]){ensureFont(th.fontBody);root.setProperty('--font-body',FONT_MAP[th.fontBody])}
+
+  var logoUrl=optImg(th.logoUrl,120);
+  var sym=esc(th.logoSymbol||'✝');
+  var logoHtml=logoUrl?'<img src="'+esc(logoUrl)+'" alt="Logo" width="40" height="40" decoding="async">':sym;
+  $$('.logo-box').forEach(function(box){
+    if(box.dataset.h!==logoHtml){box.innerHTML=logoHtml;box.dataset.h=logoHtml}
+  });
+
+  var aboutImg=$('#about-img');
+  var aboutUrl=optImg(th.aboutImageUrl,900)||DEF.theme.aboutImageUrl;
+  if(aboutImg&&aboutUrl&&aboutImg.getAttribute('src')!==aboutUrl)aboutImg.src=aboutUrl;
+}
+
+/* ---- Modal générique ---- */
+var modal=$('#modal'),onOk=null;
+function openModal(title,html,ok,label){$('#mt').textContent=title;$('#mb').innerHTML=html;$('#ms').textContent='';$('#mo').textContent=label||'Valider';$('#mo').style.display=ok?'':'none';onOk=ok;modal.classList.add('active')}
+function closeModal(){modal.classList.remove('active');$('#mb').innerHTML='';onOk=null}
+$('#mx').addEventListener('click',closeModal);$('#mc').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+$('#mo').addEventListener('click',async function(){
+  if(!onOk){closeModal();return}
+  var b=$('#mo');b.disabled=true;
+  try{var r=await onOk();if(r!==false)closeModal()}catch(e){$('#ms').textContent=e.message}finally{b.disabled=false}
+});
+function form(title,fields,vals,done){
+  var h=fields.map(function(f){
+    var k=f[0],t=f[2],v=vals[k]==null?'':vals[k],inp;
+    if(t==='area')inp='<textarea data-f="'+k+'" rows="3">'+esc(v)+'</textarea>';
+    else if(t==='sel')inp='<select data-f="'+k+'">'+f[3].map(function(a){
+      var val=typeof a==='object'?a.value:a;
+      var lbl=typeof a==='object'?a.label:a;
+      return '<option value="'+esc(val)+'"'+(String(val)===String(v)?' selected':'')+'>'+esc(lbl)+'</option>';
+    }).join('')+'</select>';
+    else if(t==='color')inp='<input type="color" data-f="'+k+'" value="'+esc(v||'#d97706')+'" style="height:42px;padding:4px">';
+    else if(t==='img')inp='<input type="file" data-f="'+k+'" accept="image/*">'+(v?'<small class="note">Image actuelle : '+esc(v)+'</small>':'');
+    else inp='<input data-f="'+k+'" type="text" value="'+esc(v)+'">';
+    return '<label><span>'+esc(f[1])+'</span>'+inp+'</label>';
+  }).join('');
+  openModal(title,h,async function(){
+    var out={};
+    for(var i=0;i<fields.length;i++){
+      var k=fields[i][0],t=fields[i][2],el=$('[data-f="'+k+'"]',modal);
+      if(t==='img'){var f=el.files[0];if(f){$('#ms').textContent="Envoi de l'image…";out[k]=await cloud(f,'image')}else out[k]=vals[k]||''}
+      else out[k]=el.value.trim();
+    }
+    return done(out);
+  });
+}
+
+/* ---- Listes éditables ---- */
+var LISTS={
+ pastors:{n:'pasteur',f:[['name','Nom complet'],['role','Rôle / ministère'],['bio','Présentation','area'],['photoUrl','Photo','img']],t:{role:'Pasteur associé'}},
+ schedule:{n:'culte',f:[['day','Jour','sel',DAYS],['time','Heure (ex. 18:00)'],['label','Intitulé']],t:{day:'Vendredi',time:'18:00',label:'Culte de prière'}},
+ donations:{n:'moyen de don',f:[['icon','Icône (emoji)'],['name','Nom (Wave, Orange Money…)'],['number','Numéro'],['note','Précision (facultatif)']],t:{icon:'💛'}},
+ quiz:{n:'question du quiz',f:[['q','Question','area'],['optionsText','Les 4 réponses, séparées par le caractère |','area'],['correct','Numéro de la bonne réponse (1, 2, 3 ou 4)'],['hint','Indice','area']],t:{q:'Nouvelle question ?',optionsText:'Réponse 1 | Réponse 2 | Réponse 3 | Réponse 4',correct:'1',hint:'Indice'}},
+ announcements:{n:'annonce',f:[['title','Titre'],['body','Texte de l’annonce','area']],t:{title:'Nouvelle annonce',body:''}}
+};
+function editItem(l,i){
+  var L=LISTS[l],isNew=i<0,vals=isNew?Object.assign({},L.t):Object.assign({},S[l][i]);
+  if(l==='quiz'&&!isNew){vals.optionsText=(vals.o||[]).join(' | ');vals.correct=String((Number(vals.a)||0)+1)}
+  form((isNew?'Ajouter — ':'Modifier — ')+L.n,L.f,vals,function(o){
+    if(!o[L.f[0][0]]){$('#ms').textContent='Le premier champ est obligatoire.';return false}
+    if(l==='quiz'){
+      var opts=String(o.optionsText||'').split('|').map(function(v){return v.trim()}).filter(Boolean);
+      var answer=Number(o.correct);
+      if(opts.length!==4){$('#ms').textContent='Saisissez exactement 4 réponses séparées par |.';return false}
+      if(!Number.isInteger(answer)||answer<1||answer>4){$('#ms').textContent='La bonne réponse doit être un nombre de 1 à 4.';return false}
+      o={q:o.q,o:opts,a:answer-1,hint:o.hint||''};
+    }
+    if(isNew)S[l].push(o);else S[l][i]=o;
+    renderList(l);mark();
+  });
+}
+function edBtns(l,i){return '<div class="ed"><button type="button" data-ed="'+l+':'+i+'" title="Modifier">✎</button><button type="button" data-del="'+l+':'+i+'" title="Supprimer">✕</button></div>'}
+
+function renderPastors(){
+  $('#l-pastors').innerHTML=S.pastors.map(function(p,i){
+    var u=optImg(p.photoUrl,300);
+    return '<article class="card">'+(u?'<img class="pastor-photo" src="'+esc(u)+'" alt="'+esc(p.name)+'" width="110" height="110" loading="lazy" decoding="async">':'<div class="pastor-photo pastor-ph">🙏</div>')+
+      '<p class="pastor-role">'+esc(p.role)+'</p><h3 style="font-size:20px;color:#0f172a;margin-bottom:8px">'+esc(p.name)+'</h3><p class="text-muted" style="font-size:14.5px">'+esc(p.bio)+'</p>'+edBtns('pastors',i)+'</article>';
+  }).join('')||'<p class="text-muted">Présentation de l\'équipe bientôt disponible.</p>';
+}
+function renderDonations(){
+  $('#l-donations').innerHTML=S.donations.map(function(d,i){
+    return '<article class="card card-dark">'+
+      '<div class="flex justify-between"><span class="don-icon">'+esc(d.icon||'💛')+'</span><span class="don-name">'+esc(d.name)+'</span></div>'+
+      '<p class="don-number" style="margin:10px 0 4px">'+esc(d.number)+'</p>'+
+      (d.note?'<p style="font-size:13.5px;color:#94a3b8">'+esc(d.note)+'</p>':'')+
+      '<button type="button" class="btn btn-outline btn-sm" data-copy="'+esc(d.number)+'" style="margin-top:14px">📋 Copier le numéro</button>'+edBtns('donations',i)+'</article>';
+  }).join('');
+}
+function renderSchedule(){
+  $('#l-schedule').innerHTML=S.schedule.map(function(s,i){
+    return '<article class="card card-dark slot" data-key="'+esc(s.day+'|'+s.time+'|'+s.label)+'"><span class="prochain">⭐ PROCHAIN</span>'+
+      '<div class="row"><b>'+esc(s.day)+'</b><span class="tg">'+esc(s.time.replace(':','h'))+'</span></div>'+
+      '<p style="color:#94a3b8;font-size:14.5px;margin-top:4px">'+esc(s.label)+'</p>'+edBtns('schedule',i)+'</article>';
+  }).join('');
+  var sel=$('#v-time'),cur=sel.value;
+  sel.innerHTML=S.schedule.map(function(s){return '<option>'+esc(s.day+' — '+s.time.replace(':','h'))+'</option>'}).join('')+'<option>Je ne sais pas encore</option>';
+  if(cur)sel.value=cur;
+  $('#s-count').textContent=S.schedule.length;
+  updateNext();
+}
+function renderAnnouncements(){
+  var box=$('#l-announcements');
+  if(!box)return;
+  box.innerHTML=S.announcements.map(function(a,i){
+    return '<article class="card"><h3 style="font-size:20px;color:#0f172a;margin-bottom:10px">'+esc(a.title)+'</h3><p class="text-muted" style="white-space:pre-wrap">'+esc(a.body)+'</p>'+edBtns('announcements',i)+'</article>';
+  }).join('');
+  $('#announcements-empty').style.display=S.announcements.length?'none':'block';
+}
+function renderList(l){
+  if(l==='pastors')renderPastors();
+  else if(l==='donations')renderDonations();
+  else if(l==='schedule')renderSchedule();
+  else if(l==='quiz')renderQuiz();
+  else if(l==='announcements')renderAnnouncements();
+}
+
+/* ---- Prochain culte (séquentiel sur tous les jours du programme) ---- */
+function parseTime(t){var m=String(t||'').match(/(\d{1,2})\s*[h:]\s*(\d{2})?/i);return m?{h:+m[1],m:+(m[2]||0)}:{h:9,m:0}}
+function computeOccurrenceForSlot(s,now){
+  var di=DAYS.indexOf(s.day);
+  if(di<0)return null;
+  var t=parseTime(s.time);
+  var d=new Date(now);
+  var delta=(di-now.getDay()+7)%7;
+  d.setDate(d.getDate()+delta);
+  d.setHours(t.h,t.m,0,0);
+  if(d<=now)d.setDate(d.getDate()+7);
+  return d;
+}
+function nextService(){
+  var now=new Date();
+  var mode=(S.settings&&S.settings.nextServiceMode)||'auto';
+  var list=Array.isArray(S.schedule)&&S.schedule.length?S.schedule:DEF.schedule;
+
+  if(mode.indexOf('index:')===0){
+    var idx=parseInt(mode.split(':')[1],10);
+    if(!isNaN(idx)&&list[idx]){
+      var chosen=list[idx];
+      var dt=computeOccurrenceForSlot(chosen,now)||new Date(now.getTime()+86400000);
+      return {s:chosen,date:dt};
     }
   }
 
-  // 2. SAUVEGARDE ANTI-ÉCRASEMENT
-  function persistState() {
-    try {
-      // Relit la dernière version stockée avant d'écrire pour éviter tout écrasement entre onglets
-      const latestRaw = localStorage.getItem(STORAGE_KEY);
-      if (latestRaw) {
-        const latest = JSON.parse(latestRaw);
-        appState.texts = { ...(latest.texts || {}), ...(appState.texts || {}) };
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      return true;
-    } catch (e) {
-      showToast('⚠️ Espace navigateur plein. Utilisez le bouton "Sauvegarde" pour exporter vos données.');
+  var best=null;
+  list.forEach(function(s){
+    var d=computeOccurrenceForSlot(s,now);
+    if(!d)return;
+    if(!best||d<best.date)best={s:s,date:d};
+  });
+  return best||{s:DEF.schedule[0],date:computeOccurrenceForSlot(DEF.schedule[0],now)};
+}
+function updateNext(){
+  var b=nextService();if(!b)return;
+  var diff=b.date-new Date(),mins=Math.max(0,Math.floor(diff/60000)),
+      days=Math.floor(mins/1440),hrs=Math.floor((mins%1440)/60),mn=mins%60;
+  $('#ns-day').textContent=b.date.getDate();
+  $('#ns-month').textContent=b.date.toLocaleDateString('fr-FR',{month:'short'});
+  $('#ns-title').textContent=(S.settings&&S.settings.customNextLabel)?S.settings.customNextLabel:b.s.label;
+  $('#ns-time').textContent='Prochain culte : '+b.s.day+' à '+b.s.time.replace(':','h');
+  $('#ns-countdown').textContent=days>0?('Dans '+days+' j '+hrs+' h'):hrs>0?("Aujourd'hui · dans "+hrs+' h '+String(mn).padStart(2,'0')):('Dans '+mn+' min 🎉');
+  var key=b.s.day+'|'+b.s.time+'|'+b.s.label;
+  $$('.slot').forEach(function(el){el.classList.toggle('next',el.dataset.key===key)});
+}
+/* Le minuteur ne tourne que lorsque l'onglet est visible */
+var nextTimer=setInterval(updateNext,30000);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){clearInterval(nextTimer);nextTimer=null}
+  else{updateNext();if(!nextTimer)nextTimer=setInterval(updateNext,30000)}
+});
+
+/* ---- Médias ---- */
+function renderMedias(){
+  var el=$('#l-medias');
+  if(!S.medias.length){el.innerHTML='';$('#medias-empty').style.display='block';return}
+  $('#medias-empty').style.display='none';
+  el.innerHTML=S.medias.map(function(m,i){
+    var u=safeUrl(m.url);if(!u)return '';
+    var inner;
+    if(m.type==='video'){
+      var poster=videoPoster(u);
+      inner=(poster
+        ?'<img src="'+esc(poster)+'" alt="'+esc(m.title||'Vidéo')+'" loading="lazy" decoding="async">'
+        :'<video src="'+esc(u)+'" preload="none" muted playsinline></video>')+'<div class="play-overlay">▶</div>';
+    }else{
+      inner='<img src="'+esc(optImg(u,600))+'" alt="'+esc(m.title||'Photo')+'" loading="lazy" decoding="async">';
+    }
+    return '<div class="gallery-item" data-media="'+i+'">'+inner+'<button type="button" class="del-btn" data-del-media="'+i+'">✕</button></div>';
+  }).join('');
+}
+$('#l-medias').addEventListener('click',function(e){
+  var del=e.target.closest('[data-del-media]');
+  if(del){e.stopPropagation();if(editing&&confirm('Supprimer ce média ?')){S.medias.splice(+del.dataset.delMedia,1);renderMedias();mark()}return}
+  var it=e.target.closest('[data-media]');if(!it)return;
+  var m=S.medias[+it.dataset.media],u=safeUrl(m&&m.url);if(!u)return;
+  $('#mm-content').innerHTML=m.type==='video'
+    ?'<video src="'+esc(optVideo(u))+'" controls autoplay playsinline></video>'
+    :'<img src="'+esc(optImg(u,1600))+'" alt="'+esc(m.title||'')+'">';
+  $('#media-modal').classList.add('active');
+});
+function closeMedia(){$('#media-modal').classList.remove('active');$('#mm-content').innerHTML=''}
+$('#mm-close').addEventListener('click',closeMedia);
+$('#media-modal').addEventListener('click',function(e){if(e.target===$('#media-modal'))closeMedia()});
+$('#add-media-btn').addEventListener('click',async function(){
+  if(!editing){toast('Activez le mode édition');return}
+  var f=await pickFile('image/*,video/*');if(!f)return;
+  $('#st').textContent='Envoi du média…';
+  try{
+    var isV=f.type.indexOf('video')===0;
+    var url=await cloud(f,isV?'video':'image');
+    S.medias.push({type:isV?'video':'image',url:url,title:f.name});
+    renderMedias();mark('Média ajouté — cliquez Enregistrer');
+  }catch(e){$('#st').textContent=e.message}
+});
+
+$('#btn-change-about-img').addEventListener('click',async function(){
+  if(!editing){toast('Activez le mode édition');return}
+  var f=await pickFile('image/*');if(!f)return;
+  $('#st').textContent="Envoi de l'image…";
+  try{
+    var url=await cloud(f,'image');
+    S.theme.aboutImageUrl=url;
+    applyThemeAndBrand();
+    mark('Image mise à jour — cliquez Enregistrer');
+  }catch(e){$('#st').textContent=e.message}
+});
+
+/* ---- Quiz ---- */
+var qIdx=0,score=0,streak=0,answered=false,boosters={fifty:2,hint:2};
+function renderQuiz(){
+  if(!S.quiz.length){
+    answered=true;
+    $('#q-score').textContent=score;
+    $('#q-streak').textContent=streak;
+    $('#q-text').textContent='Aucune question pour le moment. Un administrateur peut en ajouter.';
+    $('#q-hint').style.display='none';
+    $('#q-opts').innerHTML='';
+    $('#q-fb').textContent='';
+    $('#q-next').disabled=true;
+    return;
+  }
+  $('#q-next').disabled=false;
+  qIdx=qIdx%S.quiz.length;
+  var q=S.quiz[qIdx];answered=false;
+  $('#q-score').textContent=score;$('#q-streak').textContent=streak;
+  $('#n-50').textContent=boosters.fifty;$('#n-hint').textContent=boosters.hint;
+  $('#q-text').textContent=q.q;$('#q-fb').textContent='';$('#q-hint').style.display='none';
+  var box=$('#q-opts');box.innerHTML='';
+  q.o.forEach(function(txt,i){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
+    b.addEventListener('click',function(){checkAnswer(i,b)});box.appendChild(b);
+  });
+}
+function checkAnswer(i,btn){
+  if(answered)return;answered=true;
+  var q=S.quiz[qIdx%S.quiz.length],opts=$$('.opt');
+  opts.forEach(function(b){b.disabled=true});
+  if(i===q.a){btn.classList.add('correct');score+=10+streak*2;streak++;$('#q-fb').textContent='✅ Correct ! Bien joué.';$('#q-fb').style.color='#15803d'}
+  else{btn.classList.add('wrong');opts[q.a].classList.add('correct');streak=0;$('#q-fb').textContent='La bonne réponse était : '+q.o[q.a];$('#q-fb').style.color='#b91c1c'}
+  $('#q-score').textContent=score;$('#q-streak').textContent=streak;
+}
+$('#q-next').addEventListener('click',function(){qIdx++;renderQuiz()});
+$('#q-reset').addEventListener('click',function(){qIdx=0;score=0;streak=0;boosters={fifty:2,hint:2};renderQuiz()});
+$('#bo-50').addEventListener('click',function(){
+  if(answered||boosters.fifty<=0)return;
+  var q=S.quiz[qIdx%S.quiz.length],removed=0;
+  $$('.opt').forEach(function(b,i){if(i!==q.a&&removed<2){b.style.opacity='.25';b.disabled=true;removed++}});
+  boosters.fifty--;$('#n-50').textContent=boosters.fifty;
+});
+$('#bo-hint').addEventListener('click',function(){
+  if(boosters.hint<=0||!S.quiz.length)return;
+  $('#q-hint').textContent='💡 Indice : '+S.quiz[qIdx%S.quiz.length].hint;
+  $('#q-hint').style.display='block';boosters.hint--;$('#n-hint').textContent=boosters.hint;
+});
+
+/* ---- Copier un numéro ---- */
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-copy]');if(!c)return;
+  var txt=c.dataset.copy;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Numéro copié ✓')},function(){toast(txt)});
+  else toast(txt);
+});
+
+/* ---- Formulaire visite (WhatsApp) ---- */
+$('#v-date').min=new Date().toISOString().slice(0,10);
+$('#visit-form').addEventListener('submit',function(e){
+  e.preventDefault();if(editing)return;
+  var g=function(id){return $('#'+id).value.trim()};
+  if(!g('v-name')){toast("Merci d'indiquer votre nom.");$('#v-name').focus();return}
+  var n=(S.settings.visitWhatsapp||'').replace(/\D/g,'');
+  if(!n){toast("Le formulaire n'est pas encore configuré (numéro WhatsApp).");return}
+  var d=g('v-date'),ds=d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'à préciser';
+  var t=['Bonjour, je souhaite planifier une visite au Centre Œuvre Évangélique.','','Nom : '+g('v-name'),'Téléphone : '+(g('v-phone')||'—'),'Date : '+ds,'Culte : '+g('v-time'),'Personnes : '+(g('v-nb')||'1')];
+  if(g('v-msg'))t.push('Message : '+g('v-msg'));
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
+});
+
+/* ---- Mode édition & panneaux complets (admin) ---- */
+function mark(m){dirty=true;$('#st').textContent=m||'Modifications non enregistrées'}
+function setEdit(on){
+  if(on && !isAdminUser){toast('Accès réservé à l’administrateur.');return}
+  editing=!!on;document.body.classList.toggle('editing',editing);
+  $$('[data-k]').forEach(function(el){el.contentEditable=editing?'true':'false'});
+  $('#b-edit').textContent=editing?"Quitter l'édition":'Mode édition';
+  $('#st').textContent=editing?'Édition active':'';
+}
+$('#b-edit').addEventListener('click',function(){setEdit(!editing)});
+
+$('#b-theme').addEventListener('click',function(){
+  if(!isAdminUser){toast('Accès réservé à l’administrateur.');return}
+  var fontNames=Object.keys(FONT_MAP);
+  form('Thème, Couleurs & Polices', [
+    ['gold','Couleur principale','color',S.theme.gold],
+    ['goldLight','Couleur accentuation','color',S.theme.goldLight],
+    ['night','Fond principal sombre','color',S.theme.night],
+    ['night2','Fond secondaire sombre','color',S.theme.night2],
+    ['cream','Fond clair','color',S.theme.cream],
+    ['fontHeading','Police des titres','sel',fontNames],
+    ['fontBody','Police du texte','sel',fontNames]
+  ], S.theme, function(o){
+    Object.assign(S.theme,o);
+    applyThemeAndBrand();
+    mark('Thème et polices mis à jour');
+  });
+});
+
+$('#b-logo').addEventListener('click',function(){
+  if(!isAdminUser){toast('Accès réservé à l’administrateur.');return}
+  form('Logo, Image À propos & Vidéo Galerie', [
+    ['logoSymbol','Symbole ou lettres du logo (si pas d’image)','text',S.theme.logoSymbol],
+    ['logoUrl','Image du logo (upload)','img',S.theme.logoUrl],
+    ['aboutImageUrl','Photo de la section À propos (upload)','img',S.theme.aboutImageUrl]
+  ], S.theme, function(o){
+    Object.assign(S.theme,o);
+    applyThemeAndBrand();
+    mark('Logo et images mis à jour');
+  });
+});
+
+$('#b-set').addEventListener('click',function(){
+  if(!isAdminUser){toast('Accès réservé à l’administrateur.');return}
+  var modeOptions=[{value:'auto',label:'Automatique (prochain culte selon le jour actuel)'}];
+  S.schedule.forEach(function(s,idx){
+    modeOptions.push({value:'index:'+idx,label:'Forcer : '+s.day+' '+s.time+' — '+s.label});
+  });
+  var currentVals=Object.assign({},S.settings,{
+    scheduleJson:JSON.stringify(S.schedule,null,2)
+  });
+  form('Programme des Cultes & Réglages', [
+    ['visitWhatsapp','Numéro WhatsApp (ex. 2250707070707)','text',S.settings.visitWhatsapp],
+    ['nextServiceMode','Logique du prochain culte','sel',modeOptions],
+    ['customNextLabel','Titre forcé du prochain culte (optionnel)','text',S.settings.customNextLabel||''],
+    ['scheduleJson','Programme complet des cultes (JSON modifiable : [{day,time,label}])','area',currentVals.scheduleJson]
+  ], currentVals, function(o){
+    o.visitWhatsapp=(o.visitWhatsapp||'').replace(/\D/g,'');
+    if(o.visitWhatsapp&&o.visitWhatsapp.length<8){$('#ms').textContent='Numéro trop court.';return false}
+    try{
+      var parsed=JSON.parse(o.scheduleJson);
+      if(!Array.isArray(parsed)||!parsed.length){$('#ms').textContent='Le programme doit contenir au moins un culte.';return false}
+      S.schedule=parsed.map(function(item){
+        return {
+          day:DAYS.indexOf(item.day)>=0?item.day:'Dimanche',
+          time:String(item.time||'08:30'),
+          label:String(item.label||'Culte')
+        };
+      });
+    }catch(err){
+      $('#ms').textContent='Format JSON invalide pour le programme des cultes.';
       return false;
     }
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.display = 'block';
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.style.display = 'none'; }, 3500);
-  }
-
-  // 3. MODE ÉDITION EN DIRECT (TEXTES + LISTES)
-  function toggleEditMode() {
-    isEditMode = !isEditMode;
-    document.body.classList.toggle('edit-mode', isEditMode);
-    const btn = document.getElementById('toggleEditBtn');
-    btn.textContent = isEditMode ? '✎ Mode édition : ON' : '✎ Mode édition : OFF';
-
-    document.querySelectorAll('[data-editable]').forEach(el => {
-      el.contentEditable = isEditMode ? 'true' : 'false';
-      if (isEditMode) {
-        // Sauvegarde automatique dès qu'on quitte un champ texte modifié
-        el.onblur = () => {
-          const key = el.getAttribute('data-editable');
-          appState.texts[key] = el.innerHTML.trim();
-          persistState();
-        };
-      }
-    });
-
-    if (!isEditMode) {
-      saveAllEdits();
-    } else {
-      showToast('Mode édition activé : cliquez sur n\'importe quel texte pour le modifier.');
-    }
-  }
-
-  function saveAllEdits() {
-    document.querySelectorAll('[data-editable]').forEach(el => {
-      const key = el.getAttribute('data-editable');
-      appState.texts[key] = el.innerHTML.trim();
-    });
-    if (persistState()) {
-      showToast('✅ Toutes vos modifications ont été enregistrées sans perte !');
-    }
-  }
-
-  function applySavedTexts() {
-    document.querySelectorAll('[data-editable]').forEach(el => {
-      const key = el.getAttribute('data-editable');
-      if (appState.texts && appState.texts[key]) {
-        el.innerHTML = appState.texts[key];
-      }
-    });
-    if (appState.heroImage) {
-      document.getElementById('heroImage').src = appState.heroImage;
-    }
-  }
-
-  // Sauvegarde / Restauration fichier JSON
-  function exportBackupJSON() {
-    saveAllEdits();
-    const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'sauvegarde-centre-oeuvre-evangelique.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('📥 Fichier de sauvegarde téléchargé !');
-  }
-
-  function importBackupJSON(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const imported = JSON.parse(e.target.result);
-        appState = { ...DEFAULT_STATE, ...imported };
-        persistState();
-        renderAllSections();
-        showToast('✅ Données restaurées avec succès !');
-      } catch (err) {
-        showToast('❌ Fichier de sauvegarde invalide.');
-      }
-    };
-    reader.readAsText(file);
-  }
-    // ==========================================
-  // MOTEUR D'ÉDITION UNIVERSELLE (100% DU SITE)
-  // ==========================================
-
-  // 1. Indexation automatique de TOUS les textes du site (titres, paragraphes, liens, boutons, labels)
-  function indexAllEditableElements() {
-    const selectors = 'h1, h2, h3, h4, p, label, nav a, footer a, section .btn, .section-tag, li';
-    let autoIdx = 1;
-    document.querySelectorAll(selectors).forEach(el => {
-      // Exclure les éléments techniques ou modales d'administration
-      if (el.closest('.admin-bar') || el.closest('.modal-backdrop') || el.closest('#textStyleToolbar')) return;
-      if (el.children.length > 0 && !['H1','H2','H3','P','LI'].includes(el.tagName)) return;
-
-      if (!el.getAttribute('data-editable')) {
-        el.setAttribute('data-editable', 'auto_txt_' + autoIdx++);
-      }
-      el.setAttribute('data-auto-edit', '1');
-    });
-  }
-
-  // 2. Application de couleur / gras / italique sur le texte sélectionné ou le bloc actif
-  let lastFocusedEditable = null;
-  document.addEventListener('focusin', (e) => {
-    if (isEditMode && e.target.hasAttribute('data-editable')) {
-      lastFocusedEditable = e.target;
-    }
+    delete o.scheduleJson;
+    Object.assign(S.settings,o);
+    renderSchedule();
+    mark('Programme des cultes et réglages mis à jour');
   });
-
-  function applyFormatToSelection(cmd, val = null) {
-    if (!isEditMode) return;
-    const sel = window.getSelection();
-    if (sel && sel.toString().length > 0) {
-      document.execCommand('styleWithCSS', false, true);
-      document.execCommand(cmd, false, val);
-    } else if (lastFocusedEditable) {
-      if (cmd === 'foreColor') lastFocusedEditable.style.color = val;
-      if (cmd === 'bold') lastFocusedEditable.style.fontWeight = lastFocusedEditable.style.fontWeight === 'bold' ? 'normal' : 'bold';
-      if (cmd === 'italic') lastFocusedEditable.style.fontStyle = lastFocusedEditable.style.fontStyle === 'italic' ? 'normal' : 'italic';
-      if (cmd === 'underline') lastFocusedEditable.style.textDecoration = lastFocusedEditable.style.textDecoration === 'underline' ? 'none' : 'underline';
-    }
-    saveAllEdits();
-  }
-
-  function resetSelectedElementStyle() {
-    if (lastFocusedEditable) {
-      lastFocusedEditable.removeAttribute('style');
-      lastFocusedEditable.innerHTML = lastFocusedEditable.textContent;
-      saveAllEdits();
-      showToast('Style du texte réinitialisé.');
-    }
-  }
-
-  // 3. Compression d'image locale (téléphone/PC) pour sauvegarde durable sans saturer le navigateur
-  function compressImageFile(file, maxWidth = 800, quality = 0.72) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const ratio = Math.min(1, maxWidth / img.width);
-          canvas.width = img.width * ratio;
-          canvas.height = img.height * ratio;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = reject;
-        img.src = e.target.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // Remplacement de l'ajout de photo galerie & photo d'accueil par upload direct OU URL
-  changeHeroImage = function() {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.onchange = async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const dataUrl = await compressImageFile(file, 900, 0.75);
-      appState.heroImage = dataUrl;
-      document.getElementById('heroImage').src = dataUrl;
-      persistState();
-      showToast('📸 Photo d\'accueil mise à jour et sauvegardée !');
-    };
-    input.click();
-  };
-
-  addMedia = function() {
-    const title = prompt('Titre de la photo :');
-    if (!title) return;
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.onchange = async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const dataUrl = await compressImageFile(file, 750, 0.72);
-      appState.media.push({ id: Date.now(), title, url: dataUrl });
-      persistState();
-      renderMedia();
-      showToast('🖼️ Photo ajoutée à la galerie !');
-    };
-    input.click();
-  };
-
-  // Upload d'une image comme Logo dans "Logo & Médias"
-  const _origOpenLogoMediaModal = openLogoMediaModal;
-  openLogoMediaModal = function() {
-    _origOpenLogoMediaModal();
-    const box = document.querySelector('#logoMediaModal .modal-box');
-    if (!document.getElementById('logoFileUploadWrap')) {
-      const div = document.createElement('div');
-      div.id = 'logoFileUploadWrap';
-      div.innerHTML = `
-        <label>Ou importer une image de Logo (PNG / JPG)</label>
-        <input type="file" id="cfgLogoImageFile" accept="image/*" />
-        <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:0.8rem;" onclick="clearLogoImage()">Utiliser le symbole texte à la place</button>
-      `;
-      box.insertBefore(div, box.lastElementChild);
-    }
-  };
-
-  const _origSaveLogoMediaSettings = saveLogoMediaSettings;
-  saveLogoMediaSettings = async function() {
-    const fileInput = document.getElementById('cfgLogoImageFile');
-    if (fileInput && fileInput.files[0]) {
-      appState.config = appState.config || {};
-      appState.config.logoImage = await compressImageFile(fileInput.files[0], 180, 0.85);
-    }
-    _origSaveLogoMediaSettings();
-    applyLogoImageIfAny();
-  };
-
-  function clearLogoImage() {
-    if (appState.config) delete appState.config.logoImage;
-    persistState();
-    const crossEl = document.querySelector('.brand .cross');
-    if (crossEl) crossEl.innerHTML = (appState.config && appState.config.logoSymbol) || '✝';
-    showToast('Symbole texte rétabli.');
-  }
-
-  function applyLogoImageIfAny() {
-    const crossEl = document.querySelector('.brand .cross');
-    if (crossEl && appState.config && appState.config.logoImage) {
-      crossEl.innerHTML = `<img src="${appState.config.logoImage}" alt="Logo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
-    }
-  }
-
-  // 4. Édition complète des 3 Jeux (Quiz, Vrai/Faux, Mémoire)
-  function openGamesAdminModal() {
-    renderCustomGamesList();
-    openModal('gamesAdminModal');
-  }
-
-  function addCustomTfQuestion() {
-    const s = prompt('Affirmation Vrai ou Faux (ex: David a écrit tous les Psaumes) :');
-    if (!s) return;
-    const isTrue = confirm('Cette affirmation est-elle VRAIE ?\n(OK = Vrai / Annuler = Faux)');
-    appState.customTf = appState.customTf || [];
-    appState.customTf.push({ s, a: isTrue });
-    persistState();
-    renderCustomGamesList();
-    showToast('✅ Question Vrai ou Faux ajoutée !');
-  }
-
-  function editMemorySymbols() {
-    const current = (appState.customMemSymbols || MEM_SYMBOLS).join(' ');
-    const input = prompt('Entrez exactement 8 emojis ou symboles séparés par un espace :', current);
-    if (!input) return;
-    const parts = input.trim().split(/\s+/);
-    if (parts.length !== 8) {
-      showToast('⚠️ Vous devez entrer exactement 8 symboles séparés par un espace.');
-      return;
-    }
-    appState.customMemSymbols = parts;
-    persistState();
-    initMemoryGame();
-    showToast('🧠 Symboles du jeu de mémoire mis à jour !');
-  }
-
-  function renderCustomGamesList() {
-    const el = document.getElementById('customGamesList');
-    const qList = (appState.customQuiz || []).map((item, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem; border-bottom:1px solid var(--border);">
-        <span><strong>[Quiz]</strong> ${escapeHTML(item.q)}</span>
-        <button class="btn btn-sm btn-danger" onclick="appState.customQuiz.splice(${i},1); persistState(); initQuizGame(); renderCustomGamesList();">✕</button>
-      </div>
-    `).join('');
-
-    const tfList = (appState.customTf || []).map((item, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem; border-bottom:1px solid var(--border);">
-        <span><strong>[Vrai/Faux]</strong> ${escapeHTML(item.s)} (${item.a ? 'Vrai' : 'Faux'})</span>
-        <button class="btn btn-sm btn-danger" onclick="appState.customTf.splice(${i},1); persistState(); renderCustomGamesList();">✕</button>
-      </div>
-    `).join('');
-
-    el.innerHTML = (qList + tfList) || '<p style="color:var(--muted);">Aucune question personnalisée pour le moment.</p>';
-  }
-
-  // Intégration des questions Vrai/Faux personnalisées
-  const _origNextTfQuestion = nextTfQuestion;
-  nextTfQuestion = function() {
-    const fullTfPool = [...TF_QUESTIONS, ...(appState.customTf || [])];
-    tfAnswered = false;
-    tfIdx = (tfIdx + 1) % fullTfPool.length;
-    document.getElementById('tfStatement').textContent = fullTfPool[tfIdx].s;
-    document.getElementById('tfFeedback').textContent = '';
-  };
-
-  // Intégration des symboles Mémoire personnalisés
-  const _origInitMemoryGame = initMemoryGame;
-  initMemoryGame = function() {
-    if (appState.customMemSymbols && appState.customMemSymbols.length === 8) {
-      MEM_SYMBOLS.splice(0, 8, ...appState.customMemSymbols);
-    }
-    _origInitMemoryGame();
-  };
-
-  // Initialisation au chargement
-  window.addEventListener('DOMContentLoaded', () => {
-    indexAllEditableElements();
-    applySavedTexts();
-    applyLogoImageIfAny();
-  });
-
-</script>
-<script>
-  // ==========================================
-  // RENDU DES SECTIONS DYNAMIQUES & ADMIN
-  // ==========================================
-  function renderAllSections() {
-    applySavedTexts();
-    renderPastors();
-    renderServices();
-    renderMedia();
-    renderAnnouncements();
-    renderDonations();
-    renderMembersUI();
-    renderChat();
-    renderCommunityVideos();
-    updateStats();
-  }
-
-  function updateStats() {
-    document.getElementById('statMembers').textContent = appState.members.length;
-    document.getElementById('memberCountBadge').textContent = appState.members.length;
-    document.getElementById('statServices').textContent = appState.services.length;
-    if (appState.services.length > 0) {
-      document.getElementById('nextEventTitle').textContent = `${appState.services[0].title} — ${appState.services[0].day} (${appState.services[0].time})`;
-    }
-  }
-
-  // Pasteurs
-  function renderPastors() {
-    const el = document.getElementById('pastorsList');
-    el.innerHTML = appState.pastors.map((p, idx) => `
-      <div class="card">
-        <h3 style="color:var(--primary);">${escapeHTML(p.name)}</h3>
-        <div style="color:var(--accent); font-weight:600; font-size:0.9rem; margin-bottom:0.5rem;">${escapeHTML(p.role)}</div>
-        <p style="font-size:0.92rem; color:var(--muted);">${escapeHTML(p.bio)}</p>
-        <div class="admin-only" style="margin-top:0.8rem; gap:0.5rem;">
-          <button class="btn btn-sm btn-outline" onclick="editPastor(${idx})">✎</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteItem('pastors', ${idx})">✕</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function addPastor() {
-    const name = prompt('Nom du pasteur :');
-    if (!name) return;
-    const role = prompt('Fonction (ex: Pasteur Associé) :', 'Pasteur');
-    const bio = prompt('Courte présentation :', 'Au service de la communauté.');
-    appState.pastors.push({ id: Date.now(), name, role: role || '', bio: bio || '' });
-    persistState(); renderPastors();
-  }
-
-  function editPastor(idx) {
-    const p = appState.pastors[idx];
-    const name = prompt('Nom du pasteur :', p.name);
-    if (!name) return;
-    p.name = name;
-    p.role = prompt('Fonction :', p.role) || p.role;
-    p.bio = prompt('Présentation :', p.bio) || p.bio;
-    persistState(); renderPastors();
-  }
-
-  // Cultes & WhatsApp
-  function renderServices() {
-    const list = document.getElementById('servicesList');
-    const select = document.getElementById('visitServiceSelect');
-    list.innerHTML = appState.services.map((s, idx) => `
-      <div style="padding:0.8rem 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-        <div>
-          <strong>${escapeHTML(s.day)}</strong> · <span style="color:var(--accent); font-weight:600;">${escapeHTML(s.time)}</span>
-          <div style="font-size:0.92rem; color:var(--muted);">${escapeHTML(s.title)}</div>
-        </div>
-        <div class="admin-only" style="gap:0.4rem;">
-          <button class="btn btn-sm btn-danger" onclick="deleteItem('services', ${idx})">✕</button>
-        </div>
-      </div>
-    `).join('');
-
-    select.innerHTML = appState.services.map(s =>
-      `<option value="${escapeHTML(s.day + ' - ' + s.title)}">${escapeHTML(s.day)} (${escapeHTML(s.time)})</option>`
-    ).join('');
-    updateStats();
-  }
-
-  function addService() {
-    const day = prompt('Jour du culte (ex: Dimanche) :');
-    if (!day) return;
-    const time = prompt('Horaire (ex: 09h00 - 11h30) :', '09h00');
-    const title = prompt('Nom du programme :', 'Culte de célébration');
-    appState.services.push({ id: Date.now(), day, time: time || '', title: title || '' });
-    persistState(); renderServices();
-  }
-
-  function sendVisitWhatsApp(e) {
-    e.preventDefault();
-    const name = document.getElementById('visitName').value.trim();
-    const phone = document.getElementById('visitPhone').value.trim();
-    const date = document.getElementById('visitDate').value;
-    const service = document.getElementById('visitServiceSelect').value;
-    const count = document.getElementById('visitCount').value;
-    const msg = document.getElementById('visitMessage').value.trim();
-
-    const text = `Bonjour Centre Œuvre Évangélique ! Je souhaite planifier ma visite :\n• Nom : ${name}\n• Tél : ${phone}\n• Date : ${date}\n• Culte : ${service}\n• Personnes : ${count}${msg ? '\n• Message : ' + msg : ''}`;
-    window.open(`https://wa.me{appState.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
-  }
-
-  // Médias, Annonces & Dons
-  function renderMedia() {
-    const grid = document.getElementById('mediaGrid');
-    if (!appState.media.length) {
-      grid.innerHTML = `<p style="color:var(--muted);">Aucun média pour le moment. L'administrateur peut en ajouter via le mode édition.</p>`;
-      return;
-    }
-    grid.innerHTML = appState.media.map((m, idx) => `
-      <div class="card">
-        <img src="${escapeHTML(m.url)}" alt="${escapeHTML(m.title)}" style="width:100%; height:190px; object-fit:cover; border-radius:8px; margin-bottom:0.6rem;">
-        <strong>${escapeHTML(m.title)}</strong>
-        <div class="admin-only" style="margin-top:0.5rem;">
-          <button class="btn btn-sm btn-danger" onclick="deleteItem('media', ${idx})">✕ Supprimer</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function addMedia() {
-    const title = prompt('Titre de la photo :');
-    if (!title) return;
-    const url = prompt('Lien URL de l\'image (https://...) :');
-    if (!url) return;
-    appState.media.push({ id: Date.now(), title, url });
-    persistState(); renderMedia();
-  }
-
-  function changeHeroImage() {
-    const url = prompt('Nouveau lien URL pour l\'image d\'accueil :', appState.heroImage);
-    if (!url) return;
-    appState.heroImage = url;
-    document.getElementById('heroImage').src = url;
-    persistState();
-  }
-
-  function renderAnnouncements() {
-    const list = document.getElementById('announcementsList');
-    if (!appState.announcements.length) {
-      list.innerHTML = `<p style="color:var(--muted);">Aucune annonce pour le moment.</p>`;
-      return;
-    }
-    list.innerHTML = appState.announcements.map((a, idx) => `
-      <div class="card">
-        <small style="color:var(--accent); font-weight:700;">${escapeHTML(a.date)}</small>
-        <h3 style="margin:0.3rem 0;">${escapeHTML(a.title)}</h3>
-        <p style="color:var(--muted); font-size:0.95rem;">${escapeHTML(a.content)}</p>
-        <div class="admin-only" style="margin-top:0.7rem;">
-          <button class="btn btn-sm btn-danger" onclick="deleteItem('announcements', ${idx})">✕ Supprimer</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function addAnnouncement() {
-    const title = prompt('Titre de l\'annonce :');
-    if (!title) return;
-    const content = prompt('Contenu de l\'annonce :');
-    if (!content) return;
-    appState.announcements.unshift({ id: Date.now(), title, content, date: new Date().toLocaleDateString('fr-FR') });
-    persistState(); renderAnnouncements();
-  }
-
-  function renderDonations() {
-    const list = document.getElementById('donationMethodsList');
-    list.innerHTML = appState.donations.map((d, idx) => `
-      <div class="card">
-        <h3 style="color:var(--primary); font-size:1.1rem;">${escapeHTML(d.label)}</h3>
-        <p style="margin-top:0.4rem; font-weight:600;">${escapeHTML(d.details)}</p>
-        <div class="admin-only" style="margin-top:0.7rem;">
-          <button class="btn btn-sm btn-danger" onclick="deleteItem('donations', ${idx})">✕</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function addDonationMethod() {
-    const label = prompt('Moyen de don (ex: Wave, Orange Money, Compte Bancaire) :');
-    if (!label) return;
-    const details = prompt('Numéro ou coordonnées :');
-    if (!details) return;
-    appState.donations.push({ id: Date.now(), label, details });
-    persistState(); renderDonations();
-  }
-
-  function deleteItem(key, idx) {
-    if (!confirm('Supprimer cet élément ?')) return;
-    appState[key].splice(idx, 1);
-    persistState();
-    renderAllSections();
-  }
-
-  // ==========================================
-  // ESPACE MEMBRES, CHAT, VIDÉOS & PRIÈRES
-  // ==========================================
-  function switchAuthTab(tab) {
-    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-    document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
-    document.getElementById('tabLoginBtn').className = tab === 'login' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-    document.getElementById('tabRegisterBtn').className = tab === 'register' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-  }
-
-  function handleRegister(e) {
-    e.preventDefault();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-    if (appState.members.some(m => m.email === email)) {
-      showToast('⚠️ Cet e-mail est déjà inscrit. Connectez-vous.');
-      return;
-    }
-    const newMember = {
-      id: Date.now(),
-      name: document.getElementById('regName').value.trim(),
-      email,
-      phone: document.getElementById('regPhone').value.trim(),
-      commune: document.getElementById('regCommune').value,
-      password: document.getElementById('regPassword').value,
-      isAdmin: appState.members.length === 0 // Le 1er inscrit devient admin principal
-    };
-    appState.members.push(newMember);
-    persistState();
-    currentUser = newMember;
-    if (newMember.isAdmin) enableAdminSession();
-    renderAllSections();
-    showToast('🎉 Bienvenue dans la famille du Centre Œuvre Évangélique !');
-  }
-
-  function handleLogin(e) {
-    e.preventDefault();
-    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-    const pass = document.getElementById('loginPassword').value;
-const found = appState.members.find(m => m.email === email && m.password === pass);
-if (!found) {
-showToast('❌ E-mail ou mot de passe incorrect.');
-return;
-}
-currentUser = found;
-if (found.isAdmin) enableAdminSession();
-renderAllSections();
-showToast(Heureux de vous revoir, ${found.name} !);
-}
-  // Déconnexion complète (Membre + Mode Administrateur + Mode Édition)
-  function fullDisconnect() {
-    // 1. Sauvegarder les éventuelles modifications en cours avant de quitter
-    if (isEditMode) {
-      saveAllEdits();
-    }
-
-    // 2. Réinitialiser les états de session
-    currentUser = null;
-    isAdminSession = false;
-    isEditMode = false;
-
-    // 3. Fermer le mode édition et masquer la barre d'administration
-    document.body.classList.remove('is-admin', 'edit-mode');
-    document.querySelectorAll('[data-editable]').forEach(el => {
-      el.contentEditable = 'false';
-    });
-
-    const editBtn = document.getElementById('toggleEditBtn');
-    if (editBtn) editBtn.textContent = '✎ Mode édition : OFF';
-
-    // 4. Mettre à jour l'interface Espace Membres
-    renderMembersUI();
-    showToast('🔒 Vous êtes déconnecté (Espace membre et Administration fermés).');
-  }
-
-  function handleLogout() {
-    fullDisconnect();
-  }
-
-  function exitAdminMode() {
-    fullDisconnect();
-  }
-
-function renderMembersUI() {
-const isLogged = !!currentUser;
-document.getElementById('authBox').style.display = isLogged ? 'none' : 'block';
-document.getElementById('memberDashboard').style.display = isLogged ? 'block' : 'none';
-document.getElementById('chatLockedNotice').style.display = isLogged ? 'none' : 'block';
-document.getElementById('chatForm').style.display = isLogged ? 'flex' : 'none';
-document.getElementById('videoLockedNotice').style.display = isLogged ? 'none' : 'block';
-document.getElementById('videoShareForm').style.display = isLogged ? 'block' : 'none';
-if (isLogged) {
-document.getElementById('welcomeMemberName').textContent = Bienvenue dans la famille, ${currentUser.name} ! 🙏;
-document.getElementById('welcomeMemberInfo').textContent = Commune : ${currentUser.commune} · Vous faites partie des ${appState.members.length} fidèles recensés.;
-document.getElementById('adminQuickButtons').style.display = (currentUser.isAdmin || isAdminSession) ? 'flex' : 'none';
-}
-}
-function renderChat() {
-const box = document.getElementById('chatMessages');
-if (!appState.chat.length) {
-box.innerHTML = <p style="color:var(--muted); font-size:0.9rem;">Aucun message pour le moment. Soyez le premier à saluer la communauté !</p>;
-return;
-}
-box.innerHTML = appState.chat.map(c => <div style="margin-bottom:0.6rem; padding:0.5rem 0.7rem; background:#fff; border-radius:8px; border:1px solid var(--border);"> <div style="font-size:0.8rem; font-weight:700; color:var(--primary);">${escapeHTML(c.author)} <span style="font-weight:400; color:var(--muted);">· ${escapeHTML(c.time)}</span></div> <div style="font-size:0.92rem;">${escapeHTML(c.text)}</div> </div>).join('');
-box.scrollTop = box.scrollHeight;
-}
-function sendChatMessage(e) {
-e.preventDefault();
-if (!currentUser) return;
-const input = document.getElementById('chatInput');
-const text = input.value.trim();
-if (!text) return;
-appState.chat.push({
-author: currentUser.name,
-text,
-time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
 });
-input.value = '';
-persistState();
-renderChat();
-}
-function publishCommunityVideo(e) {
-e.preventDefault();
-if (!currentUser) return;
-const title = document.getElementById('vidTitle').value.trim();
-const desc = document.getElementById('vidDesc').value.trim();
-const fileInput = document.getElementById('vidFile');
-const file = fileInput.files[0];
-if (!file) {
-showToast('Veuillez sélectionner un fichier vidéo.');
-return;
-}
-if (file.size > 15 * 1024 * 1024) {
-showToast('⚠️ Pour la fluidité du navigateur, privilégiez une vidéo de moins de 15 Mo.');
-return;
-}
-const videoUrl = URL.createObjectURL(file);
-appState.communityVideos.unshift({
-title, desc, author: currentUser.name, url: videoUrl, date: new Date().toLocaleDateString('fr-FR')
-});
-e.target.reset();
-renderCommunityVideos();
-showToast('✅ Vidéo publiée avec succès !');
-}
-function renderCommunityVideos() {
-const list = document.getElementById('communityVideosList');
-if (!appState.communityVideos.length) {
-list.innerHTML = <p style="color:var(--muted);">Aucune vidéo partagée pour le moment.</p>;
-return;
-}
-list.innerHTML = appState.communityVideos.map(v => `
-${escapeHTML(v.title)}
-${escapeHTML(v.desc)}
-Par ${escapeHTML(v.author)} · ${escapeHTML(v.date)}
 
-`).join('');
-}
-function submitPrayer(e) {
-e.preventDefault();
-const name = document.getElementById('prayerName').value.trim() || 'Anonyme';
-const text = document.getElementById('prayerText').value.trim();
-const confidential = document.getElementById('prayerConfidential').checked;
-appState.prayers.unshift({
-id: Date.now(), name, text, confidential, date: new Date().toLocaleDateString('fr-FR')
+$('#b-save').addEventListener('click',async function(){
+  if(!isAdminUser){$('#st').textContent='Accès réservé à l’administrateur';return}
+  if(!window.COE||!COE.save){$('#st').textContent='Enregistrement indisponible';return}
+  $('#st').textContent='Enregistrement…';
+  try{var cfg=JSON.parse(JSON.stringify(S));await COE.save({config:cfg,updatedAt:new Date().toISOString()});dirty=false;if(COE.cacheConfig)COE.cacheConfig(cfg);$('#st').textContent='Tout est enregistré ✓'}
+  catch(e){$('#st').textContent='Erreur : '+e.message}
 });
-persistState();
-e.target.reset();
-showToast('🙏 Votre intention de prière a bien été transmise à l'équipe pastorale.');
-}
-// ==========================================
-// ADMINISTRATION & MODALES
-// ==========================================
-function openAdminLogin() {
-const pin = prompt('Entrez le code PIN Administrateur (par défaut : 2026) :');
-if (pin === ADMIN_MASTER_PIN) {
-enableAdminSession();
-showToast('👑 Mode Administrateur activé !');
-} else if (pin !== null) {
-showToast('❌ Code PIN incorrect.');
-}
-}
-function enableAdminSession() {
-isAdminSession = true;
-document.body.classList.add('is-admin');
-renderMembersUI();
-}
-function openModal(id) {
-document.getElementById(id).classList.add('open');
-if (id === 'censusModal') {
-document.getElementById('modalCensusCount').textContent = appState.members.length;
-document.getElementById('censusListContent').innerHTML = appState.members.length
-? appState.members.map(m => <div style="padding:0.6rem 0; border-bottom:1px solid var(--border);"><strong>${escapeHTML(m.name)}</strong> · ${escapeHTML(m.commune)}<br><small style="color:var(--muted);">${escapeHTML(m.email)} ${m.phone ? '· ' + escapeHTML(m.phone) : ''}</small></div>).join('')
-: 'Aucun membre inscrit pour le moment.';
-}
-if (id === 'adminsModal') renderAdminCandidates();
-if (id === 'prayersModal') {
-document.getElementById('prayersListContent').innerHTML = appState.prayers.length
-? appState.prayers.map(p => <div style="padding:0.7rem; background:#f8fafc; border-radius:8px; margin-bottom:0.6rem;"><strong>${escapeHTML(p.name)}</strong> ${p.confidential ? '<span style="color:var(--danger); font-size:0.8rem;">[Confidentiel]</span>' : ''} · <small>${escapeHTML(p.date)}</small><p style="margin-top:0.3rem;">${escapeHTML(p.text)}</p></div>).join('')
-: 'Aucune demande de prière reçue.';
-}
-}
-function closeModal(id) {
-document.getElementById(id).classList.remove('open');
-}
-function renderAdminCandidates() {
-const q = (document.getElementById('searchAdminMember').value || '').toLowerCase();
-const filtered = appState.members.filter(m => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q));
-document.getElementById('adminCandidatesList').innerHTML = filtered.length
-? filtered.map(m => <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border);"> <div><strong>${escapeHTML(m.name)}</strong><br><small>${escapeHTML(m.email)}</small></div> <button class="btn btn-sm ${m.isAdmin ? 'btn-danger' : 'btn-primary'}" onclick="toggleMemberAdmin(${m.id})"> ${m.isAdmin ? 'Retirer Admin' : 'Nommer Admin'} </button> </div>).join('')
-: 'Aucun membre trouvé.';
-}
-function toggleMemberAdmin(id) {
-const m = appState.members.find(x => x.id === id);
-if (!m) return;
-m.isAdmin = !m.isAdmin;
-persistState();
-renderAdminCandidates();
-}
-// ==========================================
-// LES 3 JEUX BIBLIQUES RÉPARÉS & UNIFIÉS
-// ==========================================
-function switchGameTab(tab) {
-document.getElementById('gamePanelQuiz').style.display = tab === 'quiz' ? 'block' : 'none';
-document.getElementById('gamePanelTf').style.display = tab === 'tf' ? 'block' : 'none';
-document.getElementById('gamePanelMem').style.display = tab === 'mem' ? 'block' : 'none';
-document.getElementById('tabGameQuiz').className = tab === 'quiz' ? 'btn btn-primary' : 'btn btn-outline';
-document.getElementById('tabGameTf').className = tab === 'tf' ? 'btn btn-primary' : 'btn btn-outline';
-document.getElementById('tabGameMem').className = tab === 'mem' ? 'btn btn-primary' : 'btn btn-outline';
-}
-// --- JEU 1 : QUIZ BIBLIQUE ---
-const BASE_QUIZ = [
-{ q: "Qui a construit l'arche sur ordre de Dieu ?", options: ["Moïse", "Noé", "Abraham", "David"], answer: 1, hint: "Il a sauvé sa famille et un couple de chaque espèce animale." },
-{ q: "Combien de jours et de nuits Jésus a-t-il jeûné dans le désert ?", options: ["7 jours", "12 jours", "40 jours", "3 jours"], answer: 2, hint: "Le même nombre d'années que le peuple d'Israël a passé dans le désert." },
-{ q: "Quel jeune berger a vaincu le géant Goliath ?", options: ["Salomon", "Samuel", "David", "Saül"], answer: 2, hint: "Il est devenu le deuxième roi d'Israël." },
-{ q: "Dans quelle ville Jésus est-il né ?", options: ["Nazareth", "Jérusalem", "Bethléem", "Capharnaüm"], answer: 2, hint: "La cité de David, en Judée." },
-{ q: "Quel est le premier livre de la Bible ?", options: ["Exode", "Psaumes", "Genèse", "Matthieu"], answer: 2, hint: "Ce mot signifie 'Commencement'." },
-{ q: "Qui a été jeté dans la fosse aux lions pour avoir prié Dieu ?", options: ["Daniel", "Joseph", "Jonas", "Élie"], answer: 0, hint: "Il était conseiller du roi à Babylone." },
-{ q: "Combien d'apôtres Jésus a-t-il choisis ?", options: ["7", "10", "12", "70"], answer: 2, hint: "Autant que les tribus d'Israël." }
-];
-let quizState = { idx: 0, score: 0, streak: 0, help5050: 2, helpHint: 2, answered: false, pool: [] };
-function initQuizGame() {
-quizState = {
-idx: 0, score: 0, streak: 0, help5050: 2, helpHint: 2, answered: false,
-pool: [...BASE_QUIZ, ...(appState.customQuiz || [])].sort(() => Math.random() - 0.5)
+$('#b-out').addEventListener('click',function(){if(window.COE&&COE.logout)COE.logout()});
+
+document.addEventListener('click',function(e){
+  if(!editing)return;
+  var a=e.target.closest('[data-ed],[data-del],[data-add]');if(!a)return;
+  if(a.dataset.add)editItem(a.dataset.add,-1);
+  else if(a.dataset.ed){var p=a.dataset.ed.split(':');editItem(p[0],+p[1])}
+  else if(a.dataset.del){var q=a.dataset.del.split(':');if(confirm('Supprimer cet élément ?')){S[q[0]].splice(+q[1],1);renderList(q[0]);mark()}}
+});
+document.addEventListener('input',function(e){
+  if(!editing)return;
+  var el=e.target.closest&&e.target.closest('[data-k]');
+  if(el){S.texts[el.dataset.k]=el.textContent.trim();mark()}
+});
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---- Navigation ---- */
+$('#burger').addEventListener('click',function(){var o=$('#nav').classList.toggle('open');this.setAttribute('aria-expanded',String(o))});
+$('#nav').addEventListener('click',function(e){if(e.target.closest('a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
+
+/* ---- Rendu global & hooks Firebase ---- */
+function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k]})}
+function renderAll(){applyThemeAndBrand();renderPastors();renderDonations();renderSchedule();renderMedias();renderQuiz();renderAnnouncements();applyTexts()}
+window.COE=window.COE||{};
+COE.toast=toast;
+COE.setEdit=function(on){setEdit(!!on)};
+COE.isEditing=function(){return editing};
+COE.reveal=function(){
+  if(window.__coeHydrateTimer){clearTimeout(window.__coeHydrateTimer);window.__coeHydrateTimer=null}
+  var l=document.getElementById('coe-loader');if(l)l.classList.add('hide');
+  document.documentElement.classList.remove('coe-hydrating');
 };
-updateQuizUI();
+COE.setUser=function(user,isAdmin){
+  isAdminUser=!!user && !!isAdmin;
+  document.getElementById('coebar').style.display=isAdminUser?'flex':'none';
+  if(!isAdminUser&&editing)setEdit(false);
+  if(isAdminUser)$('#st').textContent='Connecté comme administrateur';
+};
+var CACHE_KEY='coe_cfg_v1',lastRaw=null;
+function mergeConfig(c){
+  ['texts','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
+  ['pastors','schedule','donations','medias','quiz','announcements'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
 }
-function updateQuizUI() {
-document.getElementById('quizScore').textContent = quizState.score;
-document.getElementById('quizStreak').textContent = quizState.streak;
-document.getElementById('count5050').textContent = quizState.help5050;
-document.getElementById('countHint').textContent = quizState.helpHint;
-document.getElementById('quizHintText').style.display = 'none';
-document.getElementById('quizFeedback').textContent = '';
-const current = quizState.pool[quizState.idx];
-document.getElementById('quizQuestionText').textContent = current.q;
-const grid = document.getElementById('quizOptionsGrid');
-grid.innerHTML = current.options.map((opt, i) => <button type="button" class="btn btn-outline quiz-opt-btn" data-idx="${i}" style="justify-content:flex-start; text-align:left;" onclick="answerQuiz(${i})"> ${String.fromCharCode(65 + i)}. ${escapeHTML(opt)} </button>).join('');
+COE.cacheConfig=function(c){try{var raw=JSON.stringify(c);lastRaw=raw;localStorage.setItem(CACHE_KEY,raw)}catch(e){}};
+COE.applyRemote=function(d){
+  var c=(d&&d.config)||{},raw;
+  try{raw=JSON.stringify(c)}catch(e){raw=null}
+  /* Si le contenu distant est identique à celui déjà affiché (cache), on évite tout nouveau rendu */
+  if(raw&&raw===lastRaw)return;
+  mergeConfig(c);
+  renderAll();
+  if(raw){lastRaw=raw;try{localStorage.setItem(CACHE_KEY,raw)}catch(e){}}
+};
+/* Affichage instantané du dernier contenu connu (visites suivantes) : plus de page par défaut visible */
+var hadCache=false;
+try{
+  var cached=localStorage.getItem(CACHE_KEY);
+  if(cached){mergeConfig(JSON.parse(cached));lastRaw=cached;hadCache=true}
+}catch(e){}
+renderAll();
+if(hadCache)COE.reveal();
+})();
+</script>
+<script type="module">
+/* ================= FIREBASE : AUTH, RECENSEMENT, CHAT, RÔLES ADMIN ================= */
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, deleteDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, runTransaction, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+  authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
+  projectId: "centre-oeuvre-evangelique",
+  storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
+  messagingSenderId: "364452640963",
+  appId: "1:364452640963:web:a08009bcf82e80b2e3ca76"
+};
+const ADMIN_EMAILS = ['maxou1832@gmail.com'];
+const normaliseEmail = email => String(email || '').trim().toLowerCase();
+const isOwner = u => !!u && ADMIN_EMAILS.map(normaliseEmail).includes(normaliseEmail(u.email));
+const adminIds = new Set();
+const isAdmin = u => !!u && (isOwner(u) || adminIds.has(u.uid));
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const configRef = doc(db, 'coe_site', 'main_content');
+async function ensureMemberRecord(user) {
+  if (!user) return;
+  const memberRef = doc(db, 'members', user.uid);
+  const statsRef = doc(db, 'stats', 'members');
+  const fallbackName = user.displayName || (isOwner(user) ? 'Administrateur principal' : (user.email ? user.email.split('@')[0] : 'Membre'));
+  try {
+    await runTransaction(db, async transaction => {
+      const memberSnap = await transaction.get(memberRef);
+      const statsSnap = await transaction.get(statsRef);
+      if (!memberSnap.exists()) {
+        const currentCount = statsSnap.exists() ? Number(statsSnap.data().count || 0) : 0;
+        transaction.set(memberRef, {
+          name: fallbackName,
+          email: normaliseEmail(user.email),
+          phone: '',
+          commune: '',
+          role: isOwner(user) ? 'Administrateur principal' : 'Membre',
+          createdAt: serverTimestamp(),
+          addedAtLogin: true
+        });
+        transaction.set(statsRef, { count: currentCount + 1 }, { merge: true });
+        return;
+      }
+      const existing = memberSnap.data() || {};
+      const updates = {};
+      if (!existing.email && user.email) updates.email = normaliseEmail(user.email);
+      if (!existing.name) updates.name = fallbackName;
+      if (isOwner(user) && existing.role !== 'Administrateur principal') updates.role = 'Administrateur principal';
+      if (!existing.role) updates.role = 'Membre';
+      if (!existing.createdAt) updates.createdAt = serverTimestamp();
+      if (Object.keys(updates).length) transaction.set(memberRef, updates, { merge: true });
+    });
+  } catch (err) {
+    await setDoc(memberRef, {
+      name: fallbackName,
+      email: normaliseEmail(user.email),
+      role: isOwner(user) ? 'Administrateur principal' : 'Membre',
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    throw err;
+  }
 }
-function answerQuiz(chosenIdx) {
-if (quizState.answered) return;
-quizState.answered = true;
-const current = quizState.pool[quizState.idx];
-const buttons = document.querySelectorAll('.quiz-opt-btn');
-buttons.forEach((btn, i) => {
-btn.disabled = true;
-if (i === current.answer) {
-btn.style.background = '#16a34a';
-btn.style.color = '#fff';
-btn.style.borderColor = '#16a34a';
-} else if (i === chosenIdx) {
-btn.style.background = '#dc2626';
-btn.style.color = '#fff';
-btn.style.borderColor = '#dc2626';
+window.COE.logout = () => signOut(auth);
+window.COE.save = p => {
+  if (!isAdmin(auth.currentUser)) {
+    return Promise.reject(new Error('Accès refusé : connectez-vous avec le compte administrateur.'));
+  }
+  return setDoc(configRef, p, { merge: true });
+};
+/* Contenu du site (pasteurs, dons, cultes, médias…) */
+let configLoaded = false;
+function loadConfig(){
+  return getDoc(configRef)
+    .then(s => { configLoaded = true; if (s.exists()) window.COE.applyRemote(s.data()); window.COE.reveal(); })
+    .catch(err => { console.error('Lecture du contenu refusée :', err); window.COE.reveal(); window.COE.toast('Contenu non chargé : ' + (err.code || err.message)); });
 }
+loadConfig();
+/* Compteur public de fidèles (temps réel) */
+onSnapshot(doc(db, 'stats', 'members'), s => {
+  const n = s.exists() ? (s.data().count || 0) : 0;
+  document.querySelectorAll('.member-count').forEach(el => el.textContent = n);
+}, () => {});
+/* Onglets connexion / inscription */
+function showTab(login){
+  $('#tab-login').classList.toggle('active', login);
+  $('#tab-signup').classList.toggle('active', !login);
+  $('#login-form').style.display = login ? 'flex' : 'none';
+  $('#signup-form').style.display = login ? 'none' : 'flex';
+}
+$('#tab-login').addEventListener('click', () => showTab(true));
+$('#tab-signup').addEventListener('click', () => showTab(false));
+$('#lock-btn').addEventListener('click', () => { showTab(true); $('#auth-card').scrollIntoView({behavior:'smooth'}); });
+function activateAdminEditor(user) {
+  window.COE.setUser(user, true);
+  window.COE.setEdit(true);
+  window.COE.toast('Mode éditeur activé. Cliquez sur les textes ou utilisez les boutons +, ✎ et ✕.');
+  $('#accueil').scrollIntoView({ behavior: 'smooth' });
+}
+let openEditorAfterAuth = false;
+$('#admin-link').addEventListener('click', async e => {
+  e.preventDefault();
+  const current = auth.currentUser;
+  if (!current) {
+    openEditorAfterAuth = true;
+    showTab(true);
+    $('#auth-card').scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(() => $('#l-email').focus(), 350);
+    window.COE.toast('Connectez-vous avec un compte administrateur pour modifier le site.');
+    return;
+  }
+  if (isAdmin(current)) {
+    activateAdminEditor(current);
+    return;
+  }
+  try {
+    const roleSnap = await getDoc(doc(db, 'admins', current.uid));
+    if (roleSnap.exists()) {
+      adminIds.add(current.uid);
+      activateAdminEditor(current);
+      return;
+    }
+  } catch (err) { /* ignoré */ }
+  showTab(true);
+  $('#auth-card').scrollIntoView({behavior:'smooth', block:'center'});
+  window.COE.toast('Ce compte ne possède pas les droits administrateur.');
 });
-const fb = document.getElementById('quizFeedback');
-if (chosenIdx === current.answer) {
-quizState.score += 10;
-quizState.streak += 1;
-fb.style.color = 'var(--success)';
-fb.textContent = '✅ Bonne réponse ! +10 points';
-} else {
-quizState.streak = 0;
-fb.style.color = 'var(--danger)';
-fb.textContent = ❌ Mauvaise réponse. La bonne réponse était : ${current.options[current.answer]};
+/* Messages d'erreur en français */
+function frErr(e){
+  const c = e && e.code || '';
+  if (c.includes('email-already-in-use')) return "Un compte existe déjà avec cet e-mail.";
+  if (c.includes('invalid-email')) return "Adresse e-mail invalide.";
+  if (c.includes('weak-password')) return "Mot de passe : 6 caractères minimum.";
+  if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return "E-mail ou mot de passe incorrect.";
+  if (c.includes('too-many-requests')) return "Trop de tentatives. Réessayez dans quelques minutes.";
+  if (c.includes('network')) return "Problème de connexion internet.";
+  return (e && e.message) || "Une erreur est survenue.";
 }
-document.getElementById('quizScore').textContent = quizState.score;
-document.getElementById('quizStreak').textContent = quizState.streak;
-}
-function nextQuizQuestion() {
-quizState.answered = false;
-quizState.idx = (quizState.idx + 1) % quizState.pool.length;
-updateQuizUI();
-}
-function use5050() {
-if (quizState.answered || quizState.help5050 <= 0) return;
-quizState.help5050--;
-document.getElementById('count5050').textContent = quizState.help5050;
-const current = quizState.pool[quizState.idx];
-const wrongIndices = [0, 1, 2, 3].filter(i => i !== current.answer).sort(() => Math.random() - 0.5).slice(0, 2);
-document.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
-if (wrongIndices.includes(i)) {
-btn.style.visibility = 'hidden';
-}
+/* Connexion */
+$('#login-form').addEventListener('submit', async e => {
+  e.preventDefault(); $('#l-err').textContent = '';
+  try { await signInWithEmailAndPassword(auth, $('#l-email').value.trim(), $('#l-pass').value); }
+  catch (err) { $('#l-err').textContent = frErr(err); }
 });
-}
-function useHint() {
-if (quizState.helpHint <= 0) return;
-const hintBox = document.getElementById('quizHintText');
-if (hintBox.style.display === 'block') return;
-quizState.helpHint--;
-document.getElementById('countHint').textContent = quizState.helpHint;
-hintBox.textContent = '💡 Indice : ' + quizState.pool[quizState.idx].hint;
-hintBox.style.display = 'block';
-}
-function addCustomQuestion() {
-const q = prompt('Nouvelle question biblique :');
-if (!q) return;
-const o1 = prompt('Option A :');
-const o2 = prompt('Option B :');
-const o3 = prompt('Option C :');
-const o4 = prompt('Option D :');
-const ans = parseInt(prompt('Numéro de la bonne réponse (1 pour A, 2 pour B, 3 pour C, 4 pour D) :', '1'), 10) - 1;
-const hint = prompt('Indice (facultatif) :', 'Réfléchissez bien aux Écritures.');
-if (o1 && o2 && o3 && o4 && ans >= 0 && ans <= 3) {
-appState.customQuiz.push({ q, options: [o1, o2, o3, o4], answer: ans, hint: hint || '' });
-persistState();
-initQuizGame();
-showToast('✅ Question ajoutée au quiz !');
-}
-}
-// --- JEU 2 : VRAI OU FAUX ---
-const TF_QUESTIONS = [
-{ s: "La Bible contient 66 livres.", a: true },
-{ s: "Moïse a construit l'arche avant le déluge.", a: false },
-{ s: "Jésus a marché sur les eaux de la mer de Galilée.", a: true },
-{ s: "Paul a écrit la majorité des épîtres du Nouveau Testament.", a: true },
-{ s: "Jonas est resté 7 jours dans le ventre du grand poisson.", a: false },
-{ s: "Le Psaume 23 commence par « L'Éternel est mon berger ».", a: true }
-];
-let tfIdx = 0, tfScore = 0, tfAnswered = false;
-function answerTf(userChoice) {
-if (tfAnswered) return;
-tfAnswered = true;
-const item = TF_QUESTIONS[tfIdx];
-const fb = document.getElementById('tfFeedback');
-if (userChoice === item.a) {
-tfScore += 5;
-fb.style.color = 'var(--success)';
-fb.textContent = '✅ Exact ! +5 points';
-} else {
-fb.style.color = 'var(--danger)';
-fb.textContent = ❌ Faux ! La réponse était : ${item.a ? 'Vrai' : 'Faux'};
-}
-document.getElementById('tfScore').textContent = tfScore;
-}
-function nextTfQuestion() {
-tfAnswered = false;
-tfIdx = (tfIdx + 1) % TF_QUESTIONS.length;
-document.getElementById('tfStatement').textContent = TF_QUESTIONS[tfIdx].s;
-document.getElementById('tfFeedback').textContent = '';
-}
-// --- JEU 3 : JEU DE MÉMOIRE ---
-const MEM_SYMBOLS = ['✝', '🕊', '📖', '👑', '🍞', '🐟', '🕯', '🌿'];
-let memCards = [], memFlipped = [], memMatched = 0, memLock = false;
-function initMemoryGame() {
-memMatched = 0;
-memFlipped = [];
-memLock = false;
-document.getElementById('memPairs').textContent = '0';
-memCards = [...MEM_SYMBOLS, ...MEM_SYMBOLS].sort(() => Math.random() - 0.5);
-const board = document.getElementById('memoryBoard');
-board.innerHTML = memCards.map((sym, idx) => <button type="button" class="mem-card" data-idx="${idx}" onclick="flipMemCard(this, ${idx})" style="height:75px; font-size:1.8rem; border-radius:10px; border:2px solid var(--primary); background:var(--primary); color:#fff; cursor:pointer; font-weight:700;"> ? </button>).join('');
-}
-function flipMemCard(btn, idx) {
-if (memLock || btn.dataset.matched === '1' || memFlipped.some(x => x.idx === idx)) return;
-btn.textContent = memCards[idx];
-btn.style.background = '#fff';
-btn.style.color = 'var(--primary)';
-memFlipped.push({ btn, idx, sym: memCards[idx] });
-if (memFlipped.length === 2) {
-memLock = true;
-const [c1, c2] = memFlipped;
-if (c1.sym === c2.sym) {
-c1.btn.dataset.matched = '1';
-c2.btn.dataset.matched = '1';
-c1.btn.style.borderColor = 'var(--success)';
-c2.btn.style.borderColor = 'var(--success)';
-memMatched++;
-document.getElementById('memPairs').textContent = memMatched;
-memFlipped = [];
-memLock = false;
-if (memMatched === 8) showToast('🎉 Bravo ! Vous avez retrouvé toutes les paires bibliques !');
-} else {
-setTimeout(() => {
-c1.btn.textContent = '?';
-c1.btn.style.background = 'var(--primary)';
-c1.btn.style.color = '#fff';
-c2.btn.textContent = '?';
-c2.btn.style.background = 'var(--primary)';
-c2.btn.style.color = '#fff';
-memFlipped = [];
-memLock = false;
-}, 750);
-}
-}
-}
-// Protection XSS
-function escapeHTML(str) {
-return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&', '<':'<', '>':'>', '"':'"', "'":''' }[m]));
-}
-// ==========================================
-// DÉMARRAGE DU SITE
-// ==========================================
-window.addEventListener('DOMContentLoaded', () => {
-loadStateSafely();
-renderAllSections();
-initQuizGame();
-initMemoryGame();
+/* Inscription + recensement */
+let chatUnsub = null, myProfile = null, adminRoleUnsub = null, chatArr = [];
+$('#signup-form').addEventListener('submit', async e => {
+  e.preventDefault(); $('#s-err').textContent = '';
+  const name = $('#s-name').value.trim(), email = $('#s-email').value.trim(),
+        phone = $('#s-phone').value.trim(), commune = $('#s-commune').value, pass = $('#s-pass').value;
+  if (!name) { $('#s-err').textContent = 'Merci d\'indiquer votre nom complet.'; return; }
+  if (!commune) { $('#s-err').textContent = 'Merci de choisir votre commune.'; return; }
+  const submitBtn = $('#s-submit');
+  submitBtn.disabled = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, { displayName: name });
+    await ensureMemberRecord(cred.user);
+    await setDoc(doc(db, 'members', cred.user.uid), {
+      name, email: normaliseEmail(email), phone, commune, role: 'Membre'
+    }, { merge: true });
+    /* Met à jour l'affichage du profil avec les vraies informations saisies */
+    myProfile = Object.assign({}, myProfile || {}, { name, email: normaliseEmail(email), phone, commune, role: 'Membre' });
+    $('#p-avatar').textContent = name.charAt(0).toUpperCase();
+    $('#p-name').textContent = name;
+    $('#p-meta').textContent = (isAdmin(cred.user) ? '👑 Administrateur · ' : '') + '📍 ' + commune + ' · ' + email + ' · Inscrit au recensement';
+    window.COE.toast('Bienvenue dans la famille, ' + name.split(' ')[0] + ' ! Votre compte figure dans le recensement. 🙏');
+  } catch (err) { $('#s-err').textContent = frErr(err); }
+  finally { submitBtn.disabled = false; }
 });
-    // ==========================================
-  // OPTIONS D'ORIGINE : THÈME, LOGO & RÉGLAGES
-  // ==========================================
-  function applyVisualSettings() {
-    const cfg = appState.config || {};
-    if (cfg.primaryColor) document.documentElement.style.setProperty('--primary', cfg.primaryColor);
-    if (cfg.accentColor) document.documentElement.style.setProperty('--accent', cfg.accentColor);
-    if (cfg.fontFamily) document.body.style.fontFamily = cfg.fontFamily;
-    if (cfg.logoSymbol) {
-      const crossEl = document.querySelector('.brand .cross');
-      if (crossEl) crossEl.textContent = cfg.logoSymbol;
+$('#btn-logout').addEventListener('click', () => signOut(auth));
+/* État de connexion : profil + chat */
+onAuthStateChanged(auth, async u => {
+  if (adminRoleUnsub) { adminRoleUnsub(); adminRoleUnsub = null; }
+  adminIds.clear();
+  const initialAdmin = isAdmin(u);
+  window.COE.setUser(u, initialAdmin);
+  $('#auth-card').style.display = u ? 'none' : 'block';
+  $('#profile-card').style.display = u ? 'flex' : 'none';
+  $('#chat-lock').style.display = u ? 'none' : 'flex';
+  $('#chat-ui').style.display = u ? 'flex' : 'none';
+  $('#btn-census').style.display = initialAdmin ? 'inline-flex' : 'none';
+  $('#btn-admins').style.display = isOwner(u) ? 'inline-flex' : 'none';
+  $('#btn-prayers').style.display = initialAdmin ? 'inline-flex' : 'none';
+  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  if (u) {
+    if (!configLoaded) loadConfig();
+    try {
+      await ensureMemberRecord(u);
+    } catch (err) {
+      window.COE.toast('Connexion active, mais le recensement a rencontré un souci : ' + frErr(err));
     }
-    if (cfg.brandName) {
-      const brandText = document.querySelector('.brand span:last-child');
-      if (brandText) brandText.textContent = cfg.brandName;
+    if (openEditorAfterAuth && isAdmin(u)) {
+      openEditorAfterAuth = false;
+      activateAdminEditor(u);
     }
-    if (cfg.whatsapp) appState.whatsappNumber = cfg.whatsapp;
-    if (cfg.nextEventSub) {
-      const subEl = document.getElementById('nextEventSub');
-      if (subEl) subEl.textContent = cfg.nextEventSub;
+    adminRoleUnsub = onSnapshot(doc(db, 'admins', u.uid), snap => {
+      if (snap.exists()) adminIds.add(u.uid); else adminIds.delete(u.uid);
+      const allowed = isAdmin(u);
+      window.COE.setUser(u, allowed);
+      if (chatArr.length) renderChat(u);
+      if (openEditorAfterAuth) {
+        openEditorAfterAuth = false;
+        if (allowed) activateAdminEditor(u);
+        else window.COE.toast('Connexion réussie, mais ce compte n’est pas administrateur.');
+      }
+      $('#btn-census').style.display = allowed ? 'inline-flex' : 'none';
+      $('#btn-admins').style.display = isOwner(u) ? 'inline-flex' : 'none';
+      $('#btn-prayers').style.display = allowed ? 'inline-flex' : 'none';
+      if (myProfile) $('#p-meta').textContent = (allowed ? '👑 Administrateur · ' : '') +
+        (myProfile.commune ? '📍 ' + myProfile.commune + ' · ' : '') + u.email;
+    }, () => {
+      const fallbackAdmin = isOwner(u);
+      window.COE.setUser(u, fallbackAdmin);
+      $('#btn-census').style.display = fallbackAdmin ? 'inline-flex' : 'none';
+      $('#btn-prayers').style.display = fallbackAdmin ? 'inline-flex' : 'none';
+    });
+    /* Le chat démarre immédiatement, sans attendre la lecture du profil */
+    subChat(u);
+    try {
+      const ps = await getDoc(doc(db, 'members', u.uid));
+      const fetched = ps.exists() ? ps.data() : { name: u.displayName || u.email, email: u.email, commune: '' };
+      /* Ne pas écraser un profil plus récent mis à jour pendant l'inscription */
+      myProfile = (myProfile && myProfile.commune && !fetched.commune) ? myProfile : fetched;
+    } catch (e) { myProfile = myProfile || { name: u.displayName || u.email, email: u.email, commune: '' }; }
+    $('#p-avatar').textContent = (myProfile.name || '?').trim().charAt(0).toUpperCase();
+    $('#p-name').textContent = myProfile.name || u.email;
+    $('#p-meta').textContent = (isAdmin(u) ? '👑 Administrateur · ' : '') +
+      (myProfile.commune ? '📍 ' + myProfile.commune + ' · ' : '') + u.email + ' · Inscrit au recensement';
+  } else { myProfile = null; chatArr = []; $('#chat-msgs').innerHTML = ''; }
+});
+/* Gestion des administrateurs */
+let membersForAdmin = [];
+let adminRoleDocs = new Map();
+function closeAdminsModal(){ $('#admins-modal').classList.remove('active'); }
+$('#btn-admins').addEventListener('click', async () => {
+  if (!isOwner(auth.currentUser)) { window.COE.toast('Seul l’administrateur principal peut gérer les administrateurs.'); return; }
+  $('#admins-modal').classList.add('active');
+  $('#admins-status').textContent = '';
+  $('#admins-body').innerHTML = '<p style="padding:12px">Chargement des membres…</p>';
+  try {
+    const [membersSnap, adminsSnap] = await Promise.all([
+      getDocs(collection(db, 'members')),
+      getDocs(collection(db, 'admins'))
+    ]);
+    membersForAdmin = membersSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    adminRoleDocs = new Map(adminsSnap.docs.map(d => [d.id, d.data()]));
+    membersForAdmin.sort((a,b) => String(a.name || a.email || '').localeCompare(String(b.name || b.email || ''), 'fr'));
+    renderAdminMembers();
+  } catch (err) {
+    $('#admins-body').innerHTML = '<p style="padding:12px;color:#f87171">Impossible de charger les membres : ' + esc(frErr(err)) + '</p>';
+  }
+});
+function renderAdminMembers(){
+  const term = normaliseEmail($('#admin-search').value);
+  const list = membersForAdmin.filter(m => normaliseEmail((m.name || '') + ' ' + (m.email || '')).includes(term));
+  const html = list.map(m => {
+    const promoted = adminRoleDocs.has(m.uid);
+    const ownAccount = isOwner({email:m.email});
+    const label = esc(m.name || 'Membre');
+    const email = esc(m.email || 'E-mail absent');
+    let action = ownAccount
+      ? '<span class="chip">Administrateur principal</span>'
+      : promoted
+        ? '<button type="button" class="btn btn-sm" style="background:#fee2e2;color:#991b1b" data-admin-remove="' + esc(m.uid) + '">Retirer les droits</button>'
+        : '<button type="button" class="btn btn-gold btn-sm" data-admin-add="' + esc(m.uid) + '">Nommer administrateur</button>';
+    return '<tr><td>' + label + '<br><small>' + email + '</small></td><td>' + (promoted || ownAccount ? '👑 Administrateur' : 'Membre') + '</td><td>' + action + '</td></tr>';
+  }).join('');
+  $('#admins-body').innerHTML = html
+    ? '<table class="tbl"><thead><tr><th>Membre</th><th>Rôle</th><th>Action</th></tr></thead><tbody>' + html + '</tbody></table>'
+    : '<p style="padding:12px;color:#cbd5e1">Aucun membre correspondant. Les personnes doivent d’abord créer un compte sur le site.</p>';
+}
+$('#admin-search').addEventListener('input', renderAdminMembers);
+$('#admins-body').addEventListener('click', async e => {
+  const add = e.target.closest('[data-admin-add]');
+  const remove = e.target.closest('[data-admin-remove]');
+  if (!add && !remove) return;
+  if (!isOwner(auth.currentUser)) { $('#admins-status').textContent = 'Action réservée à l’administrateur principal.'; return; }
+  const uid = (add || remove).dataset.adminAdd || (add || remove).dataset.adminRemove;
+  const member = membersForAdmin.find(m => m.uid === uid);
+  if (!member) return;
+  const targetIsOwner = isOwner({email:member.email});
+  if (targetIsOwner) { $('#admins-status').textContent = 'Le compte administrateur principal ne peut pas être modifié ici.'; return; }
+  try {
+    if (add) {
+      if (!member.email) { $('#admins-status').textContent = 'Ce membre ne possède pas d’adresse e-mail enregistrée.'; return; }
+      if (!confirm('Nommer ' + (member.name || member.email) + ' administrateur ?')) return;
+      add.disabled = true;
+      await setDoc(doc(db, 'admins', uid), {
+        uid,
+        email: normaliseEmail(member.email),
+        name: member.name || '',
+        grantedAt: serverTimestamp(),
+        grantedBy: auth.currentUser.uid,
+        grantedByEmail: normaliseEmail(auth.currentUser.email)
+      });
+      await setDoc(doc(db, 'members', uid), { role: 'Administrateur' }, { merge: true });
+      adminRoleDocs.set(uid, {uid, email:member.email, name:member.name || ''});
+      $('#admins-status').textContent = 'Droits administrateur attribués ✓';
+    } else {
+      if (!confirm('Retirer les droits administrateur de ' + (member.name || member.email) + ' ?')) return;
+      remove.disabled = true;
+      await deleteDoc(doc(db, 'admins', uid));
+      await setDoc(doc(db, 'members', uid), { role: 'Membre' }, { merge: true });
+      adminRoleDocs.delete(uid);
+      adminIds.delete(uid);
+      $('#admins-status').textContent = 'Droits administrateur retirés ✓';
     }
+    renderAdminMembers();
+  } catch (err) {
+    $('#admins-status').textContent = 'Opération refusée : ' + frErr(err) + ' Vérifiez les règles Firestore.';
+    if (add) add.disabled = false;
+    if (remove) remove.disabled = false;
   }
-
-  function openThemeModal() {
-    const cfg = appState.config || {};
-    document.getElementById('cfgPrimaryColor').value = cfg.primaryColor || '#1e3a8a';
-    document.getElementById('cfgAccentColor').value = cfg.accentColor || '#d97706';
-    document.getElementById('cfgFontFamily').value = cfg.fontFamily || "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-    openModal('themeModal');
+});
+$('#admins-close').addEventListener('click', closeAdminsModal);
+$('#admins-modal').addEventListener('click', e => { if (e.target === $('#admins-modal')) closeAdminsModal(); });
+/* Lecture des demandes de prière (administrateurs) */
+const prayersModal = $('#prayers-modal');
+function closePrayersModal(){ if (prayersModal) prayersModal.classList.remove('active'); }
+$('#btn-prayers')?.addEventListener('click', async () => {
+  if (!isAdmin(auth.currentUser)) { window.COE.toast('Accès réservé aux administrateurs.'); return; }
+  prayersModal.classList.add('active');
+  $('#prayers-body').innerHTML = '<p style="padding:12px">Chargement…</p>';
+  try {
+    const snap = await getDocs(query(collection(db, 'prayer_requests'), orderBy('createdAt', 'desc'), limit(200)));
+    if (!snap.size) { $('#prayers-body').innerHTML = '<p style="padding:12px;color:#cbd5e1">Aucune demande de prière pour le moment.</p>'; return; }
+    const rows = [];
+    snap.forEach(d => {
+      const p = d.data();
+      const dt = p.createdAt && p.createdAt.toDate ? p.createdAt.toDate().toLocaleDateString('fr-FR') : '—';
+      rows.push('<tr><td>' + esc(p.name || 'Anonyme') + '</td><td>' + esc(p.message || '') + '</td><td>' + (p.private ? '🔒 Oui' : 'Non') + '</td><td>' + dt + '</td></tr>');
+    });
+    $('#prayers-body').innerHTML = '<table class="tbl"><thead><tr><th>Nom</th><th>Intention</th><th>Confidentiel</th><th>Date</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  } catch (err) {
+    $('#prayers-body').innerHTML = '<p style="padding:12px;color:#f87171">Erreur : ' + esc(frErr(err)) + '</p>';
   }
-
-  function saveThemeSettings() {
-    appState.config = appState.config || {};
-    appState.config.primaryColor = document.getElementById('cfgPrimaryColor').value;
-    appState.config.accentColor = document.getElementById('cfgAccentColor').value;
-    appState.config.fontFamily = document.getElementById('cfgFontFamily').value;
-    persistState();
-    applyVisualSettings();
-    closeModal('themeModal');
-    showToast('🎨 Thème et police enregistrés !');
-  }
-
-  function openLogoMediaModal() {
-    const cfg = appState.config || {};
-    document.getElementById('cfgLogoSymbol').value = cfg.logoSymbol || '✝';
-    document.getElementById('cfgBrandName').value = cfg.brandName || 'Centre Œuvre ÉVANGÉLIQUE';
-    document.getElementById('cfgHeroImgUrl').value = appState.heroImage || '';
-    openModal('logoMediaModal');
-  }
-
-  function saveLogoMediaSettings() {
-    appState.config = appState.config || {};
-    appState.config.logoSymbol = document.getElementById('cfgLogoSymbol').value.trim() || '✝';
-    appState.config.brandName = document.getElementById('cfgBrandName').value.trim() || 'Centre Œuvre ÉVANGÉLIQUE';
-    const newHero = document.getElementById('cfgHeroImgUrl').value.trim();
-    if (newHero) {
-      appState.heroImage = newHero;
-      document.getElementById('heroImage').src = newHero;
+});
+$('#prayers-close')?.addEventListener('click', closePrayersModal);
+prayersModal?.addEventListener('click', e => { if (e.target === prayersModal) closePrayersModal(); });
+/* Chat temps réel : modification et suppression des messages */
+function renderChat(u){
+  const box = $('#chat-msgs');
+  const admin = isAdmin(u);
+  box.innerHTML = chatArr.map(m => {
+    const me = m.uid === u.uid;
+    const t = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate() : new Date();
+    const hh = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+    let actions = '';
+    if (me) actions += '<button type="button" class="msg-act" data-msg-edit="' + esc(m.id) + '" title="Modifier" aria-label="Modifier le message">✎</button>';
+    if (me || admin) actions += '<button type="button" class="msg-act" data-msg-del="' + esc(m.id) + '" title="Supprimer" aria-label="Supprimer le message">✕</button>';
+    return '<div class="msg' + (me ? ' me' : '') + '"><div class="who">' + esc(me ? 'Vous' : (m.name || 'Membre')) + ' · ' + hh + (m.editedAt ? ' · modifié' : '') + (actions ? '<span class="msg-actions">' + actions + '</span>' : '') + '</div><div class="txt">' + esc(m.text) + '</div></div>';
+  }).join('') || '<p class="chat-empty">Soyez le premier à encourager un frère ou une sœur aujourd\'hui 🙏</p>';
+  box.scrollTop = box.scrollHeight;
+}
+function subChat(u){
+  const q = query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(100));
+  chatUnsub = onSnapshot(q, snap => {
+    const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() })); arr.reverse();
+    chatArr = arr;
+    renderChat(u);
+  }, () => { $('#chat-status').textContent = 'Discussion indisponible — vérifiez les règles Firestore.'; });
+}
+$('#chat-msgs').addEventListener('click', async e => {
+  const u = auth.currentUser; if (!u) return;
+  const ed = e.target.closest('[data-msg-edit]'), del = e.target.closest('[data-msg-del]');
+  if (!ed && !del) return;
+  const id = (ed || del).dataset.msgEdit || (ed || del).dataset.msgDel;
+  const m = chatArr.find(x => x.id === id); if (!m) return;
+  const status = $('#chat-status'); status.textContent = '';
+  try {
+    if (ed) {
+      if (m.uid !== u.uid) return;
+      const nv = prompt('Modifier votre message :', m.text || '');
+      if (nv === null) return;
+      const txt = nv.trim().slice(0, 600);
+      if (!txt) { status.textContent = 'Le message ne peut pas être vide (utilisez ✕ pour le supprimer).'; return; }
+      if (txt === m.text) return;
+      await updateDoc(doc(db, 'messages', id), { text: txt, editedAt: serverTimestamp() });
+    } else {
+      if (m.uid !== u.uid && !isAdmin(u)) return;
+      if (!confirm('Supprimer ce message ?')) return;
+      await deleteDoc(doc(db, 'messages', id));
     }
-    persistState();
-    applyVisualSettings();
-    closeModal('logoMediaModal');
-    showToast('🖼️ Logo et médias enregistrés !');
-  }
-
-  function openSettingsModal() {
-    const cfg = appState.config || {};
-    document.getElementById('cfgWhatsapp').value = cfg.whatsapp || appState.whatsappNumber || '2250700000000';
-    document.getElementById('cfgNextEventSub').value = cfg.nextEventSub || document.getElementById('nextEventSub').textContent;
-    document.getElementById('cfgAdminPin').value = cfg.adminPin || ADMIN_MASTER_PIN;
-    openModal('settingsModal');
-  }
-
-  function saveGeneralSettings() {
-    appState.config = appState.config || {};
-    appState.config.whatsapp = document.getElementById('cfgWhatsapp').value.replace(/\D/g, '') || '2250700000000';
-    appState.config.nextEventSub = document.getElementById('cfgNextEventSub').value.trim();
-    appState.config.adminPin = document.getElementById('cfgAdminPin').value.trim() || '2026';
-    persistState();
-    applyVisualSettings();
-    closeModal('settingsModal');
-    showToast('⚙️ Réglages enregistrés !');
-  }
-
-  // Applique automatiquement les réglages visuels au démarrage et vérifie le PIN personnalisé
-  const _origOpenAdminLogin = openAdminLogin;
-  openAdminLogin = function() {
-    const expectedPin = (appState.config && appState.config.adminPin) ? appState.config.adminPin : ADMIN_MASTER_PIN;
-    const pin = prompt('Entrez le code PIN Administrateur :');
-    if (pin === expectedPin) {
-      enableAdminSession();
-      showToast('👑 Mode Administrateur activé !');
-    } else if (pin !== null) {
-      showToast('❌ Code PIN incorrect.');
-    }
-  };
-
-  window.addEventListener('DOMContentLoaded', () => {
-    applyVisualSettings();
-  });
-
-  </script>
+  } catch (err) { status.textContent = 'Action impossible : ' + frErr(err) + ' (vérifiez les règles Firestore).'; }
+});
+async function sendMsg(){
+  const inp = $('#chat-input'), txt = inp.value.trim();
+  if (!txt || !auth.currentUser) return;
+  inp.value = ''; $('#chat-send').disabled = true; $('#chat-status').textContent = '';
+  try {
+    await addDoc(collection(db, 'messages'), {
+      uid: auth.currentUser.uid,
+      name: (myProfile && myProfile.name) || auth.currentUser.displayName || 'Membre',
+      text: txt.slice(0, 600),
+      createdAt: serverTimestamp()
+    });
+  } catch (e) { $('#chat-status').textContent = "Message non envoyé : " + frErr(e); inp.value = txt; }
+  finally { $('#chat-send').disabled = false; inp.focus(); }
+}
+$('#chat-send').addEventListener('click', sendMsg);
+$('#chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+/* Recensement complet (admin) */
+$('#btn-census').addEventListener('click', async () => {
+  $('#census-modal').classList.add('active');
+  $('#census-body').innerHTML = '<p style="padding:12px">Chargement…</p>';
+  try {
+    const snap = await getDocs(collection(db, 'members'));
+    const rows = []; snap.forEach(d => rows.push(d.data()));
+    rows.sort((a, b) => ((b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0) - (a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0)));
+    $('#census-total').textContent = rows.length;
+    $('#census-body').innerHTML = '<table class="tbl"><thead><tr><th>Nom</th><th>Rôle</th><th>Commune</th><th>Téléphone</th><th>Inscrit le</th></tr></thead><tbody>' +
+      rows.map(r => {
+        const d = r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleDateString('fr-FR') : '—';
+        return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.role || 'Membre') + '</td><td>' + esc(r.commune || '—') + '</td><td>' + esc(r.phone || '—') + '</td><td>' + d + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  } catch (e) { $('#census-body').innerHTML = '<p style="padding:12px;color:#f87171">Accès refusé ou erreur : ' + esc(e.message) + '</p>'; }
+});
+$('#census-close').addEventListener('click', () => $('#census-modal').classList.remove('active'));
+$('#census-modal').addEventListener('click', e => { if (e.target === $('#census-modal')) $('#census-modal').classList.remove('active'); });
+</script>
+<script type="module">
+/* ===== MODULES AJOUTÉS : publications, prières et jeux ===== */
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* firebase-storage est chargé à la demande (uniquement lors d'une publication vidéo) */
+const extraConfig={apiKey:"AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",authDomain:"centre-oeuvre-evangelique.firebaseapp.com",projectId:"centre-oeuvre-evangelique",storageBucket:"centre-oeuvre-evangelique.firebasestorage.app",messagingSenderId:"364452640963",appId:"1:364452640963:web:a08009bcf82e80b2e3ca76"};
+const extraApp=getApps().length?getApps()[0]:initializeApp(extraConfig),extraAuth=getAuth(extraApp),extraDb=getFirestore(extraApp);
+const byId=id=>document.getElementById(id);
+const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>{switch(c){case '&':return '&amp;';case '<':return '&lt;';case '>':return '&gt;';case '"':return '&quot;';case "'":return '&#39;';default:return c;}});
+onAuthStateChanged(extraAuth,u=>{const form=byId('community-video-form');if(form){byId('community-video-submit').disabled=!u;byId('community-video-status').textContent=u?'Vous êtes connecté : vous pouvez publier une vidéo.':'Connectez-vous dans l’espace membres pour publier une vidéo.';}});
+/* Publications vidéo en temps réel (chargement différé jusqu'à l'approche de la section) */
+const feed=byId('community-video-feed');
+function startFeed(){
+  const qv=query(collection(extraDb,'community_videos'),orderBy('createdAt','desc'),limit(40));
+  onSnapshot(qv,snap=>{
+    if(!snap.size){feed.innerHTML='<p>Aucune vidéo publiée pour le moment.</p>';return;}
+    const frag=document.createDocumentFragment();
+    snap.forEach(d=>{
+      const v=d.data(),article=document.createElement('article');article.className='video-post';
+      const video=document.createElement('video');video.src=v.url;video.controls=true;video.preload='none';video.playsInline=true;
+      const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='del-btn';delBtn.title='Supprimer la vidéo';delBtn.textContent='✕';
+      delBtn.addEventListener('click',async()=>{if(!document.body.classList.contains('editing'))return;if(!confirm('Supprimer cette vidéo de la communauté ?'))return;try{await deleteDoc(doc(extraDb,'community_videos',d.id));}catch(err){alert('Suppression impossible : '+(err.message||'vérifiez les règles Firestore.'));}});
+      const body=document.createElement('div');body.className='video-post-body';
+      body.innerHTML='<h3>'+safeText(v.title||'Vidéo')+'</h3><p style="margin-top:6px">'+safeText(v.description||'')+'</p><small>Publié par '+safeText(v.name||'Un membre')+'</small>';
+      article.append(video,delBtn,body);frag.append(article);
+    });
+    feed.innerHTML='';feed.append(frag);
+  },()=>{feed.innerHTML='<p>Impossible de charger les vidéos. Vérifiez les règles Firestore.</p>';});
+}
+if(feed){
+  let started=false;const go=()=>{if(started)return;started=true;startFeed();};
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'800px'});
+    io.observe(feed);
+    setTimeout(go,6000);
+  }else go();
+}
+byId('community-video-form')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const status=byId('community-video-status'),btn=byId('community-video-submit'),file=byId('community-video-file').files[0],title=byId('community-video-title').value.trim(),description=byId('community-video-description').value.trim();
+  if(!extraAuth.currentUser){status.textContent='Vous devez être connecté pour publier.';return;}
+  if(!file||!file.type.startsWith('video/')){status.textContent='Choisissez un fichier vidéo valide.';return;}
+  if(file.size>100*1024*1024){status.textContent='La vidéo dépasse la limite de 100 Mo.';return;}
+  btn.disabled=true;status.textContent='Envoi de la vidéo en cours…';
+  try{
+    const {getStorage,ref,uploadBytes,getDownloadURL}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js");
+    const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path='community-videos/'+extraAuth.currentUser.uid+'/'+Date.now()+'_'+clean,storageRef=ref(getStorage(extraApp),path);
+    await uploadBytes(storageRef,file,{contentType:file.type});
+    const url=await getDownloadURL(storageRef);
+    await addDoc(collection(extraDb,'community_videos'),{uid:extraAuth.currentUser.uid,name:extraAuth.currentUser.displayName||extraAuth.currentUser.email||'Membre',title,description,url,storagePath:path,createdAt:serverTimestamp()});
+    byId('community-video-form').reset();status.textContent='Vidéo publiée avec succès.';
+  }catch(err){status.textContent='Publication impossible : '+(err.message||'vérifiez les règles Firebase Storage et Firestore.');}
+  finally{btn.disabled=!extraAuth.currentUser;}
+});
+/* Envoi des intentions de prière */
+byId('prayer-form')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const status=byId('prayer-status'),btn=byId('prayer-submit'),message=byId('prayer-text').value.trim();
+  if(!message)return;
+  btn.disabled=true;
+  try{
+    await addDoc(collection(extraDb,'prayer_requests'),{name:byId('prayer-name').value.trim()||'Anonyme',message,private:byId('prayer-private').checked,uid:extraAuth.currentUser?.uid||null,createdAt:serverTimestamp()});
+    byId('prayer-form').reset();status.textContent='Votre intention a bien été transmise. Que Dieu vous fortifie.';status.className='prayer-success';
+  }catch(err){status.textContent='Envoi impossible. Vérifiez les règles Firestore.';status.className='note';}
+  finally{btn.disabled=false;}
+});
+/* Vrai ou faux */
+const tfItems=[['La Bible contient 66 livres.',true],['Noé a construit une arche.',true],['David a vaincu Goliath avec une épée.',false],['Jésus est né à Bethléhem.',true],['Moïse a conduit le peuple hors d’Égypte.',true],['Jonas a été avalé par un grand poisson.',true],['Salomon a demandé la sagesse à Dieu.',true],['Paul était l’un des douze disciples choisis par Jésus.',false],['Le dernier livre de la Bible est l’Apocalypse.',true],['Pierre a renié Jésus trois fois.',true]];let tfIndex=0,tfScore=0,tfAnswered=false;function showTf(){const item=tfItems[tfIndex%tfItems.length];byId('tf-question').textContent=item[0];byId('tf-feedback').textContent='';tfAnswered=false;byId('tf-true').disabled=false;byId('tf-false').disabled=false;}function answerTf(v){if(tfAnswered)return;tfAnswered=true;const ok=v===tfItems[tfIndex%tfItems.length][1];if(ok)tfScore++;byId('tf-score').textContent=tfScore;byId('tf-feedback').textContent=ok?'Bonne réponse !':'Ce n’est pas la bonne réponse. Réessayez à la prochaine question.';byId('tf-true').disabled=true;byId('tf-false').disabled=true;}byId('tf-true')?.addEventListener('click',()=>answerTf(true));byId('tf-false')?.addEventListener('click',()=>answerTf(false));byId('tf-next')?.addEventListener('click',()=>{tfIndex++;showTf();});showTf();
+/* Jeu de mémoire (mélange Fisher-Yates, plus fiable que sort aléatoire) */
+const symbols=['✝️','📖','🕊️','⭐','🙏','🌿','🐟','👑'];let memFirst=null,memLock=false,memFound=0,memMoves=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setupMemory(){const deck=shuffle([...symbols,...symbols]),grid=byId('memory-grid');if(!grid)return;grid.innerHTML='';memFirst=null;memLock=false;memFound=0;memMoves=0;byId('memory-status').textContent='Paires trouvées : 0/8 · Coups : 0';deck.forEach((symbol,i)=>{const b=document.createElement('button');b.type='button';b.className='memory-card';b.textContent='?';b.setAttribute('aria-label','Carte '+(i+1));b.addEventListener('click',()=>{if(memLock||b.classList.contains('done')||b===memFirst)return;b.textContent=symbol;b.classList.add('open');if(!memFirst){memFirst=b;return;}memMoves++;if(memFirst.textContent===b.textContent){memFirst.classList.remove('open');b.classList.remove('open');memFirst.classList.add('done');b.classList.add('done');memFirst=null;memFound++;byId('memory-status').textContent='Paires trouvées : '+memFound+'/8 · Coups : '+memMoves;if(memFound===8)byId('memory-status').textContent='Bravo ! Toutes les paires trouvées en '+memMoves+' coups.';}else{memLock=true;const first=memFirst;memFirst=null;byId('memory-status').textContent='Paires trouvées : '+memFound+'/8 · Coups : '+memMoves;setTimeout(()=>{first.textContent='?';b.textContent='?';first.classList.remove('open');b.classList.remove('open');memLock=false;},750);}});grid.append(b);});}
+byId('memory-reset')?.addEventListener('click',setupMemory);setupMemory();
+</script>
 </body>
 </html>
-
-</section>
