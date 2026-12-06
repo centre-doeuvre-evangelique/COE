@@ -770,9 +770,13 @@ function applyThemeAndBrand(){
   var logoUrl=optImg(th.logoUrl,120);
   var sym=esc(th.logoSymbol||'✝');
   var logoHtml=logoUrl?'<img src="'+esc(logoUrl)+'" alt="Logo" width="40" height="40" decoding="async">':sym;
-  $$('.logo-box').forEach(function(box){
-    if(box.dataset.h!==logoHtml){box.innerHTML=logoHtml;box.dataset.h=logoHtml}
-  });
+  var logoBoxes = (typeof $$ === 'function' ? $$('.logo-box') : document.querySelectorAll('.logo-box')) || [];
+Array.from(logoBoxes).forEach(function(box){
+  if(box.dataset.h!==logoHtml){
+    box.innerHTML=logoHtml;
+    box.dataset.h=logoHtml;
+  }
+});
 
   var aboutImg=$('#about-img');
   var aboutUrl=optImg(th.aboutImageUrl,900)||DEF.theme.aboutImageUrl;
