@@ -738,8 +738,10 @@ var COE=window.COE={
     applyAll();
   }
 };
-initPrayer();applyAll();$('#admin-link').style.display='';
-})();
+initPrayer();applyAll();finishInitialRender();$('#admin-link').style.display='';
+function finishInitialRender() {
+  document.documentElement.classList.remove('coe-hydrating');
+}})();
 </script>
 
 <script type="module">
