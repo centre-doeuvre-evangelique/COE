@@ -1,470 +1,1141 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Administration — Centre Œuvre Évangélique</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen p-4 md:p-8">
-  <div class="max-w-3xl mx-auto space-y-6">
-    <header class="border-b border-slate-800 pb-4">
-      <h1 class="text-2xl font-bold text-amber-400">Panneau d'administration — COE</h1>
-      <p class="text-sm text-slate-400 mt-1">
-        Modifie les informations du site puis clique sur Enregistrer pour envoyer vers Firestore.
-      </p>
-    </header>
-
-    <section id="login-box" class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
-      <h2 class="text-lg font-semibold">Connexion administrateur</h2>
-      <div class="space-y-3">
-        <input id="email" type="email" placeholder="Adresse e-mail admin"
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
-        <input id="password" type="password" placeholder="Mot de passe"
-          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
-        <button id="btn-login" type="button"
-          class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition">
-          Se connecter
-        </button>
-      </div>
-      <p id="auth-status" class="text-sm text-slate-400"></p>
-    </section>
-
-    <section id="editor-box" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold text-amber-300">Contenu du site</h2>
-        <button id="btn-logout" type="button"
-          class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-300">
-          Déconnexion
-        </button>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <label class="block text-sm text-slate-300 mb-1">Titre principal / Accroche</label>
-          <input id="site-hero-title" type="text"
-            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
-        </div>
-
-        <div>
-          <label class="block text-sm text-slate-300 mb-1">Message ou annonce importante</label>
-          <textarea id="site-announcement" rows="3"
-            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-sm text-slate-300 mb-1">Horaires des cultes / programmes</label>
-          <textarea id="site-schedule" rows="3"
-            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-sm text-slate-300 mb-1">Numéros / Infos dons & contact</label>
-          <textarea id="site-donations" rows="3"
-            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
-        </div>
-      </div>
-      <div class="space-y-6 pt-4 border-t border-slate-800">
-        <!-- Hero & Pasteur -->
-        <div class="space-y-4">
-          <h2 class="text-lg font-semibold text-amber-400">Hero & Pasteur</h2>
-
-          <div>
-            <label for="admin-hero-subtitle" class="block text-sm text-slate-300 mb-1">Sous-titre du Hero</label>
-            <input id="admin-hero-subtitle" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-          </div>
-
-          <div>
-            <label for="admin-pastor-name" class="block text-sm text-slate-300 mb-1">Nom du pasteur</label>
-            <input id="admin-pastor-name" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-          </div>
-
-          <div>
-            <label for="admin-pastor-quote" class="block text-sm text-slate-300 mb-1">Citation du pasteur</label>
-            <textarea id="admin-pastor-quote" rows="2" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100"></textarea>
-          </div>
-
-          <div>
-            <label for="admin-pastor-photo-file" class="block text-sm text-slate-300 mb-1">Photo du pasteur (Cloudinary)</label>
-            <input id="admin-pastor-photo-file" type="file" accept="image/*" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-300 file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-amber-500 file:text-slate-950 file:font-semibold" />
-          </div>
-        </div>
-
-        <!-- Dons -->
-        <div class="space-y-4 pt-4 border-t border-slate-800">
-          <h2 class="text-lg font-semibold text-amber-400">Moyens de don</h2>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="admin-don-wave" class="block text-sm text-slate-300 mb-1">Wave</label>
-              <input id="admin-don-wave" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-            </div>
-
-            <div>
-              <label for="admin-don-om" class="block text-sm text-slate-300 mb-1">Orange Money</label>
-              <input id="admin-don-om" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-            </div>
-
-            <div>
-              <label for="admin-don-moov" class="block text-sm text-slate-300 mb-1">Moov Money</label>
-              <input id="admin-don-moov" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-            </div>
-
-            <div>
-              <label for="admin-don-iban" class="block text-sm text-slate-300 mb-1">IBAN</label>
-              <input id="admin-don-iban" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Contact -->
-        <div class="space-y-4 pt-4 border-t border-slate-800">
-          <h2 class="text-lg font-semibold text-amber-400">Coordonnées & Contact</h2>
-
-          <div>
-            <label for="admin-contact-address" class="block text-sm text-slate-300 mb-1">Adresse</label>
-            <input id="admin-contact-address" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="admin-contact-phone" class="block text-sm text-slate-300 mb-1">Téléphone</label>
-              <input id="admin-contact-phone" type="text" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-            </div>
-
-            <div>
-              <label for="admin-contact-email" class="block text-sm text-slate-300 mb-1">E-mail</label>
-              <input id="admin-contact-email" type="email" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-slate-100" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 pt-2">
-        <button id="btn-save" type="button"
-          class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-5 py-2 rounded-lg text-sm transition">
-          Enregistrer les modifications
-        </button>
-        <span id="save-status" class="text-sm text-slate-400"></span>
-      </div>
-    </section>
-  </div>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
-    authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
-    projectId: "centre-oeuvre-evangelique",
-    storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
-    messagingSenderId: "364452640963",
-    appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
-    measurementId: "G-J6SJYD4BYV"
-  };
-
-  const CLOUDINARY_CLOUD_NAME = "wmgnstoi";
-  const CLOUDINARY_UPLOAD_PRESET = "coe_uploads";
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const siteDocRef = doc(db, "coe_site", "main_content");
-
-  const loginBox = document.getElementById("login-box");
-  const editorBox = document.getElementById("editor-box");
-  const authStatus = document.getElementById("auth-status");
-  const saveStatus = document.getElementById("save-status");
-
-  // Champs existants + nouveaux champs alignés sur index.html
-  const fields = {
-    heroTitle: document.getElementById("site-hero-title"),
-    heroSubtitle: document.getElementById("admin-hero-subtitle"),
-    announcement: document.getElementById("site-announcement"),
-    schedule: document.getElementById("site-schedule"),
-    donations: document.getElementById("site-donations"),
-    pastorName: document.getElementById("admin-pastor-name"),
-    pastorQuote: document.getElementById("admin-pastor-quote"),
-    donWave: document.getElementById("admin-don-wave"),
-    donOm: document.getElementById("admin-don-om"),
-    donMoov: document.getElementById("admin-don-moov"),
-    donIban: document.getElementById("admin-don-iban"),
-    contactAddress: document.getElementById("admin-contact-address"),
-    contactPhone: document.getElementById("admin-contact-phone"),
-    contactEmail: document.getElementById("admin-contact-email")
-  };
-
-  const pastorPhotoFileInput = document.getElementById("admin-pastor-photo-file");
-  let currentPastorPhotoUrl = "";
-
-  async function uploadToCloudinary(file) {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-      method: "POST",
-      body: formData
-    });
-
-    if (!res.ok) {
-      throw new Error("Échec de l'envoi de l'image vers Cloudinary");
-    }
-
-    const data = await res.json();
-    return data.secure_url;
-  }
-
-  async function loadContent() {
-    saveStatus.textContent = "Chargement...";
-    const snap = await getDoc(siteDocRef);
-    if (snap.exists()) {
-      const data = snap.data();
-      Object.entries(fields).forEach(([key, input]) => {
-        if (input && data[key] !== undefined) {
-          input.value = data[key] || "";
-        }
-      });
-      currentPastorPhotoUrl = data.pastorPhotoUrl || "";
-    }
-    saveStatus.textContent = "";
-  }
-
-  document.getElementById("btn-login").addEventListener("click", async () => {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    authStatus.textContent = "Connexion en cours...";
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      authStatus.textContent = "";
-    } catch (err) {
-      authStatus.textContent = "Erreur de connexion : " + err.message;
-    }
-  });
-
-  document.getElementById("btn-logout").addEventListener("click", async () => {
-    await signOut(auth);
-  });
-
-  document.getElementById("btn-save").addEventListener("click", async () => {
-    saveStatus.textContent = "Enregistrement...";
-    try {
-      let photoUrl = currentPastorPhotoUrl;
-      const file = pastorPhotoFileInput?.files?.[0];
-      if (file) {
-        saveStatus.textContent = "Envoi de la photo sur Cloudinary...";
-        photoUrl = await uploadToCloudinary(file);
-        currentPastorPhotoUrl = photoUrl;
-      }
-
-      saveStatus.textContent = "Enregistrement dans Firestore...";
-      const payload = {
-        updatedAt: new Date().toISOString()
-      };
-
-      Object.entries(fields).forEach(([key, input]) => {
-        if (input) {
-          payload[key] = input.value;
-        }
-      });
-
-      if (photoUrl) {
-        payload.pastorPhotoUrl = photoUrl;
-      }
-
-      await setDoc(siteDocRef, payload, { merge: true });
-      if (pastorPhotoFileInput) pastorPhotoFileInput.value = "";
-      saveStatus.textContent = "Modifications enregistrées avec succès !";
-    } catch (err) {
-      saveStatus.textContent = "Erreur : " + err.message;
-    }
-  });
-
-  onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      loginBox.classList.add("hidden");
-      editorBox.classList.remove("hidden");
-      await loadContent();
-    } else {
-      editorBox.classList.add("hidden");
-      loginBox.classList.remove("hidden");
-    }
-  });
+ <meta name="google-site-verification" content="HdtRJUWPQmLJXM_ggU3NiLuY8okvzo9Ti0Lc86PuZQ8" />
+<meta charset="UTF-8">
+ <script>
+  document.documentElement.classList.add('coe-hydrating');
+  window.__coeHydrateTimer = setTimeout(function () {
+    document.documentElement.classList.remove('coe-hydrating');
+    window.__coeHydrateForced = true;
+  }, 8000);
 </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
+<meta name="description" content="Centre Œuvre Évangélique, église évangélique à Abidjan : horaires des cultes, prédications, événements, prière et communauté. Planifiez votre visite.">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centre Œuvre Évangélique — Abidjan">
+<meta property="og:description" content="Une famille ancrée dans la foi, l'amour et la grâce. Rejoignez-nous.">
+<style>
+ html.coe-hydrating body { opacity: 0; }
+ body { transition: opacity 0.35s ease; }
+ #coe-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b1120;color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .3s ease}
+ #coe-loader.hide{opacity:0;pointer-events:none}
+ #coe-loader .spin{width:52px;height:52px;border-radius:50%;border:4px solid rgba(234,179,8,.2);border-top-color:#eab308;animation:coe-spin .9s linear infinite}
+ #coe-loader .lbl{font-size:14px;letter-spacing:.08em;color:#cbd5e1}
+ #coe-loader .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+ #coe-loader .brand .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+ #coe-loader .brand b{font-size:18px}
+ #coe-loader .brand small{display:block;font-size:10px;letter-spacing:.18em;color:#eab308;font-weight:700}
+ @keyframes coe-spin{to{transform:rotate(360deg)}}
+ html.coe-hydrating #coe-loader{display:flex}
+ html:not(.coe-hydrating) #coe-loader{display:none}
+ :root{--night:#0b1120;--night2:#111827;--card:#1e293b;--cream:#fdfbf7;--soft:#f8fafc;--ink:#0f172a;--muted:#475569;--gold:#eab308;--line:#e2e8f0;--hh:68px}
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 8px)}
+ body{margin:0;background:var(--night);color:#f8fafc;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+ a{color:inherit;text-decoration:none}img{max-width:100%}
+ h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.15}
+ :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+ .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#0f172a;padding:8px 14px;border-radius:8px;z-index:2000;font-weight:700}.skip:focus{left:8px}
+ .wrap{max-width:1160px;margin:0 auto}
+ .hd{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+ .hd.sc{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+ .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+ .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,var(--gold));color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden}
+ .logo img{width:100%;height:100%;object-fit:cover}
+ .bt{display:flex;flex-direction:column;line-height:1.1}.bt b{font-size:17px}.bt small{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+ .nav{display:flex;align-items:center;gap:2px}
+ .nav a{padding:8px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#cbd5e1;white-space:nowrap;transition:background .18s}
+ .nav a:hover,.nav a.on{background:rgba(234,179,8,.18);color:#fde68a}
+ .burger{display:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;font-size:20px;padding:6px 12px;cursor:pointer}
+ @media (max-width:1279px){
+  .burger{display:block}.hd .cta{display:none}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#0f172a;padding:12px 20px 18px;border-bottom:1px solid #334155;max-height:calc(100vh - var(--hh));overflow:auto}
+  .nav.open{display:flex}.nav a{padding:12px 14px;font-size:15px;border-radius:12px}
+  .hd{justify-content:space-between}
+ }
+ .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:700 14px/1.2 inherit;border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .15s}
+ .btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+ .b-gold{background:var(--gold);color:#0f172a}.b-ghost{background:rgba(255,255,255,.08);color:#f8fafc;border-color:rgba(255,255,255,.22)}
+ .b-dark{background:#0f172a;color:#fff}.sm{font-size:12.5px;padding:8px 14px}
+ .sec{padding:84px 24px}
+ .dark{background:var(--night);color:#f8fafc}.dark2{background:var(--night2);color:#f8fafc;border-top:1px solid rgba(255,255,255,.07)}
+ .light{background:var(--cream);color:var(--ink);border-top:1px solid var(--line)}.soft{background:var(--soft);color:var(--ink);border-top:1px solid var(--line)}
+ .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+ .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d97706;margin-bottom:8px}
+ .dark .eyebrow,.dark2 .eyebrow,.card.d .eyebrow{color:var(--gold)}
+ h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+ .lead{margin-top:12px;max-width:580px;opacity:.82}
+ .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+ .two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+ .card{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 25px rgba(15,23,42,.05)}
+ .card.d{background:var(--card);color:#f8fafc;border-color:#334155;box-shadow:none}
+ .muted{color:var(--muted)}.card.d .muted,.dark .muted,.dark2 .muted{color:#cbd5e1}
+ .tg{color:var(--gold)}.ico{font-size:28px}.big{font-size:20px;font-weight:700}.empty{opacity:.7;padding:18px 0}
+ .avatar,.thumb{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#1e293b}.avatar{width:96px;height:96px;border-radius:16px}
+ .thumb.ph{display:flex;align-items:center;justify-content:center;font-size:34px}
+ .row{display:flex;justify-content:space-between;gap:10px;font-size:17px}
+ .evh{display:flex;justify-content:space-between;align-items:center}
+ .date{background:#0f172a;color:#fff;border-radius:12px;padding:8px 14px;text-align:center;line-height:1.1}.date small{display:block;font-size:10px;font-weight:700;color:#fbbf24}
+ .badge{background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+ .meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#334155;margin-top:auto}
+ blockquote{margin:0}
+ .hero{min-height:78vh;padding:72px 24px;display:flex;align-items:center;background:radial-gradient(circle at top right,rgba(234,179,8,.16),transparent 45%),linear-gradient(180deg,#0f172a,#1e293b);background-size:cover;background-position:center}
+ .pill{display:inline-flex;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#e2e8f0;font-size:13px;margin-bottom:22px}
+ .hero h1{font-size:clamp(2.2rem,5.4vw,4rem);max-width:800px;margin-bottom:18px}.hero em{color:#fbbf24}
+ .hero .sub{font-size:18px;color:#cbd5e1;max-width:660px;margin-bottom:28px}
+ .acts{display:flex;gap:10px;flex-wrap:wrap}
+ .verse{margin-top:32px;font-style:italic;color:#94a3b8;max-width:620px;font-size:15px}.verse b{color:#fbbf24;font-style:normal}
+ label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+ input,select,textarea{font:inherit;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px 12px;width:100%}
+ .f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:520px){.f2{grid-template-columns:1fr}}
+ .note{font-size:12.5px;opacity:.75}
+ .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar select{width:auto}.bar input{flex:1;min-width:200px}
+ .quote-out{background:#0b1120;border-left:4px solid var(--gold);border-radius:12px;padding:18px;color:#e2e8f0;font-size:16px}
+ #b-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;max-height:400px;overflow:auto}
+ .pv{background:#0b1120;border:1px solid #334155;border-radius:12px;padding:14px;font-size:13.5px;color:#cbd5e1}.pv b{color:#fbbf24}.pv small{color:#38bdf8;font-weight:700;float:right}
+ .player{background:#071326;color:#f8fafc;border-radius:20px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+ .player button.pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#0f172a;font-size:18px;font-weight:800;cursor:pointer}
+ .player input[type=range]{padding:0;accent-color:var(--gold)}
+ .opt{text-align:left;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font:600 14px inherit;cursor:pointer}
+ .opt:disabled{opacity:.35}.opt.ok{background:#dcfce7;border-color:#16a34a}.opt.ko{background:#fee2e2;border-color:#dc2626}
+ .chip{padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px}
+ .bo{border:0;border-radius:8px;padding:6px 10px;font:700 12px inherit;cursor:pointer}
+ .foot{background:#070d19;color:#cbd5e1;padding:56px 24px 28px;border-top:1px solid rgba(255,255,255,.08)}
+ .foot strong{color:#f8fafc;display:block}.foot .grid{margin-bottom:28px}
+ .socials{display:flex;gap:14px;flex-wrap:wrap}.socials a{border:1px solid #334155;border-radius:999px;padding:6px 14px;font-size:13px}
+ .tiny{font-size:12.5px;color:#64748b}
+ .totop{position:fixed;left:16px;bottom:16px;z-index:90;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0f172a;display:flex;align-items:center;justify-content:center;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}.totop.show{opacity:1;pointer-events:auto}
+ #team-wrap{margin-top:44px}#team-wrap.none{display:none}
+ body.editing #team-wrap.none{display:block}
+ .ed{display:none;position:absolute;top:10px;right:10px;gap:6px;z-index:5}
+ .ed button,.edbar button,.mrow button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:700}
+ .edbar{display:none;gap:8px;flex-wrap:wrap}
+ body.editing .ed,body.editing .edbar{display:flex}
+ body.editing [data-k]{outline:2px dashed rgba(245,158,11,.75);outline-offset:3px;cursor:text}
+ body.editing [data-img]{outline:3px dashed #10b981;cursor:pointer}
+ #coebar{position:fixed;bottom:16px;right:16px;z-index:900;display:none;gap:7px;align-items:center;flex-wrap:wrap;max-width:96vw;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-size:12.5px;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+ #coebar button{border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+ #coebar .eo{display:none}body.editing #coebar .eo{display:inline-flex}
+ #coebar label{flex-direction:row;align-items:center;gap:4px;background:#1e293b;padding:4px 8px;border-radius:8px}
+ #coebar input[type=color]{width:22px;height:22px;padding:0;border:0;background:none}
+ #coemodal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.82);padding:16px}
+ .mbox{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+ .mh{display:flex;justify-content:space-between;align-items:center;color:#fbbf24}.mf{display:flex;justify-content:flex-end;gap:8px}
+ #mb{display:flex;flex-direction:column;gap:10px}#ms{font-size:12.5px;color:#38bdf8;min-height:16px}
+ .b1,.b2{border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}.b1{background:#10b981;color:#0f172a}.b2{background:#334155;color:#fff}
+ .mrow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#1e293b;padding:8px 12px;border-radius:10px;font-size:13px}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;border:1px solid #334155;padding:10px 18px;border-radius:999px;z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}#toast.show{opacity:1}
+ /* Galerie médias */
+ .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+ .gallery-item{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1e293b;cursor:pointer;transition:transform .2s}
+ .gallery-item:hover{transform:scale(1.03)}
+ .gallery-item img,.gallery-item video{width:100%;height:100%;object-fit:cover}
+ .gallery-item .play-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);color:#fff;font-size:48px}
+ .gallery-item .del-btn{position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;border:0;border-radius:50%;width:28px;height:28px;font-weight:800;cursor:pointer;display:none}
+ body.editing .gallery-item .del-btn{display:block}
+ /* Musique */
+ .music-list{display:flex;flex-direction:column;gap:12px}
+ .music-item{display:flex;align-items:center;gap:14px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;cursor:pointer;transition:background .2s;position:relative}
+ .music-item:hover{background:#1e293b}
+ .music-item.playing{background:rgba(234,179,8,.1);border-color:var(--gold)}
+ .music-item .cover{width:56px;height:56px;border-radius:8px;background:#1e293b;object-fit:cover;flex-shrink:0}
+ .music-item .info{flex:1;min-width:0}
+ .music-item .title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .music-item .artist{font-size:13px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .music-item .play-btn{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#0f172a;border:0;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0}
+ .music-item .del-btn{position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;border:0;border-radius:50%;width:24px;height:24px;font-weight:800;cursor:pointer;display:none;font-size:12px}
+ body.editing .music-item .del-btn{display:block}
+ .music-player{background:#071326;border:1px solid #334155;border-radius:16px;padding:18px;margin-bottom:20px;display:none}
+ .music-player.active{display:block}
+ .music-player .np{font-size:16px;font-weight:700;margin-bottom:4px}
+ .music-player .art{font-size:13px;color:#94a3b8;margin-bottom:12px}
+ .music-player .controls{display:flex;align-items:center;gap:12px}
+ .music-player .controls button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#0f172a;font-size:16px;font-weight:800;cursor:pointer}
+ .music-player input[type=range]{flex:1;padding:0;accent-color:var(--gold)}
+ .music-player .time{font-size:12px;color:#94a3b8;min-width:40px}
+ /* Bible complète */
+ .bible-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+ .bible-book{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+ .bible-book:hover{background:#1e293b;border-color:var(--gold);transform:translateY(-2px)}
+ .bible-book .name{font-weight:700;font-size:13px}
+ .bible-book .chapters{font-size:11px;color:#94a3b8;margin-top:4px}
+ .bible-book.at{border-left:3px solid #38bdf8}
+ .bible-book.nt{border-left:3px solid #fbbf24}
+ .chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px;margin-top:16px}
+ .chapter-btn{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:10px 4px;text-align:center;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s}
+ .chapter-btn:hover{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+ /* Modal média */
+ #media-modal{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:20px}
+ #media-modal.active{display:flex}
+ #media-modal .mm-content{max-width:90vw;max-height:90vh;position:relative}
+ #media-modal img,#media-modal video{max-width:90vw;max-height:85vh;border-radius:12px;display:block}
+ #media-modal .mm-close{position:fixed;top:20px;right:20px;background:#fff;color:#0f172a;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;font-weight:800;cursor:pointer;z-index:1002}
+ /* Tabs testament */
+ .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+ .tab{padding:8px 16px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;font-weight:700;font-size:13px;cursor:pointer}
+ .tab.active{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+</style>
+</head>
+<body>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
-    authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
-    projectId: "centre-oeuvre-evangelique",
-    storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
-    messagingSenderId: "364452640963",
-    appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
-    measurementId: "G-J6SJYD4BYV"
-  };
+<div id="coe-loader" aria-live="polite" aria-label="Chargement du site">
+  <div class="brand"><span class="logo">✝</span><span><b>Centre Œuvre</b><small>ÉVANGÉLIQUE</small></span></div>
+  <div class="spin" aria-hidden="true"></div>
+  <div class="lbl" id="coe-loader-lbl">Chargement…</div>
+</div>
 
-  const CLOUDINARY_CLOUD_NAME = "wmgnstoi";
-  const CLOUDINARY_UPLOAD_PRESET = "coe_uploads";
+<a class="skip" href="#main">Aller au contenu</a>
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const siteDocRef = doc(db, "coe_site", "main_content");
+<header class="hd" id="top">
+  <a class="brand" href="#accueil" aria-label="Accueil">
+    <span class="logo" id="logo" data-img="logo">✝</span>
+    <span class="bt"><b data-k="brand.name">Centre Œuvre</b><small data-k="brand.sub">ÉVANGÉLIQUE</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#visite">Cultes & visite</a>
+    <a href="#predications">Prédications</a>
+    <a href="#evenements">Événements</a>
+    <a href="#priere">Prière</a>
+    <a href="#bible">Bible</a>
+    <a href="#medias">Médias</a>
+    <a href="#musique">Musique</a>
+    <a href="#jeux">Jeux</a>
+    <a href="#dons">Dons</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn b-gold cta" href="#visite">Planifier une visite →</a>
+  <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</header>
 
-  // Liste des id de texte modifiables sur index.html
-  const editableTextIds = [
-    "site-hero-title",
-    "site-announcement",
-    "site-schedule",
-    "site-donations",
-    "site-hero-subtitle",
-    "site-pastor-name",
-    "site-pastor-quote",
-    "site-don-wave",
-    "site-don-om",
-    "site-don-moov",
-    "site-don-iban",
-    "site-contact-address",
-    "site-contact-phone",
-    "site-contact-email"
-  ];
+<main id="main">
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <p class="pill"><span>●</span><span>Bienvenue dans la maison de Dieu — Vous êtes chez vous</span></p>
+    <h1><span>Une famille ancrée dans la</span> <em>Foi</em><span>, l'Amour et la Grâce.</span></h1>
+    <p class="sub">Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole de Dieu transforme les cœurs et restaure les familles.</p>
+    <div class="acts">
+      <a class="btn b-gold" href="#visite">📅 Planifier ma visite</a>
+      <a class="btn b-ghost" href="#predications">🎧 Écouter les prédications</a>
+      <a class="btn b-ghost" href="#musique">🎵 Musique chrétienne</a>
+      <a class="btn b-ghost" href="#dons">💛 Offrandes & dîmes</a>
+    </div>
+    <p class="verse">« Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle. » <b>Jean 3:16</b></p>
+  </div>
+</section>
 
-  // Id de la photo du pasteur sur index.html (adapte si ton <img> a un autre id)
-  const pastorPhotoEl = document.getElementById("site-pastor-photo") || document.querySelector("img[data-editable='pastor-photo']");
+<section class="sec light" id="apropos">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">À propos</p>
+      <h2>Une église à votre écoute</h2>
+      <p class="lead">Une famille spirituelle chaleureuse, fondée sur la Parole de Dieu et tournée vers le service.</p>
+    </div><div class="edbar"><button type="button" data-add="values">+ Valeur</button><button type="button" data-add="pastors">+ Pasteur</button></div></div>
+    <div class="two">
+      <article class="card">
+        <img id="pastor-img" data-img="pastor" class="avatar" style="width:110px;height:110px;border-radius:18px" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Portrait du pasteur principal" loading="lazy">
+        <p class="eyebrow">Mot de bienvenue</p>
+        <h3 data-k="about.name">Pasteur Samuel Konan</h3>
+        <p class="muted" data-k="about.role">Pasteur principal & fondateur</p>
+        <blockquote><p data-k="about.quote" style="font-style:italic">« Bien-aimé(e), quelle que soit l'étape de votre parcours spirituel, sachez que Dieu vous aime d'un amour éternel. Notre désir le plus profond est que vous puissiez expérimenter Sa présence vivante. »</p></blockquote>
+        <p class="muted">Au Centre Œuvre Évangélique, vous trouverez des bras ouverts, une écoute bienveillante et un enseignement biblique fidèle pour grandir chaque jour.</p>
+      </article>
+      <div class="grid" id="l-values"></div>
+    </div>
+    <div id="team-wrap" class="none"><h3 style="margin-bottom:16px;font-size:24px">Équipe pastorale</h3><div class="grid" id="l-pastors"></div></div>
+  </div>
+</section>
 
-  let isEditing = false;
-  let currentPastorPhotoUrl = pastorPhotoEl?.src || "";
+<section class="sec dark2" id="visite">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Cultes & visite</p>
+      <h2>Planifiez votre visite</h2>
+      <p class="lead">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
+    </div><div class="edbar"><button type="button" data-add="schedule">+ Culte</button></div></div>
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:16px;font-size:22px">Horaires des cultes</h3>
+        <div style="display:grid;gap:14px" id="l-schedule"></div>
+      </div>
+      <form class="card d" id="visit-form" novalidate>
+        <h3>Je prépare ma venue</h3>
+        <label><span>Nom complet</span><input id="v-name" autocomplete="name"></label>
+        <label><span>Téléphone</span><input id="v-phone" type="tel" autocomplete="tel"></label>
+        <div class="f2">
+          <label><span>Date souhaitée</span><input id="v-date" type="date"></label>
+          <label><span>Culte</span><select id="v-time"></select></label>
+        </div>
+        <label><span>Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
+        <label><span>Message (facultatif)</span><textarea id="v-msg" rows="3"></textarea></label>
+        <button type="submit" class="btn b-gold">💬 Envoyer ma demande par WhatsApp</button>
+        <p class="note">Votre demande est transmise directement à l'équipe d'accueil.</p>
+      </form>
+    </div>
+  </div>
+</section>
 
-  // Barre flottante visible uniquement si l'admin est connecté
-  const bar = document.createElement("div");
-  bar.style.cssText = "position:fixed;bottom:16px;right:16px;z-index:9999;display:none;gap:8px;align-items:center;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:12px;border:1px solid #334155;font-family:sans-serif;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.4)";
-  bar.innerHTML = `
-    <span id="live-edit-status" style="color:#fbbf24;"></span>
-    <button id="btn-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Mode édition</button>
-    <button id="btn-live-save" type="button" style="display:none;background:#10b981;color:#0f172a;font-weight:700;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Enregistrer</button>
-  `;
-  document.body.appendChild(bar);
+<section class="sec soft" id="predications">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Nourriture spirituelle</p>
+      <h2>Prédications & médias</h2>
+      <p class="lead">Écoutez ou réécoutez les derniers messages pour fortifier votre marche avec Dieu.</p>
+    </div><div class="edbar"><button type="button" data-add="sermons">+ Prédication</button></div></div>
+    <div class="player">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button type="button" class="pp" id="pp" aria-label="Lecture / pause">▶</button>
+        <div><div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#fbbf24">EN ÉCOUTE</div>
+        <div id="np-t" style="font-size:18px;font-weight:700">Aucune prédication sélectionnée</div><div id="np-s" style="font-size:13px;color:#cbd5e1"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;max-width:440px">
+        <span id="au-c" style="font-size:12px">00:00</span><input id="au-r" type="range" min="0" max="100" value="0" aria-label="Position"><span id="au-d" style="font-size:12px">00:00</span>
+      </div>
+    </div>
+    <div class="grid" id="l-sermons"></div>
+  </div>
+</section>
 
-  const fileInput = document.createElement("input");
-  fileInput.type = "file";
-  fileInput.accept = "image/*";
-  fileInput.style.display = "none";
-  document.body.appendChild(fileInput);
+<section class="sec light" id="evenements">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Agenda communautaire</p>
+      <h2>Événements à venir</h2>
+    </div><div class="edbar"><button type="button" data-add="events">+ Événement</button></div></div>
+    <div class="grid" id="l-events"></div>
+  </div>
+</section>
 
-  const btnToggleEdit = document.getElementById("btn-toggle-edit");
-  const btnLiveSave = document.getElementById("btn-live-save");
-  const liveStatus = document.getElementById("live-edit-status");
+<section class="sec dark" id="priere">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Espace prière</p>
+      <h2>Prière du jour</h2>
+      <p class="lead">Choisissez un thème et laissez une prière vous accompagner.</p>
+    </div><div class="edbar"><button type="button" data-add="prayers">+ Prière</button></div></div>
+    <div class="card d">
+      <div class="bar"><select id="p-theme" aria-label="Thème"></select>
+        <button type="button" class="btn b-gold" id="p-new">🙏 Nouvelle prière</button>
+        <button type="button" class="btn b-ghost" id="p-copy">📋 Copier</button></div>
+      <blockquote class="quote-out" id="p-out">Seigneur, affermis nos pas aujourd'hui, garde nos cœurs dans la paix et donne-nous la sagesse pour refléter Ton amour autour de nous. Amen.</blockquote>
+    </div>
+  </div>
+</section>
 
-  async function uploadToCloudinary(file) {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+<section class="sec dark2" id="bible">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow" style="color:#38bdf8">Espace Bible</p>
+      <h2>La Sainte Bible complète</h2>
+      <p class="lead">Explorez les 66 livres de la Bible : 39 de l'Ancien Testament et 27 du Nouveau Testament.</p>
+    </div></div>
+    <div class="card d">
+      <div class="tabs" id="b-tabs">
+        <button class="tab active" data-tab="all">Tous (66)</button>
+        <button class="tab" data-tab="at">Ancien Testament (39)</button>
+        <button class="tab" data-tab="nt">Nouveau Testament (27)</button>
+      </div>
+      <div class="bar" style="margin-bottom:16px">
+        <input id="b-q" type="search" placeholder="Rechercher un livre (Genèse, Psaumes, Matthieu…)" aria-label="Recherche">
+      </div>
+      <div id="b-books" class="bible-books"></div>
+      <div id="b-chapters-view" style="display:none;margin-top:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <h3 id="b-book-title" style="font-size:22px;color:#fbbf24"></h3>
+          <button type="button" class="btn b-ghost sm" id="b-back">← Retour aux livres</button>
+        </div>
+        <p class="muted" id="b-book-info" style="margin-bottom:12px"></p>
+        <div id="b-chapters" class="chapters-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-      method: "POST",
-      body: formData
-    });
-    if (!res.ok) throw new Error("Échec upload Cloudinary");
-    const data = await res.json();
-    return data.secure_url;
+<section class="sec soft" id="medias">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Galerie</p>
+      <h2>Photos & Vidéos</h2>
+      <p class="lead">Revivez les moments forts de notre communauté.</p>
+    </div><div class="edbar"><button type="button" id="add-media">+ Ajouter un média</button></div></div>
+    <div class="card">
+      <div id="l-medias" class="gallery"></div>
+      <p id="medias-empty" class="empty" style="text-align:center">Aucun média pour le moment. L'administrateur peut en ajouter via le mode édition.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="musique">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Louange & adoration</p>
+      <h2>Musique chrétienne</h2>
+      <p class="lead">Écoutez nos cantiques et chants de louange.</p>
+    </div><div class="edbar"><button type="button" id="add-music">+ Ajouter une musique</button></div></div>
+    <div class="card d">
+      <div class="music-player" id="music-player">
+        <div class="np" id="mu-np-t">Aucune musique sélectionnée</div>
+        <div class="art" id="mu-np-a"></div>
+        <div class="controls">
+          <button type="button" id="mu-pp" aria-label="Lecture / pause">▶</button>
+          <span class="time" id="mu-c">00:00</span>
+          <input id="mu-r" type="range" min="0" max="100" value="0" aria-label="Position">
+          <span class="time" id="mu-d">00:00</span>
+        </div>
+      </div>
+      <div id="l-music" class="music-list"></div>
+      <p id="music-empty" class="empty" style="text-align:center">Aucune musique pour le moment. L'administrateur peut en ajouter via le mode édition.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="jeux">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Espace jeux</p>
+      <h2>Quiz biblique & boosters</h2>
+      <p class="lead">Testez vos connaissances seul ou en défiant un autre joueur.</p>
+    </div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <span class="chip" style="background:#0f172a;color:#fbbf24">Score : <span id="q-score">0</span> pts</span>
+      <span class="chip" style="background:#fef3c7;color:#92400e">Série : <span id="q-streak">0</span></span>
+      <div class="edbar"><button type="button" data-add="quiz">+ Question</button></div>
+    </div></div>
+    <div class="two">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+          <span id="q-count" style="font-size:12px;font-weight:800;color:#64748b"></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="bo" id="bo-a" style="background:#e0e7ff;color:#1e1b4b">🎯 50/50 (<span id="n-a">2</span>)</button>
+            <button type="button" class="bo" id="bo-h" style="background:#fef3c7;color:#92400e">💡 Indice (<span id="n-h">2</span>)</button>
+            <button type="button" class="bo" id="bo-d" style="background:#dcfce7;color:#166534">⚡ x2 (<span id="n-d">2</span>)</button>
+          </div>
+        </div>
+        <h3 id="q-text" style="font-size:20px;line-height:1.4"></h3>
+        <div id="q-hint" style="display:none;background:#fef9c3;color:#713f12;padding:10px 12px;border-radius:10px;font-size:13px"></div>
+        <div id="q-opts" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div id="q-fb" style="font-size:13px;font-weight:700;min-height:18px"></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn b-gold sm" id="q-next">Question suivante →</button>
+          <button type="button" class="btn sm" id="q-reset" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1">Nouvelle partie</button>
+        </div>
+      </div>
+      <div class="card d">
+        <p class="eyebrow">Défi entre joueurs</p>
+        <h3>Tableau des scores</h3>
+        <p class="muted">Jouez à tour de rôle et enregistrez votre score dans le classement.</p>
+        <div class="bar"><input id="q-name" placeholder="Nom ou pseudo" aria-label="Pseudo"><button type="button" class="btn b-gold sm" id="q-save">Enregistrer</button></div>
+        <div id="q-board" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="dons">
+  <div class="wrap">
+    <div class="sh"><div>
+      <p class="eyebrow">Espace dons</p>
+      <h2>Offrandes, dîmes & soutien</h2>
+      <p class="lead">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
+    </div><div class="edbar"><button type="button" data-add="donations">+ Moyen de don</button></div></div>
+    <div class="grid" id="l-donations"></div>
+    <p class="note" style="margin-top:18px">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. » — 2 Corinthiens 9:7</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2 style="font-size:26px;margin-bottom:22px;color:#f8fafc">Nous contacter</h2>
+    <div class="grid">
+      <div><strong>Adresse</strong><p style="margin-top:6px">Abidjan, Côte d'Ivoire — Centre Œuvre Évangélique</p></div>
+      <div><strong>Téléphone</strong><a id="c-phone" href="tel:+2252700000000" style="display:inline-block;margin-top:6px">+225 27 00 00 00 00</a></div>
+      <div><strong>E-mail</strong><a id="c-mail" href="mailto:contact@centre-oeuvre-evangelique.org" style="display:inline-block;margin-top:6px">contact@centre-oeuvre-evangelique.org</a></div>
+      <div><strong>Suivez-nous</strong><div class="socials" id="socials" style="margin-top:8px"></div></div>
+    </div>
+    <p class="tiny" style="text-align:center;border-top:1px solid #1e293b;padding-top:20px">© Centre Œuvre Évangélique — « Allez, faites de toutes les nations des disciples. » (Matthieu 28:19) · <a href="#" id="admin-link">Administration</a></p>
+  </div>
+</footer>
+
+<a class="totop" id="totop" href="#accueil" aria-label="Retour en haut">↑</a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Modal média (photo/vidéo) -->
+<div id="media-modal">
+  <button class="mm-close" id="mm-close" aria-label="Fermer">✕</button>
+  <div class="mm-content" id="mm-content"></div>
+</div>
+
+<script>
+/* Navigation */
+(function(){
+  var hd=document.getElementById('top'),nav=document.getElementById('nav'),bg=document.getElementById('burger'),tt=document.getElementById('totop');
+  function hh(){document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
+  function sc(){hd.classList.toggle('sc',window.scrollY>8);tt.classList.toggle('show',window.scrollY>600)}
+  hh();sc();window.addEventListener('resize',hh);window.addEventListener('scroll',sc,{passive:true});
+  bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',String(o))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
   }
+})();
+</script>
 
-  function setEditMode(active) {
-    isEditing = active;
-    btnToggleEdit.textContent = active ? "Quitter l'édition" : "Mode édition";
-    btnLiveSave.style.display = active ? "inline-block" : "none";
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var safeUrl=function(u){return /^https?:\/\//i.test(u||'')?String(u).replace(/"/g,'%22'):''};
+var THEMES={foi:'Foi & Courage',famille:'Paix & Famille',louange:'Gratitude & Louange',esperance:'Espérance & Renouveau'};
 
-    editableTextIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.contentEditable = active ? "true" : "false";
-        el.style.outline = active ? "2px dashed #f59e0b" : "";
-        el.style.outlineOffset = active ? "3px" : "";
-        el.style.cursor = active ? "text" : "";
-      }
-    });
+/* ===== BIBLE COMPLÈTE : 66 livres ===== */
+var BIBLE_BOOKS = [
+  /* Ancien Testament (39 livres) */
+  {name:'Genèse',abbr:'Gn',chapters:50,testament:'at'},
+  {name:'Exode',abbr:'Ex',chapters:40,testament:'at'},
+  {name:'Lévitique',abbr:'Lv',chapters:27,testament:'at'},
+  {name:'Nombres',abbr:'Nb',chapters:36,testament:'at'},
+  {name:'Deutéronome',abbr:'Dt',chapters:34,testament:'at'},
+  {name:'Josué',abbr:'Jos',chapters:24,testament:'at'},
+  {name:'Juges',abbr:'Jug',chapters:21,testament:'at'},
+  {name:'Ruth',abbr:'Ru',chapters:4,testament:'at'},
+  {name:'1 Samuel',abbr:'1S',chapters:31,testament:'at'},
+  {name:'2 Samuel',abbr:'2S',chapters:24,testament:'at'},
+  {name:'1 Rois',abbr:'1R',chapters:22,testament:'at'},
+  {name:'2 Rois',abbr:'2R',chapters:25,testament:'at'},
+  {name:'1 Chroniques',abbr:'1Ch',chapters:29,testament:'at'},
+  {name:'2 Chroniques',abbr:'2Ch',chapters:36,testament:'at'},
+  {name:'Esdras',abbr:'Esd',chapters:10,testament:'at'},
+  {name:'Néhémie',abbr:'Né',chapters:13,testament:'at'},
+  {name:'Esther',abbr:'Est',chapters:10,testament:'at'},
+  {name:'Job',abbr:'Jb',chapters:42,testament:'at'},
+  {name:'Psaumes',abbr:'Ps',chapters:150,testament:'at'},
+  {name:'Proverbes',abbr:'Pr',chapters:31,testament:'at'},
+  {name:'Ecclésiaste',abbr:'Ec',chapters:12,testament:'at'},
+  {name:'Cantique des cantiques',abbr:'Ct',chapters:8,testament:'at'},
+  {name:'Ésaïe',abbr:'És',chapters:66,testament:'at'},
+  {name:'Jérémie',abbr:'Jr',chapters:52,testament:'at'},
+  {name:'Lamentations',abbr:'Lm',chapters:5,testament:'at'},
+  {name:'Ézéchiel',abbr:'Éz',chapters:48,testament:'at'},
+  {name:'Daniel',abbr:'Dn',chapters:12,testament:'at'},
+  {name:'Osée',abbr:'Os',chapters:14,testament:'at'},
+  {name:'Joël',abbr:'Jl',chapters:3,testament:'at'},
+  {name:'Amos',abbr:'Am',chapters:9,testament:'at'},
+  {name:'Abdias',abbr:'Ab',chapters:1,testament:'at'},
+  {name:'Jonas',abbr:'Jon',chapters:4,testament:'at'},
+  {name:'Michée',abbr:'Mi',chapters:7,testament:'at'},
+  {name:'Nahum',abbr:'Na',chapters:3,testament:'at'},
+  {name:'Habacuc',abbr:'Hab',chapters:3,testament:'at'},
+  {name:'Sophonie',abbr:'So',chapters:3,testament:'at'},
+  {name:'Aggée',abbr:'Ag',chapters:2,testament:'at'},
+  {name:'Zacharie',abbr:'Za',chapters:14,testament:'at'},
+  {name:'Malachie',abbr:'Ml',chapters:4,testament:'at'},
+  /* Nouveau Testament (27 livres) */
+  {name:'Matthieu',abbr:'Mt',chapters:28,testament:'nt'},
+  {name:'Marc',abbr:'Mc',chapters:16,testament:'nt'},
+  {name:'Luc',abbr:'Lc',chapters:24,testament:'nt'},
+  {name:'Jean',abbr:'Jn',chapters:21,testament:'nt'},
+  {name:'Actes des apôtres',abbr:'Ac',chapters:28,testament:'nt'},
+  {name:'Romains',abbr:'Rm',chapters:16,testament:'nt'},
+  {name:'1 Corinthiens',abbr:'1Co',chapters:16,testament:'nt'},
+  {name:'2 Corinthiens',abbr:'2Co',chapters:13,testament:'nt'},
+  {name:'Galates',abbr:'Ga',chapters:6,testament:'nt'},
+  {name:'Éphésiens',abbr:'Éph',chapters:6,testament:'nt'},
+  {name:'Philippiens',abbr:'Ph',chapters:4,testament:'nt'},
+  {name:'Colossiens',abbr:'Col',chapters:4,testament:'nt'},
+  {name:'1 Thessaloniciens',abbr:'1Th',chapters:5,testament:'nt'},
+  {name:'2 Thessaloniciens',abbr:'2Th',chapters:3,testament:'nt'},
+  {name:'1 Timothée',abbr:'1Tm',chapters:6,testament:'nt'},
+  {name:'2 Timothée',abbr:'2Tm',chapters:4,testament:'nt'},
+  {name:'Tite',abbr:'Tt',chapters:3,testament:'nt'},
+  {name:'Philémon',abbr:'Phm',chapters:1,testament:'nt'},
+  {name:'Hébreux',abbr:'Hé',chapters:13,testament:'nt'},
+  {name:'Jacques',abbr:'Jc',chapters:5,testament:'nt'},
+  {name:'1 Pierre',abbr:'1P',chapters:5,testament:'nt'},
+  {name:'2 Pierre',abbr:'2P',chapters:3,testament:'nt'},
+  {name:'1 Jean',abbr:'1Jn',chapters:5,testament:'nt'},
+  {name:'2 Jean',abbr:'2Jn',chapters:1,testament:'nt'},
+  {name:'3 Jean',abbr:'3Jn',chapters:1,testament:'nt'},
+  {name:'Jude',abbr:'Jude',chapters:1,testament:'nt'},
+  {name:'Apocalypse',abbr:'Ap',chapters:22,testament:'nt'}
+];
 
-    if (pastorPhotoEl) {
-      pastorPhotoEl.style.outline = active ? "3px dashed #10b981" : "";
-      pastorPhotoEl.style.cursor = active ? "pointer" : "";
+var DEF={
+ texts:{},col:{},bg:{},img:{},
+ theme:{gold:'#eab308',night:'#0b1120',cream:'#fdfbf7'},
+ settings:{visitWhatsapp:'',facebook:'',youtube:'',instagram:''},
+ values:[
+  {icon:'📖',title:'Foi & Parole',text:"Nous fondons notre vie et nos enseignements sur l'autorité des Écritures pour éclairer notre chemin quotidien."},
+  {icon:'🤝',title:'Communauté fraternelle',text:"Une famille spirituelle chaleureuse où personne ne marche seul, unie par l'amour du Christ et l'accueil de chacun."},
+  {icon:'💛',title:'Service & compassion',text:"Nous servons notre quartier par des actions concrètes de solidarité, d'écoute et de partage."}],
+ schedule:[
+  {day:'Dimanche',time:'08h30 & 10h30',label:'Culte de célébration'},
+  {day:'Mercredi',time:'18h00',label:'Étude biblique et prière'},
+  {day:'Vendredi',time:'21h00',label:'Veillée de prière'}],
+ pastors:[],sermons:[],
+ events:[
+  {day:'14',month:'DÉC',badge:'Entrée libre',title:'Grande soirée de louange & grâce',description:"Une soirée spéciale d'adoration avec la chorale du Centre Œuvre Évangélique.",time:'18h00 - 21h00',place:'Grand Temple, Centre Œuvre Évangélique',imageUrl:''},
+  {day:'20',month:'DÉC',badge:'Action sociale',title:'Arbre de Noël & partage solidaire',description:"Un moment festif pour les enfants de l'église et du quartier.",time:'14h00 - 17h30',place:'Salle polyvalente COE',imageUrl:''},
+  {day:'31',month:'DÉC',badge:'Veillée spéciale',title:'Grande veillée de traversée 2027',description:"Entrons ensemble dans la nouvelle année dans la prière et l'adoration.",time:'21h00 - 01h00',place:'Grand Temple, Centre Œuvre Évangélique',imageUrl:''}],
+ donations:[
+  {name:'Wave',number:'+225 07 00 00 00 01',note:''},
+  {name:'Orange Money',number:'+225 07 00 00 00 02',note:''},
+  {name:'Moov Money',number:'+225 01 00 00 00 03',note:''}],
+ prayers:[
+  {theme:'foi',text:"Père céleste, ravive la flamme de ma foi aujourd'hui et aide-moi à avancer avec assurance. Amen."},
+  {theme:'famille',text:"Dieu de paix, bénis ma famille et mon foyer, apporte l'unité et la tendresse entre chacun de nous. Amen."},
+  {theme:'louange',text:"Mon Dieu, je Te dis merci pour le souffle de vie et pour Ta grâce renouvelée à chaque matin. Amen."},
+  {theme:'esperance',text:"Dieu d'espérance, dépose une lumière nouvelle dans mon esprit et ouvre des portes de bénédiction. Amen."}],
+ medias:[],
+ music:[],
+ quiz:[
+  {q:"Quel personnage biblique a construit une arche pour traverser le déluge ?",o1:'Noé',o2:'Moïse',o3:'David',o4:'Salomon',answer:1,hint:"Il a reçu des instructions précises sur les dimensions de l'arche."},
+  {q:"Dans quel livre trouve-t-on le Psaume 23 ?",o1:'Genèse',o2:'Psaumes',o3:'Exode',o4:'Actes',answer:2,hint:"C'est un recueil de chants et de prières poétiques."},
+  {q:"Qui a affronté Goliath avec une fronde et une pierre ?",o1:'Josué',o2:'Élie',o3:'David',o4:'Daniel',answer:3,hint:"Il deviendra plus tard roi d'Israël."},
+  {q:"Que demande Salomon à Dieu pour gouverner son peuple ?",o1:'La richesse',o2:'Un cœur intelligent pour discerner',o3:'Une longue vie',o4:'La victoire sur ses ennemis',answer:2,hint:"Il désirait pouvoir discerner le bien et le mal."},
+  {q:"Combien de jours Jésus est-il resté au tombeau avant sa résurrection ?",o1:'1',o2:'2',o3:'3',o4:'7',answer:3,hint:"Le troisième jour…"},
+  {q:"Qui a baptisé Jésus dans le Jourdain ?",o1:'Pierre',o2:'Jean-Baptiste',o3:'Paul',o4:'Jacques',answer:2,hint:"On l'appelle le précurseur."},
+  {q:"Quel est le premier livre de la Bible ?",o1:'Exode',o2:'Psaumes',o3:'Matthieu',o4:'Genèse',answer:4,hint:"Il raconte les commencements."},
+  {q:"Combien d'apôtres Jésus a-t-il choisis ?",o1:'7',o2:'10',o3:'12',o4:'40',answer:3,hint:"Autant que les tribus d'Israël."}]
+};
+var S=JSON.parse(JSON.stringify(DEF));
+
+var LISTS={
+ values:{n:'valeur',f:[['icon','Icône (emoji)'],['title','Titre'],['text','Texte','area']],t:{icon:'✨'}},
+ pastors:{n:'pasteur',f:[['name','Nom complet'],['role','Rôle / ministère'],['bio','Présentation','area'],['photoUrl','Photo','img']],t:{role:'Pasteur associé'}},
+ schedule:{n:'culte',f:[['day','Jour'],['time','Heure'],['label','Intitulé']],t:{}},
+ sermons:{n:'prédication',f:[['title','Titre'],['speaker','Orateur'],['category','Catégorie / série'],['audioUrl','Fichier audio','audio'],['imageUrl','Miniature','img']],t:{category:'Prédication'}},
+ events:{n:'événement',f:[['day','Jour'],['month','Mois'],['badge','Badge'],['title','Titre'],['description','Description','area'],['time','Horaire'],['place','Lieu'],['imageUrl','Affiche','img']],t:{day:'01',month:'DÉC',badge:'Événement',place:'Grand Temple'}},
+ donations:{n:'moyen de don',f:[['name','Nom (Wave, Orange Money…)'],['number','Numéro / coordonnées'],['note','Précision (facultatif)']],t:{}},
+ prayers:{n:'prière',f:[['theme','Thème','sel',THEMES],['text','Texte de la prière','area']],t:{theme:'foi'}},
+ quiz:{n:'question',f:[['q','Question','area'],['o1','Réponse 1'],['o2','Réponse 2'],['o3','Réponse 3'],['o4','Réponse 4'],['answer','Bonne réponse (1 à 4)','num'],['hint','Indice']],t:{answer:1}}
+};
+var LBL={values:function(x){return x.title},pastors:function(x){return x.name},schedule:function(x){return x.day+' '+x.time},sermons:function(x){return x.title},events:function(x){return x.title},donations:function(x){return x.name},prayers:function(x){return (x.text||'').slice(0,50)},quiz:function(x){return (x.q||'').slice(0,50)}};
+var EMPTY={sermons:'Les prédications seront bientôt disponibles.',events:'Aucun événement programmé pour le moment.',donations:'Les moyens de don seront bientôt disponibles.'};
+
+function W(l,i,h,c){return '<article class="card '+(c||'')+'">'+h+'<div class="ed"><button type="button" data-ed="'+l+':'+i+'" title="Modifier">✎</button><button type="button" data-del="'+l+':'+i+'" title="Supprimer">✕</button></div></article>'}
+function IMG(u,c,a){u=safeUrl(u);return u?'<img class="'+c+'" src="'+esc(u)+'" alt="'+esc(a)+'" loading="lazy">':''}
+var R={
+ values:function(v,i){return W('values',i,'<div class="ico">'+esc(v.icon)+'</div><h3>'+esc(v.title)+'</h3><p class="muted">'+esc(v.text)+'</p>')},
+ pastors:function(p,i){return W('pastors',i,IMG(p.photoUrl,'avatar',p.name)+'<span class="eyebrow">'+esc(p.role)+'</span><h3>'+esc(p.name)+'</h3><p class="muted">'+esc(p.bio)+'</p>')},
+ schedule:function(s,i){return W('schedule',i,'<div class="row"><b>'+esc(s.day)+'</b><span class="tg">'+esc(s.time)+'</span></div><p class="muted">'+esc(s.label)+'</p>','d')},
+ sermons:function(s,i){return W('sermons',i,(IMG(s.imageUrl,'thumb',s.title)||'<div class="thumb ph">🎧</div>')+'<span class="tg" style="font-size:11px;font-weight:700">'+esc(s.category)+'</span><h3 style="font-size:18px">'+esc(s.title)+'</h3><p class="muted">'+esc(s.speaker)+'</p><button type="button" class="btn b-gold sm" data-play="'+i+'">▶ Écouter</button>','d')},
+ events:function(e,i){return W('events',i,IMG(e.imageUrl,'thumb',e.title)+'<div class="evh"><div class="date"><b>'+esc(e.day)+'</b><small>'+esc(e.month)+'</small></div><span class="badge">'+esc(e.badge)+'</span></div><h3 style="font-size:21px">'+esc(e.title)+'</h3><p class="muted">'+esc(e.description)+'</p><div class="meta"><span>🕒 '+esc(e.time)+'</span><span>📍 '+esc(e.place)+'</span></div>')},
+ donations:function(d,i){return W('donations',i,'<b class="tg">'+esc(d.name)+'</b><p class="big">'+esc(d.number)+'</p>'+(d.note?'<p class="muted">'+esc(d.note)+'</p>':''),'d')}
+};
+function renderList(l){
+  var el=$('#l-'+l);if(!el||!R[l])return;
+  el.innerHTML=S[l].map(R[l]).join('')||(EMPTY[l]?'<p class="empty">'+EMPTY[l]+'</p>':'');
+  if(l==='pastors')$('#team-wrap').classList.toggle('none',!S.pastors.length);
+  if(l==='schedule'){var sel=$('#v-time'),cur=sel.value;sel.innerHTML=S.schedule.map(function(s){var t=s.day+' — '+s.time;return '<option>'+esc(t)+'</option>'}).join('')+'<option>Je ne sais pas encore</option>';if(cur)sel.value=cur}
+  if(l==='sermons')syncPlayer();
+}
+
+/* ===== Rendu médias (photos/vidéos) ===== */
+function renderMedias(){
+  var el=$('#l-medias'),empty=$('#medias-empty');
+  if(!S.medias||!S.medias.length){el.innerHTML='';empty.style.display='block';return}
+  empty.style.display='none';
+  el.innerHTML=S.medias.map(function(m,i){
+    var url=safeUrl(m.url);if(!url)return '';
+    if(m.type==='video'){
+      return '<div class="gallery-item" data-media="'+i+'"><video src="'+esc(url)+'" preload="metadata"></video><div class="play-icon">▶</div><button class="del-btn" data-del-media="'+i+'">✕</button></div>';
+    } else {
+      return '<div class="gallery-item" data-media="'+i+'"><img src="'+esc(url)+'" alt="'+esc(m.title||'')+'" loading="lazy"><button class="del-btn" data-del-media="'+i+'">✕</button></div>';
     }
+  }).join('');
+}
 
-    liveStatus.textContent = active ? "Clique sur un texte ou la photo" : "";
-  }
+/* ===== Rendu musique ===== */
+function renderMusic(){
+  var el=$('#l-music'),empty=$('#music-empty');
+  if(!S.music||!S.music.length){el.innerHTML='';empty.style.display='block';return}
+  empty.style.display='none';
+  el.innerHTML=S.music.map(function(m,i){
+    var cover=safeUrl(m.coverUrl);
+    return '<div class="music-item'+(muCurrent===i&&!muAudio.paused?' playing':'')+'" data-music="'+i+'">'+
+      (cover?'<img class="cover" src="'+esc(cover)+'" alt="">':'<div class="cover" style="display:flex;align-items:center;justify-content:center;font-size:24px">🎵</div>')+
+      '<div class="info"><div class="title">'+esc(m.title)+'</div><div class="artist">'+esc(m.artist||'')+'</div></div>'+
+      '<button class="play-btn" data-mu-play="'+i+'">'+(muCurrent===i&&!muAudio.paused?'❚❚':'▶')+'</button>'+
+      '<button class="del-btn" data-del-music="'+i+'">✕</button>'+
+    '</div>';
+  }).join('');
+}
 
-  if (pastorPhotoEl) {
-    pastorPhotoEl.addEventListener("click", () => {
-      if (isEditing) fileInput.click();
-    });
-  }
+function applyTheme(){var r=document.documentElement.style;r.setProperty('--gold',S.theme.gold);r.setProperty('--night',S.theme.night);r.setProperty('--cream',S.theme.cream)}
+function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k];el.style.color=S.col[k]||''})}
+function applyBg(){Object.keys(S.bg).forEach(function(id){var e=document.getElementById(id);if(e)e.style.background=S.bg[id]})}
+function applyImages(){
+  var p=safeUrl(S.img.pastor);if(p)$('#pastor-img').src=p;
+  var lg=safeUrl(S.img.logo);if(lg)$('#logo').innerHTML='<img src="'+esc(lg)+'" alt="Logo">';
+  var h=safeUrl(S.img.hero);$('#accueil').style.backgroundImage=h?'linear-gradient(rgba(11,17,32,.78),rgba(11,17,32,.9)),url("'+h+'")':'';
+}
+function renderSocials(){
+  $('#socials').innerHTML=[['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram']].map(function(m){var u=safeUrl(S.settings[m[0]]);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+m[1]+'</a>':''}).join('');
+}
 
-  fileInput.addEventListener("change", async () => {
-    const file = fileInput.files?.[0];
-    if (!file || !pastorPhotoEl) return;
-    liveStatus.textContent = "Envoi photo...";
-    try {
-      const url = await uploadToCloudinary(file);
-      currentPastorPhotoUrl = url;
-      pastorPhotoEl.src = url;
-      liveStatus.textContent = "Photo prête, clique Enregistrer";
-    } catch (err) {
-      liveStatus.textContent = err.message;
-    }
-    fileInput.value = "";
+/* ===== Prière ===== */
+function initPrayer(){
+  $('#p-theme').innerHTML=Object.keys(THEMES).map(function(k){return '<option value="'+k+'">'+THEMES[k]+'</option>'}).join('');
+}
+$('#p-new').addEventListener('click',function(){
+  var th=$('#p-theme').value,cur=$('#p-out').textContent.trim();
+  var l=S.prayers.filter(function(p){return p.theme===th&&p.text!==cur});
+  if(!l.length)l=S.prayers.filter(function(p){return p.theme===th});
+  if(l.length)$('#p-out').textContent=l[Math.floor(Math.random()*l.length)].text;
+});
+$('#p-copy').addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText($('#p-out').textContent.trim()).then(function(){toast('Prière copiée !')},function(){});
+});
+
+/* ===== BIBLE COMPLÈTE : rendu ===== */
+var bibleTab='all',bibleQuery='';
+function renderBibleBooks(){
+  var q=bibleQuery.toLowerCase();
+  var filtered=BIBLE_BOOKS.filter(function(b){
+    if(bibleTab==='at'&&b.testament!=='at')return false;
+    if(bibleTab==='nt'&&b.testament!=='nt')return false;
+    if(q&&b.name.toLowerCase().indexOf(q)<0&&b.abbr.toLowerCase().indexOf(q)<0)return false;
+    return true;
   });
-
-  btnToggleEdit.addEventListener("click", () => setEditMode(!isEditing));
-
-  btnLiveSave.addEventListener("click", async () => {
-    liveStatus.textContent = "Enregistrement...";
-    const payload = { updatedAt: new Date().toISOString() };
-
-    const keyMap = {
-      "site-hero-title": "heroTitle",
-      "site-announcement": "announcement",
-      "site-schedule": "schedule",
-      "site-donations": "donations",
-      "site-hero-subtitle": "heroSubtitle",
-      "site-pastor-name": "pastorName",
-      "site-pastor-quote": "pastorQuote",
-      "site-don-wave": "donWave",
-      "site-don-om": "donOm",
-      "site-don-moov": "donMoov",
-      "site-don-iban": "donIban",
-      "site-contact-address": "contactAddress",
-      "site-contact-phone": "contactPhone",
-      "site-contact-email": "contactEmail"
-    };
-
-    Object.entries(keyMap).forEach(([id, field]) => {
-      const el = document.getElementById(id);
-      if (el) payload[field] = el.textContent.trim();
-    });
-
-    if (currentPastorPhotoUrl) {
-      payload.pastorPhotoUrl = currentPastorPhotoUrl;
-    }
-
-    try {
-      await setDoc(siteDocRef, payload, { merge: true });
-      if (typeof applyCoeContent === "function") {
-        const snap = await getDoc(siteDocRef);
-        if (snap.exists()) applyCoeContent(snap.data());
-      }
-      setEditMode(false);
-      liveStatus.textContent = "Enregistré !";
-    } catch (err) {
-      liveStatus.textContent = "Erreur : " + err.message;
-    }
+  $('#b-books').innerHTML=filtered.map(function(b,idx){
+    var realIdx=BIBLE_BOOKS.indexOf(b);
+    return '<div class="bible-book '+b.testament+'" data-book-idx="'+realIdx+'">'+
+      '<div class="name">'+esc(b.name)+'</div>'+
+      '<div class="chapters">'+b.chapters+' chap.'+(b.testament==='at'?' · AT':' · NT')+'</div>'+
+    '</div>';
+  }).join('')||'<p class="empty">Aucun livre trouvé.</p>';
+}
+function showBook(idx){
+  var b=BIBLE_BOOKS[idx];if(!b)return;
+  $('#b-books').style.display='none';
+  $('#b-chapters-view').style.display='block';
+  $('#b-book-title').textContent=b.name;
+  $('#b-book-info').textContent=(b.testament==='at'?'Ancien Testament':'Nouveau Testament')+' — '+b.chapters+' chapitres';
+  var html='';
+  for(var c=1;c<=b.chapters;c++){
+    html+='<button class="chapter-btn" data-book="'+esc(b.name)+'" data-ch="'+c+'">'+c+'</button>';
+  }
+  $('#b-chapters').innerHTML=html;
+}
+$('#b-back').addEventListener('click',function(){
+  $('#b-books').style.display='grid';
+  $('#b-chapters-view').style.display='none';
+});
+$('#b-books').addEventListener('click',function(e){
+  var b=e.target.closest('[data-book-idx]');
+  if(b)showBook(+b.dataset.bookIdx);
+});
+$('#b-chapters').addEventListener('click',function(e){
+  var c=e.target.closest('[data-ch]');
+  if(!c)return;
+  var book=c.dataset.book,ch=c.dataset.ch;
+  var url='https://www.bible.com/bible/9/'+book.replace(/\s+/g,'-')+'.'+ch;
+  window.open(url,'_blank','noopener');
+});
+$('#b-q').addEventListener('input',function(e){bibleQuery=e.target.value;renderBibleBooks()});
+$$('#b-tabs .tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    $$('#b-tabs .tab').forEach(function(x){x.classList.remove('active')});
+    t.classList.add('active');
+    bibleTab=t.dataset.tab;
+    renderBibleBooks();
   });
+});
 
-  onAuthStateChanged(auth, (user) => {
-    bar.style.display = user ? "flex" : "none";
-    if (!user && isEditing) setEditMode(false);
+/* ===== Quiz ===== */
+var qi=0,qs=0,qk=0,qa=false,dbl=false,bo={a:2,h:2,d:2};
+function hud(){$('#q-score').textContent=qs;$('#q-streak').textContent=qk;$('#n-a').textContent=bo.a;$('#n-h').textContent=bo.h;$('#n-d').textContent=bo.d}
+function cur(){return S.quiz[qi%S.quiz.length]}
+function renderQuiz(){
+  var o=$('#q-opts');o.innerHTML='';$('#q-fb').textContent='';$('#q-hint').style.display='none';
+  if(!S.quiz.length){$('#q-text').textContent='Aucune question pour le moment.';$('#q-count').textContent='';hud();return}
+  var it=cur();qa=false;dbl=false;
+  $('#q-count').textContent='Question '+(qi%S.quiz.length+1)+' / '+S.quiz.length;$('#q-text').textContent=it.q;
+  [it.o1,it.o2,it.o3,it.o4].forEach(function(t,i){
+    if(!t)return;var b=document.createElement('button');b.type='button';b.className='opt';b.dataset.i=i;b.textContent=t;
+    b.addEventListener('click',function(){answer(i)});o.appendChild(b)});
+  hud();
+}
+function answer(i){
+  if(qa||!S.quiz.length)return;qa=true;var it=cur(),good=(Number(it.answer)||1)-1,fb=$('#q-fb'),b=$('.opt[data-i="'+i+'"]');
+  if(i===good){var g=dbl?20:10;qs+=g;qk++;b.classList.add('ok');fb.style.color='#15803d';fb.textContent='Bonne réponse ! +'+g+' pts'+(dbl?' (x2)':'')+'.'}
+  else{qk=0;b.classList.add('ko');var r=$('.opt[data-i="'+good+'"]');if(r)r.classList.add('ok');fb.style.color='#b91c1c';fb.textContent='Réponse attendue : '+[it.o1,it.o2,it.o3,it.o4][good]+'.'}
+  dbl=false;hud();
+}
+$('#bo-a').addEventListener('click',function(){
+  if(qa||bo.a<=0||!S.quiz.length)return;var good=(Number(cur().answer)||1)-1;
+  $$('.opt').filter(function(b){return +b.dataset.i!==good}).slice(0,2).forEach(function(b){b.disabled=true});bo.a--;hud()});
+$('#bo-h').addEventListener('click',function(){
+  if(bo.h<=0||!S.quiz.length)return;var h=$('#q-hint');h.textContent='Indice : '+(cur().hint||'—');h.style.display='block';bo.h--;hud()});
+$('#bo-d').addEventListener('click',function(){
+  if(qa||dbl||bo.d<=0||!S.quiz.length)return;dbl=true;bo.d--;$('#q-fb').style.color='#15803d';$('#q-fb').textContent='Booster x2 activé pour cette question !';hud()});
+$('#q-next').addEventListener('click',function(){qi++;renderQuiz()});
+$('#q-reset').addEventListener('click',function(){qi=0;qs=0;qk=0;bo={a:2,h:2,d:2};renderQuiz()});
+var board=[];try{board=JSON.parse(localStorage.getItem('coe_quiz_scores')||'[]')}catch(e){board=[]}
+function renderBoard(){
+  $('#q-board').innerHTML=board.length?board.slice().sort(function(a,b){return b.score-a.score}).slice(0,6).map(function(r,i){return '<div class="mrow" style="background:#0f172a"><span><b>#'+(i+1)+'</b> '+esc(r.name)+'</span><span class="tg"><b>'+(+r.score||0)+' pts</b></span></div>'}).join(''):'<p class="note">Aucun score enregistré pour l\'instant.</p>';
+}
+$('#q-save').addEventListener('click',function(){
+  board.push({name:$('#q-name').value.trim()||'Joueur',score:qs});try{localStorage.setItem('coe_quiz_scores',JSON.stringify(board))}catch(e){}
+  $('#q-name').value='';renderBoard();
+});
+
+/* ===== Lecteur prédications ===== */
+var au=new Audio(),playing=-1;
+function fmt(s){if(!isFinite(s)||s<0)return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function syncPlayer(){
+  $('#pp').textContent=(playing>=0&&!au.paused)?'❚❚':'▶';
+  $$('[data-play]').forEach(function(b){b.textContent=(+b.dataset.play===playing&&!au.paused)?'❚❚ Pause':'▶ Écouter'});
+  if(playing<0&&S.sermons[0]){$('#np-t').textContent=S.sermons[0].title;$('#np-s').textContent=S.sermons[0].speaker||''}
+}
+function play(i){
+  var s=S.sermons[i];if(!s)return;if(!s.audioUrl){toast('Aucun fichier audio pour cette prédication');return}
+  if(playing===i){if(au.paused)au.play();else au.pause();return}
+  playing=i;au.src=s.audioUrl;$('#np-t').textContent=s.title;$('#np-s').textContent=s.speaker||'';
+  au.play().catch(function(){toast('Impossible de lire ce fichier audio')});
+}
+['play','pause','ended'].forEach(function(ev){au.addEventListener(ev,syncPlayer)});
+au.addEventListener('timeupdate',function(){$('#au-c').textContent=fmt(au.currentTime);if(au.duration){$('#au-d').textContent=fmt(au.duration);$('#au-r').value=Math.round(au.currentTime/au.duration*100)}});
+$('#au-r').addEventListener('input',function(){if(au.duration)au.currentTime=$('#au-r').value/100*au.duration});
+$('#pp').addEventListener('click',function(){if(playing>=0)play(playing);else if(S.sermons.length)play(0);else toast('Aucune prédication disponible')});
+
+/* ===== Lecteur musique ===== */
+var muAudio=new Audio(),muCurrent=-1;
+function muPlay(i){
+  var m=S.music[i];if(!m)return;if(!m.audioUrl){toast('Aucun fichier audio pour cette musique');return}
+  if(muCurrent===i){if(muAudio.paused)muAudio.play();else muAudio.pause();return}
+  muCurrent=i;muAudio.src=m.audioUrl;
+  $('#mu-np-t').textContent=m.title;
+  $('#mu-np-a').textContent=m.artist||'';
+  $('#music-player').classList.add('active');
+  muAudio.play().catch(function(){toast('Impossible de lire ce fichier')});
+  renderMusic();
+}
+function muSync(){
+  $('#mu-pp').textContent=(muCurrent>=0&&!muAudio.paused)?'❚❚':'▶';
+  $$('.music-item').forEach(function(el){
+    var idx=+el.dataset.music;
+    var btn=el.querySelector('.play-btn');
+    if(btn)btn.textContent=(idx===muCurrent&&!muAudio.paused)?'❚❚':'▶';
+    el.classList.toggle('playing',idx===muCurrent&&!muAudio.paused);
+  });
+}
+['play','pause','ended'].forEach(function(ev){muAudio.addEventListener(ev,muSync)});
+muAudio.addEventListener('timeupdate',function(){$('#mu-c').textContent=fmt(muAudio.currentTime);if(muAudio.duration){$('#mu-d').textContent=fmt(muAudio.duration);$('#mu-r').value=Math.round(muAudio.currentTime/muAudio.duration*100)}});
+$('#mu-r').addEventListener('input',function(){if(muAudio.duration)muAudio.currentTime=$('#mu-r').value/100*muAudio.duration});
+$('#mu-pp').addEventListener('click',function(){if(muCurrent>=0)muPlay(muCurrent);else if(S.music.length)muPlay(0);else toast('Aucune musique disponible')});
+
+/* ===== Modal média ===== */
+$('#l-medias').addEventListener('click',function(e){
+  var del=e.target.closest('[data-del-media]');
+  if(del){if(editing&&confirm('Supprimer ce média ?')){S.medias.splice(+del.dataset.delMedia,1);renderMedias();mark();}return}
+  var it=e.target.closest('[data-media]');
+  if(it){
+    var m=S.medias[+it.dataset.media];if(!m)return;
+    var url=safeUrl(m.url);if(!url)return;
+    var content=$('#mm-content');
+    if(m.type==='video'){content.innerHTML='<video src="'+esc(url)+'" controls autoplay style="max-width:90vw;max-height:85vh;border-radius:12px"></video>';}
+    else{content.innerHTML='<img src="'+esc(url)+'" alt="'+esc(m.title||'')+'">';}
+    $('#media-modal').classList.add('active');
+  }
+});
+$('#mm-close').addEventListener('click',function(){
+  $('#media-modal').classList.remove('active');
+  $('#mm-content').innerHTML='';
+});
+$('#media-modal').addEventListener('click',function(e){
+  if(e.target===$('#media-modal')){$('#mm-close').click()}
+});
+
+/* ===== Musique : clic sur item ===== */
+$('#l-music').addEventListener('click',function(e){
+  var del=e.target.closest('[data-del-music]');
+  if(del){if(editing&&confirm('Supprimer cette musique ?')){S.music.splice(+del.dataset.delMusic,1);renderMusic();mark();}return}
+  var btn=e.target.closest('[data-mu-play]');
+  if(btn){muPlay(+btn.dataset.muPlay);return}
+  var it=e.target.closest('[data-music]');
+  if(it){muPlay(+it.dataset.music)}
+});
+
+/* ===== Formulaire visite ===== */
+$('#v-date').min=new Date().toISOString().slice(0,10);
+$('#visit-form').addEventListener('submit',function(e){
+  e.preventDefault();if(editing)return;
+  var g=function(id){return $('#'+id).value.trim()};
+  if(!g('v-name')){toast('Merci d\'indiquer votre nom.');$('#v-name').focus();return}
+  var n=(S.settings.visitWhatsapp||'').replace(/\D/g,'');
+  if(!n){toast('Le formulaire n\'est pas encore configuré.');return}
+  var d=g('v-date'),ds=d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'à préciser';
+  var t=['Bonjour, je souhaite planifier une visite au Centre Œuvre Évangélique.','','Nom : '+g('v-name'),'Téléphone : '+(g('v-phone')||'—'),'Date : '+ds,'Culte : '+g('v-time'),'Personnes : '+(g('v-nb')||'1')];
+  if(g('v-msg'))t.push('Message : '+g('v-msg'));
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
+});
+
+/* ===== Utilitaires ===== */
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3200)}
+function renderAll(){Object.keys(R).forEach(renderList);renderBibleBooks();renderMedias();renderMusic();renderQuiz();renderBoard();renderSocials()}
+function applyAll(){applyTheme();applyTexts();applyImages();applyBg();renderAll()}
+
+/* ===== Mode édition ===== */
+var editing=false,dirty=false,activeEl=null,activeSec=null;
+var CLOUD='wmgnstoi',PRESET='coe_uploads';
+var bar=document.createElement('div');bar.id='coebar';
+bar.innerHTML='<span id="st" style="color:#fbbf24;font-weight:600"></span>'+
+ '<label class="eo"><span>Texte</span><input id="c-text" type="color" value="#ffffff"></label>'+
+ '<label class="eo"><span>Bloc</span><input id="c-bloc" type="color" value="#0b1120"></label>'+
+ '<button type="button" class="eo" id="b-theme" style="background:#64748b;color:#fff">Thème</button>'+
+ '<button type="button" class="eo" id="b-set" style="background:#fb923c;color:#0f172a">Réglages</button>'+
+ '<button type="button" class="eo" id="b-logo" style="background:#a78bfa;color:#0f172a">Logo</button>'+
+ '<button type="button" class="eo" id="b-hero" style="background:#38bdf8;color:#0f172a">Image accueil</button>'+
+ '<button type="button" id="b-edit" style="background:#f59e0b;color:#0f172a">Mode édition</button>'+
+ '<button type="button" class="eo" id="b-save" style="background:#10b981;color:#0f172a">Enregistrer</button>'+
+ '<button type="button" id="b-out" style="background:#334155;color:#fff">Déconnexion</button>';
+document.body.appendChild(bar);
+var modal=document.createElement('div');modal.id='coemodal';
+modal.innerHTML='<div class="mbox" role="dialog" aria-modal="true"><div class="mh"><b id="mt"></b><button type="button" id="mx" class="b2" aria-label="Fermer">✕</button></div><div id="mb"></div><p id="ms"></p><div class="mf"><button type="button" id="mc" class="b2">Annuler</button><button type="button" id="mo" class="b1">Valider</button></div></div>';
+document.body.appendChild(modal);
+
+var onOk=null,mgr=null;
+function status(m){$('#st').textContent=m||''}
+function mark(m){dirty=true;status(m||'Modifications non enregistrées — clique Enregistrer')}
+function openModal(title,html,ok,label){$('#mt').textContent=title;$('#mb').innerHTML=html;$('#ms').textContent='';$('#mo').textContent=label||'Valider';$('#mo').style.display=ok?'':'none';onOk=ok;modal.style.display='flex'}
+function closeModal(){modal.style.display='none';$('#mb').innerHTML='';onOk=null;mgr=null}
+$('#mx').addEventListener('click',closeModal);$('#mc').addEventListener('click',closeModal);
+$('#mo').addEventListener('click',async function(){
+  if(!onOk){closeModal();return}var b=$('#mo');b.disabled=true;
+  try{var r=await onOk();if(r!==false)closeModal()}catch(e){$('#ms').textContent=e.message}finally{b.disabled=false}
+});
+async function cloud(f,type){
+  var fd=new FormData();fd.append('file',f);fd.append('upload_preset',PRESET);
+  var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/'+(type==='audio'?'video':type)+'/upload',{method:'POST',body:fd});
+  if(!r.ok)throw new Error("Échec de l'envoi du fichier");return (await r.json()).secure_url;
+}
+function pickFile(accept){return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){res(i.files[0]||null)};i.click()})}
+async function setImg(key){
+  var f=await pickFile('image/*');if(!f)return;status('Envoi en cours…');
+  try{S.img[key]=await cloud(f,'image');applyImages();mark()}catch(e){status(e.message)}
+}
+function form(title,fields,vals,done){
+  var h=fields.map(function(f){var k=f[0],t=f[2],v=vals[k]==null?'':vals[k],inp;
+    if(t==='area')inp='<textarea data-f="'+k+'" rows="3">'+esc(v)+'</textarea>';
+    else if(t==='sel')inp='<select data-f="'+k+'">'+Object.keys(f[3]).map(function(a){return '<option value="'+a+'"'+(a===v?' selected':'')+'>'+esc(f[3][a])+'</option>'}).join('')+'</select>';
+    else if(t==='img'||t==='audio')inp='<input type="file" data-f="'+k+'" accept="'+(t==='img'?'image/*':'audio/*')+'">'+(v?'<small>Fichier actuel conservé si non remplacé.</small>':'');
+    else inp='<input data-f="'+k+'" type="'+(t==='num'?'number':'text')+'" value="'+esc(v)+'">';
+    return '<label><span>'+esc(f[1])+'</span>'+inp+'</label>'}).join('');
+  openModal(title,h,async function(){
+    var out={};
+    for(var i=0;i<fields.length;i++){var k=fields[i][0],t=fields[i][2],el=$('[data-f="'+k+'"]',modal);
+      if(t==='img'||t==='audio'){var f=el.files[0];if(f){$('#ms').textContent='Envoi de '+f.name+'…';out[k]=await cloud(f,t==='img'?'image':'video')}else out[k]=vals[k]||''}
+      else out[k]=t==='num'?(Number(el.value)||0):el.value.trim()}
+    return done(out);
+  });
+}
+function editItem(l,i,back){
+  var L=LISTS[l],isNew=i<0,vals=isNew?Object.assign({},L.t):Object.assign({},S[l][i]);
+  form((isNew?'Ajouter — ':'Modifier — ')+L.n,L.f,vals,function(o){
+    if(!o[L.f[0][0]]){$('#ms').textContent='Le premier champ est obligatoire.';return false}
+    if(l==='quiz'&&!(o.answer>=1&&o.answer<=4)){$('#ms').textContent='La bonne réponse doit être 1 à 4.';return false}
+    if(isNew)S[l].push(o);else S[l][i]=o;renderList(l);if(l==='quiz')renderQuiz();mark();
+    if(back)setTimeout(function(){manage(l)},0);
+  });
+}
+function delItem(l,i){if(confirm('Supprimer cet élément ?')){S[l].splice(i,1);renderList(l);if(l==='quiz')renderQuiz();mark('Élément supprimé')}}
+function manage(l){
+  var draw=function(){$('#mb').innerHTML=(S[l].map(function(x,i){return '<div class="mrow"><span>'+esc(LBL[l](x)||'(sans titre)')+'</span><span><button type="button" data-mi="'+i+'">✎</button> <button type="button" data-md="'+i+'">✕</button></span></div>'}).join('')||'<p>Aucun élément.</p>')+'<button type="button" class="b1" data-mn>+ Ajouter</button>'};
+  openModal('Gérer — '+LISTS[l].n+'s','',null);draw();mgr={l:l,draw:draw};
+}
+modal.addEventListener('click',function(e){
+  if(!mgr)return;var a=e.target.closest('[data-mi],[data-md],[data-mn]');if(!a)return;var l=mgr.l;
+  if(a.hasAttribute('data-mn')){editItem(l,-1,true)}
+  else if(a.hasAttribute('data-mi')){editItem(l,+a.dataset.mi,true)}
+  else if(confirm('Supprimer cet élément ?')){S[l].splice(+a.dataset.md,1);renderList(l);if(l==='quiz')renderQuiz();mark();mgr.draw()}
+});
+function hex(c){var m=(c||'').match(/\d+(\.\d+)?/g);if(!m||m.length<3)return '#000000';return '#'+m.slice(0,3).map(function(n){return Number(n).toString(16).padStart(2,'0')}).join('')}
+function setEdit(on){
+  editing=on;document.body.classList.toggle('editing',on);
+  $$('[data-k]').forEach(function(el){el.contentEditable=on?'true':'false'});
+  $('#b-edit').textContent=on?"Quitter l'édition":'Mode édition';
+  status(on?'Édition active : clique sur un texte pour le modifier':'');
+}
+$('#b-edit').addEventListener('click',function(){setEdit(!editing)});
+$('#b-logo').addEventListener('click',function(){setImg('logo')});
+$('#b-hero').addEventListener('click',function(){setImg('hero')});
+$('#b-theme').addEventListener('click',function(){
+  var row=function(k,l){return '<label><span>'+l+'</span><input type="color" data-t="'+k+'" value="'+S.theme[k]+'" style="height:42px;padding:2px"></label>'};
+  openModal('Thème du site',row('gold','Couleur d\'accent')+row('night','Fond sombre')+row('cream','Fond clair'),function(){
+    $$('[data-t]',modal).forEach(function(i){S.theme[i.dataset.t]=i.value});applyTheme();mark()});
+});
+$('#b-set').addEventListener('click',function(){
+  form('Réglages',[
+    ['visitWhatsapp','Numéro WhatsApp (ex. 2250707070707)'],
+    ['facebook','Lien Facebook'],['youtube','Lien YouTube'],['instagram','Lien Instagram']],S.settings,function(o){
+    o.visitWhatsapp=o.visitWhatsapp.replace(/\D/g,'');
+    if(o.visitWhatsapp&&o.visitWhatsapp.length<8){$('#ms').textContent="Numéro trop court.";return false}
+    Object.assign(S.settings,o);renderSocials();mark();
+  });
+});
+$('#c-text').addEventListener('input',function(e){if(!activeEl)return;S.col[activeEl.dataset.k]=e.target.value;activeEl.style.color=e.target.value;mark()});
+$('#c-bloc').addEventListener('input',function(e){if(!activeSec)return;S.bg[activeSec.id]=e.target.value;activeSec.style.background=e.target.value;mark()});
+
+/* ===== Ajout média ===== */
+$('#add-media').addEventListener('click',async function(){
+  if(!editing){toast('Activez le mode édition');return}
+  var f=await pickFile('image/*,video/*');if(!f)return;
+  status('Envoi du média…');
+  try{
+    var isVideo=f.type.indexOf('video')===0;
+    var url=await cloud(f,isVideo?'video':'image');
+    S.medias.push({type:isVideo?'video':'image',url:url,title:f.name,addedAt:new Date().toISOString()});
+    renderMedias();mark('Média ajouté — clique Enregistrer');
+  }catch(e){status(e.message)}
+});
+
+/* ===== Ajout musique ===== */
+$('#add-music').addEventListener('click',async function(){
+  if(!editing){toast('Activez le mode édition');return}
+  openModal('Ajouter une musique chrétienne',
+    '<label><span>Titre</span><input id="mu-title" type="text"></label>'+
+    '<label><span>Artiste / Chœur</span><input id="mu-artist" type="text"></label>'+
+    '<label><span>Fichier audio (MP3)</span><input id="mu-file" type="file" accept="audio/*"></label>'+
+    '<label><span>Pochette (image, optionnel)</span><input id="mu-cover" type="file" accept="image/*"></label>',
+    async function(){
+      var title=$('#mu-title',modal).value.trim();
+      if(!title){$('#ms',modal).textContent='Le titre est obligatoire.';return false}
+      var file=$('#mu-file',modal).files[0];
+      if(!file){$('#ms',modal).textContent='Sélectionnez un fichier audio.';return false}
+      $('#ms',modal).textContent='Envoi audio…';
+      var audioUrl=await cloud(file,'video');
+      var coverUrl='';
+      var coverFile=$('#mu-cover',modal).files[0];
+      if(coverFile){$('#ms',modal).textContent='Envoi pochette…';coverUrl=await cloud(coverFile,'image')}
+      S.music.push({title:title,artist:$('#mu-artist',modal).value.trim(),audioUrl:audioUrl,coverUrl:coverUrl,addedAt:new Date().toISOString()});
+      renderMusic();mark('Musique ajoutée — clique Enregistrer');
+    });
+});
+
+$('#b-save').addEventListener('click',async function(){
+  if(!COE.save){status('Enregistrement indisponible');return}
+  status('Enregistrement…');
+  try{await COE.save({config:JSON.parse(JSON.stringify(S)),updatedAt:new Date().toISOString()});dirty=false;setEdit(false);status('Tout est enregistré ✓')}
+  catch(e){status('Erreur : '+e.message)}
+});
+$('#b-out').addEventListener('click',function(){if(COE.logout)COE.logout()});
+
+/* ===== Connexion admin directe (depuis le site) ===== */
+$('#admin-link').addEventListener('click',function(e){
+  e.preventDefault();if(editing)return;
+  openModal('Connexion administrateur',
+    '<label><span>E-mail</span><input id="a-m" type="email" autocomplete="username"></label>'+
+    '<label><span>Mot de passe</span><input id="a-p" type="password" autocomplete="current-password"></label>',
+    async function(){
+      if(!COE.login){$('#ms').textContent='Service de connexion indisponible.';return false}
+      try{await COE.login($('#a-m').value.trim(),$('#a-p').value)}catch(err){$('#ms').textContent='Identifiants incorrects.';return false}
+    },'Se connecter');
+});
+
+/* ===== Interception édition ===== */
+document.addEventListener('click',function(e){
+  if(!editing)return;var t=e.target;
+  if(t.closest('.ed,.edbar,#coebar,#coemodal,#burger,#mm-close,#media-modal'))return;
+  var im=t.closest('[data-img]');
+  if(im){e.preventDefault();e.stopPropagation();setImg(im.dataset.img);return}
+  if(t.closest('a,button,label')){e.preventDefault();e.stopPropagation()}
+},true);
+document.addEventListener('click',function(e){
+  if(!editing)return;var a=e.target.closest('[data-ed],[data-del],[data-add],[data-mng]');
+  if(a){if(a.dataset.ed){var p=a.dataset.ed.split(':');editItem(p[0],+p[1])}
+    else if(a.dataset.del){var q=a.dataset.del.split(':');delItem(q[0],+q[1])}
+    else if(a.dataset.add)editItem(a.dataset.add,-1);
+    else manage(a.dataset.mng);return}
+  var s=e.target.closest('section[id],footer[id]');if(s){activeSec=s;$('#c-bloc').value=hex(getComputedStyle(s).backgroundColor)}
+});
+document.addEventListener('focusin',function(e){if(!editing)return;var k=e.target.closest&&e.target.closest('[data-k]');if(k){activeEl=k;$('#c-text').value=hex(getComputedStyle(k).color)}});
+document.addEventListener('input',function(e){if(!editing)return;var el=e.target.closest&&e.target.closest('[data-k]');if(el){S.texts[el.dataset.k]=el.textContent.trim();mark()}});
+document.addEventListener('keydown',function(e){if(editing&&e.key==='Enter'&&e.target.closest&&e.target.closest('[data-k]'))e.preventDefault()});
+document.addEventListener('paste',function(e){if(!editing||!e.target.closest||!e.target.closest('[data-k]'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ===== Hydratation ===== */
+function revealSite(){
+  if(window.__coeHydrateTimer){clearTimeout(window.__coeHydrateTimer);window.__coeHydrateTimer=null}
+  var loader=document.getElementById('coe-loader');
+  if(loader)loader.classList.add('hide');
+  document.documentElement.classList.remove('coe-hydrating');
+}
+window.COE = window.COE || {};
+window.COE.reveal = revealSite;
+var COE=window.COE;
+COE.S=S;
+COE.setUser=function(u){bar.style.display=u?'flex':'none';if(!u&&editing)setEdit(false);$('#admin-link').style.display=u?'none':''};
+COE.applyRemote=function(d){
+  var c=d.config||{};
+  ['texts','col','bg','img','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
+  ['values','schedule','pastors','sermons','events','donations','prayers','quiz','medias','music'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
+  applyAll();
+};
+
+initPrayer();
+applyAll();
+$('#admin-link').style.display='';
+})();
+</script>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+  authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
+  projectId: "centre-oeuvre-evangelique",
+  storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
+  messagingSenderId: "364452640963",
+  appId: "1:364452640963:web:a08009bcf82e80b2e3ca76",
+  measurementId: "G-J6SJYD4BYV"
+};
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const ref = doc(getFirestore(app), "coe_site", "main_content");
+
+window.COE.login = (email, pw) => signInWithEmailAndPassword(auth, email, pw);
+window.COE.logout = () => signOut(auth);
+window.COE.save = (payload) => setDoc(ref, payload, { merge: true });
+
+onAuthStateChanged(auth, (user) => {
+  window.COE.setUser(user);
+  if(user){
+    // Admin connecté : bascule auto en mode édition
+    setTimeout(() => {
+      const btn = document.getElementById('b-edit');
+      if(btn) btn.click();
+    }, 400);
+  }
+});
+
+const loaderLbl = document.getElementById('coe-loader-lbl');
+function setLoaderMsg(m){ if(loaderLbl) loaderLbl.textContent = m; }
+
+setLoaderMsg('Connexion à Firebase…');
+getDoc(ref)
+  .then((snap) => {
+    setLoaderMsg('Application des mises à jour…');
+    if (snap.exists()) window.COE.applyRemote(snap.data());
+    window.COE.reveal();
+  })
+  .catch((err) => {
+    console.warn('Firebase getDoc error:', err);
+    setLoaderMsg('Mode hors-ligne — affichage par défaut');
+    setTimeout(() => window.COE.reveal(), 400);
   });
 </script>
 </body>
