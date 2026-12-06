@@ -1018,16 +1018,28 @@ function renderQuiz(){
     return;
   }
   $('#q-next').disabled=false;
-  qIdx=qIdx%S.quiz.length;
-  var q=S.quiz[qIdx];answered=false;
-  $('#q-score').textContent=score;$('#q-streak').textContent=streak;
-  $('#n-50').textContent=boosters.fifty;$('#n-hint').textContent=boosters.hint;
-  $('#q-text').textContent=q.q;$('#q-fb').textContent='';$('#q-hint').style.display='none';
-  var box=$('#q-opts');box.innerHTML='';
-  q.o.forEach(function(txt,i){
-    var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
-    b.addEventListener('click',function(){checkAnswer(i,b)});box.appendChild(b);
+  qIdx = (S.quiz && S.quiz.length) ? (qIdx % S.quiz.length) : 0;
+var q = (S.quiz && S.quiz[qIdx]) || null;
+answered = false;
+$('#q-score').textContent = score;
+$('#q-streak').textContent = streak;
+$('#n-50').textContent = boosters.fifty;
+$('#n-hint').textContent = boosters.hint;
+$('#q-text').textContent = (q && q.q) || '';
+$('#q-fb').textContent = '';
+$('#q-hint').style.display = 'none';
+var box = $('#q-opts');
+box.innerHTML = '';
+if (q && Array.isArray(q.o)) {
+  q.o.forEach(function(txt, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.textContent = txt;
+    b.addEventListener('click', function() { checkAnswer(i, b); });
+    box.appendChild(b);
   });
+}
 }
 function checkAnswer(i,btn){
   if(answered)return;answered=true;
