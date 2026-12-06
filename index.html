@@ -761,6 +761,31 @@ function pickFile(accept){return new Promise(function(res){var i=document.create
 
 /* ---- Application du thème, des polices, du logo et des images ---- */
 function applyThemeAndBrand(){
+  function syncFavicon(logoUrl, logoSymbol) {
+  var links = [
+    document.getElementById('coe-favicon'),
+    document.getElementById('coe-shortcut-icon'),
+    document.getElementById('coe-apple-icon')
+  ].filter(Boolean);
+
+  if (!links.length) return;
+
+  var href = '';
+  if (logoUrl && /^https?:\/\//i.test(logoUrl)) {
+    href = logoUrl;
+  } else {
+    var sym = String(logoSymbol || '✝').slice(0, 2);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+      '<rect width="64" height="64" rx="14" fill="#d97706"/>' +
+      '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="36" fill="#0f172a">' +
+      sym + '</text></svg>';
+    href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  links.forEach(function (el) {
+    el.setAttribute('href', href);
+  });
+}
   var th=S.theme||DEF.theme;
   var root=document.documentElement.style;
   if(th.gold)root.setProperty('--gold',th.gold);
