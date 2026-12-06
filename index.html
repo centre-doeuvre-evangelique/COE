@@ -3,6 +3,12 @@
 <head>
  <meta name="google-site-verification" content="HdtRJUWPQmLJXM_ggU3NiLuY8okvzo9Ti0Lc86PuZQ8" />
 <meta charset="UTF-8">
+ <script>
+  document.documentElement.classList.add('coe-hydrating');
+  setTimeout(function () {
+    document.documentElement.classList.remove('coe-hydrating');
+  }, 600);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
 <meta name="description" content="Centre Œuvre Évangélique, église évangélique à Abidjan : horaires des cultes, prédications, événements, prière et communauté. Planifiez votre visite.">
@@ -11,6 +17,12 @@
 <meta property="og:title" content="Centre Œuvre Évangélique — Abidjan">
 <meta property="og:description" content="Une famille ancrée dans la foi, l'amour et la grâce. Rejoignez-nous.">
 <style>
+ html.coe-hydrating body {
+  opacity: 0;
+}
+body {
+  transition: opacity 0.14s ease;
+}
 :root{--night:#0b1120;--night2:#111827;--card:#1e293b;--cream:#fdfbf7;--soft:#f8fafc;--ink:#0f172a;--muted:#475569;--gold:#eab308;--line:#e2e8f0;--hh:68px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 8px)}
