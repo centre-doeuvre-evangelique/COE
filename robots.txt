@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+sitemap: https://centre-doeuvre-evangelique.github.io/COE/sitemap.xml
