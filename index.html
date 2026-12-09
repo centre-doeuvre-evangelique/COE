@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><!-- Logo pour la barre d'adresse et l'indexation Google -->
-<link rel="icon" type="image/png" sizes="96x96" href="WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-<link rel="shortcut icon" href="WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-<link id="coe-apple-icon" rel="apple-touch-icon" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_180/"WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-
+<meta charset="UTF-8">
+<link id="coe-favicon" rel="icon" type="image/png" sizes="96x96" href="WhatsApp%20Image%202026-12-06%20at%2000.04.42.jpeg">
+<link id="coe-shortcut-icon" rel="shortcut icon" href="WhatsApp%20Image%202026-12-06%20at%2000.04.42.jpeg">
+<link id="coe-apple-icon" rel="apple-touch-icon" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_180/WhatsApp%20Image%202026-12-06%20at%2000.04.42.jpeg">
 <script>
+  // Hydration safeguard so the page always becomes visible even on slow networks
   document.documentElement.classList.add('coe-hydrating');
   window.__coeHydrateTimer = setTimeout(function () {
     document.documentElement.classList.remove('coe-hydrating');
     var l = document.getElementById('coe-loader');
     if (l) l.classList.add('hide');
-  }, 5000);
+  }, 4500);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="HdtRJUWPQmLJXM_ggU3NiLuY8okvzo9Ti0Lc86PuZQ8" />
 <title>Centre Œuvre Évangélique — Église chrétienne à Abidjan</title>
-<meta name="description" content="Centre Œuvre Évangélique, église évangélique à Abidjan : cultes, équipe pastorale, prédications, communauté et espace membres.">
+<meta name="description" content="Centre Œuvre Évangélique, église évangélique à Abidjan : accueil, louange, équipe pastorale, cultes, communauté et espace membres.">
 <meta name="theme-color" content="#0f172a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,29 +26,64 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
-<!-- Polices par défaut chargées sans bloquer l'affichage ; les autres sont chargées à la demande -->
 <link id="coe-fonts-link" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"></noscript>
+<!-- Tone.js for gentle instrumental hymn playback -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+
 <style>
- :root{--night:#0f172a;--night2:#1e293b;--cream:#fdfbf7;--soft:#f8fafc;--ink:#334155;--muted:#64748b;--gold:#d97706;--gold-light:#fbbf24;--line:#e2e8f0;--hh:70px;--radius:16px;--font-body:'DM Sans',system-ui,sans-serif;--font-heading:'Playfair Display',serif}
+ :root{
+   --night:#0f172a;
+   --night2:#1e293b;
+   --cream:#fdfbf7;
+   --soft:#f8fafc;
+   --ink:#334155;
+   --muted:#64748b;
+   --gold:#d97706;
+   --gold-light:#fbbf24;
+   --line:#e2e8f0;
+   --hh:70px;
+   --radius:16px;
+   --font-body:'DM Sans',system-ui,sans-serif;
+   --font-heading:'Playfair Display',serif;
+ }
  *{box-sizing:border-box}
- html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 10px)}
- body{margin:0;background:var(--night);color:#f8fafc;font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px)}
+ body{
+   margin:0;
+   background:var(--night);
+   color:#f8fafc;
+   font-family:var(--font-body);
+   font-size:16px;
+   line-height:1.6;
+   -webkit-font-smoothing:antialiased;
+   padding-bottom:84px;
+   transition:opacity .25s ease,background-color .25s ease,color .25s ease;
+ }
  h1,h2,h3,h4,p{margin:0}
  h1,h2,h3{font-family:var(--font-heading);line-height:1.2;font-weight:600}
  a{color:inherit;text-decoration:none}
  img{max-width:100%;display:block}
  button{font-family:inherit}
  :focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+
  /* Loader */
  html.coe-hydrating body{opacity:0}
- body{transition:opacity .25s ease}
- #coe-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--night);color:#fff;transition:opacity .3s}
+ #coe-loader{
+   position:fixed;inset:0;z-index:9999;
+   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+   background:var(--night);color:#fff;transition:opacity .3s ease;
+ }
  #coe-loader.hide{opacity:0;pointer-events:none}
- .spin{width:42px;height:42px;border:3px solid rgba(251,191,36,.25);border-top-color:var(--gold-light);border-radius:50%;animation:spin 1s linear infinite}
- @keyframes spin{to{transform:rotate(360deg)}}
  html:not(.coe-hydrating) #coe-loader{display:none}
- /* Layout */
+ .spin{
+   width:42px;height:42px;
+   border:3px solid rgba(251,191,36,.25);border-top-color:var(--gold-light);
+   border-radius:50%;animation:spin 1s linear infinite;
+ }
+ @keyframes spin{to{transform:rotate(360deg)}}
+
+ /* Layout & Typography Helpers */
  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
  .sec{padding:80px 0}
  .grid{display:grid;gap:24px}
@@ -57,87 +92,209 @@
  .flex{display:flex;align-items:center;gap:12px}
  .justify-between{justify-content:space-between}
  .wrap-flex{flex-wrap:wrap}
- .eyebrow{font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);margin-bottom:12px}
+ .eyebrow{
+   font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+   color:var(--gold-light);margin-bottom:12px;display:block;
+ }
  .light-sec .eyebrow{color:var(--gold)}
- .lead{font-size:17px;color:#cbd5e1;max-width:620px;margin-top:14px}
+ .lead{font-size:17px;color:#cbd5e1;max-width:640px;margin-top:14px}
  .light-sec .lead{color:var(--muted)}
  .text-muted{color:var(--muted)}
  .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+
  /* Header */
- .hd{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);height:var(--hh);display:flex;align-items:center}
- .hd-inner{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:0 24px;gap:14px}
- .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:#fff}
- .logo-box{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0f172a;font-weight:800;font-size:20px;flex-shrink:0;overflow:hidden}
+ .hd{
+   position:sticky;top:0;z-index:100;
+   background:rgba(15,23,42,.92);backdrop-filter:blur(12px);
+   border-bottom:1px solid rgba(255,255,255,.07);
+   height:var(--hh);display:flex;align-items:center;
+ }
+ .hd-inner{
+   display:flex;justify-content:space-between;align-items:center;
+   width:100%;max-width:1240px;margin:0 auto;padding:0 20px;gap:12px;
+ }
+ .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16.5px;color:#fff;flex-shrink:0}
+ .logo-box{
+   width:40px;height:40px;
+   background:linear-gradient(135deg,var(--gold),var(--gold-light));
+   border-radius:10px;display:flex;align-items:center;justify-content:center;
+   color:#0f172a;font-weight:800;font-size:20px;flex-shrink:0;overflow:hidden;
+   box-shadow:0 4px 12px rgba(217,119,6,.25);
+ }
  .logo-box img{width:100%;height:100%;object-fit:cover}
- .nav-desktop{display:flex;gap:4px;align-items:center}
- .nav-desktop a{font-size:13.5px;font-weight:500;color:#cbd5e1;padding:8px 10px;border-radius:99px;white-space:nowrap}
- .nav-desktop a:hover{color:var(--gold-light);background:rgba(251,191,36,.1)}
- .burger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
- @media(max-width:1080px){
-  .nav-desktop{display:none;position:absolute;top:var(--hh);left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:16px 24px;border-bottom:1px solid #334155;max-height:calc(100vh - var(--hh));overflow:auto}
+ .nav-desktop{display:flex;gap:2px;align-items:center;flex-wrap:nowrap}
+ .nav-desktop a{
+   font-size:13px;font-weight:500;color:#cbd5e1;
+   padding:7px 9px;border-radius:99px;white-space:nowrap;transition:all .15s;
+ }
+ .nav-desktop a:hover{color:var(--gold-light);background:rgba(251,191,36,.12)}
+ .burger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:6px 10px}
+ @media(max-width:1160px){
+  .nav-desktop{
+    display:none;position:fixed;top:var(--hh);left:0;right:0;
+    background:var(--night);flex-direction:column;align-items:stretch;
+    padding:16px 24px 28px;border-bottom:1px solid #334155;
+    max-height:calc(100vh - var(--hh));overflow:auto;z-index:99;
+  }
   .nav-desktop.open{display:flex}
   .nav-desktop a{padding:12px 14px;font-size:15px}
   .burger{display:block}
  }
- /* Boutons */
- .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s;border:none}
+
+ /* Buttons */
+ .btn{
+   display:inline-flex;align-items:center;justify-content:center;gap:8px;
+   padding:12px 22px;border-radius:99px;font-weight:600;font-size:14px;
+   cursor:pointer;transition:all .2s;border:none;
+ }
  .btn-gold{background:var(--gold);color:#fff}
  .btn-gold:hover{background:var(--gold-light);color:#0f172a;transform:translateY(-2px);box-shadow:0 4px 14px rgba(217,119,6,.4)}
  .btn-outline{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff}
- .btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light)}
- .btn-sm{padding:8px 16px;font-size:13px}
+ .btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light);background:rgba(255,255,255,.04)}
+ .btn-sm{padding:8px 15px;font-size:12.5px}
  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
- /* Hero */
- .hero{min-height:82vh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at top right,var(--night2),var(--night));padding:70px 0}
- .hero::before{content:'';position:absolute;top:-10%;right:-10%;width:50vw;height:50vw;background:radial-gradient(circle,rgba(217,119,6,.15),transparent 70%);border-radius:50%}
- .hero-content{position:relative;z-index:2;max-width:720px}
- .hero h1{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:22px;color:#fff}
+
+ /* Hero & Next Service */
+ .hero{
+   min-height:80vh;display:flex;align-items:center;position:relative;overflow:hidden;
+   background:radial-gradient(circle at top right,var(--night2),var(--night));
+   padding:70px 0 60px;
+ }
+ .hero::before{
+   content:'';position:absolute;top:-12%;right:-10%;width:52vw;height:52vw;
+   background:radial-gradient(circle,rgba(217,119,6,.16),transparent 70%);
+   border-radius:50%;pointer-events:none;
+ }
+ .hero-content{position:relative;z-index:2;max-width:740px}
+ .hero h1{font-size:clamp(2.35rem,5vw,4.15rem);margin-bottom:22px;color:#fff}
  .hero em{color:var(--gold-light);font-style:normal}
- /* Prochain culte */
- .next-service-widget{position:relative;z-index:2;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 30px;margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:26px;backdrop-filter:blur(10px)}
- .ns-date{text-align:center;min-width:90px;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 16px}
+ .verse-banner{
+   margin-top:24px;padding:14px 18px;border-radius:14px;
+   background:rgba(255,255,255,.04);border-left:3px solid var(--gold-light);
+   font-style:italic;color:#e2e8f0;font-size:14.5px;max-width:660px;
+ }
+ .verse-banner b{font-style:normal;color:var(--gold-light);font-weight:700}
+
+ .next-service-widget{
+   position:relative;z-index:2;
+   background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+   border:1px solid rgba(255,255,255,.14);border-radius:20px;
+   padding:24px 28px;margin-top:40px;
+   display:flex;flex-wrap:wrap;align-items:center;gap:24px;
+   backdrop-filter:blur(10px);
+ }
+ .ns-date{
+   text-align:center;min-width:88px;
+   background:rgba(0,0,0,.3);border:1px solid rgba(251,191,36,.2);
+   border-radius:14px;padding:12px 16px;
+ }
  .ns-day{font-size:32px;font-weight:800;color:var(--gold-light);line-height:1}
- .ns-month{font-size:13px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:#cbd5e1}
- .ns-info h3{font-size:22px;margin-bottom:4px;color:#fff}
- .ns-timer{margin-left:auto;font-family:ui-monospace,monospace;background:rgba(0,0,0,.35);padding:10px 16px;border-radius:10px;color:var(--gold-light);font-size:14px;font-weight:700}
- /* Cartes */
- .card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);border:1px solid var(--line);transition:transform .2s;position:relative}
- .card:hover{transform:translateY(-3px)}
+ .ns-month{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:#cbd5e1;margin-top:4px}
+ .ns-info h3{font-size:21px;margin-bottom:4px;color:#fff}
+ .ns-timer{
+   margin-left:auto;font-family:ui-monospace,monospace;
+   background:rgba(0,0,0,.38);border:1px solid rgba(251,191,36,.25);
+   padding:10px 16px;border-radius:12px;color:var(--gold-light);
+   font-size:14px;font-weight:700;
+ }
+ @media(max-width:720px){.ns-timer{margin-left:0;width:100%;text-align:center}}
+
+ /* Sections & Cards */
+ .card{
+   background:#fff;color:var(--ink);border-radius:var(--radius);
+   padding:26px;box-shadow:0 4px 12px rgba(0,0,0,.05);
+   border:1px solid var(--line);transition:transform .2s,box-shadow .2s;position:relative;
+ }
+ .card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.09)}
  .card-dark{background:var(--night2);color:#f8fafc;border-color:rgba(255,255,255,.1)}
  .light-sec{background:var(--cream);color:var(--ink)}
  .dark-sec{background:var(--night)}
  .dark2-sec{background:var(--night2);border-top:1px solid rgba(255,255,255,.06)}
- /* Pasteurs */
- .pastor-photo{width:110px;height:110px;border-radius:20px;object-fit:cover;margin-bottom:16px;background:#e2e8f0}
- .pastor-ph{display:flex;align-items:center;justify-content:center;font-size:40px}
+
+ /* Pastors */
+ .pastor-card{display:flex;flex-direction:column;height:100%}
+ .pastor-photo{
+   width:106px;height:106px;border-radius:20px;object-fit:cover;
+   margin-bottom:16px;background:#e2e8f0;border:2px solid rgba(217,119,6,.3);
+ }
+ .pastor-ph{display:flex;align-items:center;justify-content:center;font-size:38px}
  .pastor-role{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
- /* Cultes */
+ .pastor-meta{margin-top:auto;padding-top:14px;font-size:12.5px;color:var(--gold);font-weight:600}
+
+ /* Louange / Worship Songs & Persistent Audio Bar */
+ .song-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+ .song-card.is-playing{border-color:var(--gold-light);box-shadow:0 0 0 2px rgba(251,191,36,.35)}
+ .song-tag{
+   display:inline-flex;align-items:center;gap:6px;
+   font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+   padding:4px 10px;border-radius:99px;background:rgba(217,119,6,.14);color:var(--gold);
+   width:fit-content;
+ }
+ .song-lyrics{
+   font-size:13.5px;color:#475569;background:#f8fafc;
+   border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;
+   white-space:pre-line;
+ }
+ #audio-bar{
+   position:fixed;bottom:0;left:0;right:0;z-index:860;
+   background:rgba(15,23,42,.96);backdrop-filter:blur(12px);
+   border-top:1px solid rgba(251,191,36,.35);
+   padding:10px 20px;display:none;align-items:center;justify-content:space-between;
+   gap:14px;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.35);
+ }
+ #audio-bar.active{display:flex}
+
+ /* Schedule */
  .slot{position:relative}
  .slot .row{display:flex;justify-content:space-between;gap:10px;font-size:17px}
  .slot .tg{color:var(--gold-light);font-weight:700}
- .slot .prochain{display:none;position:absolute;top:-10px;right:16px;background:var(--gold-light);color:#0f172a;font-size:11px;font-weight:800;padding:3px 12px;border-radius:99px;letter-spacing:.05em}
+ .slot .prochain{
+   display:none;position:absolute;top:-10px;right:16px;
+   background:var(--gold-light);color:#0f172a;font-size:11px;font-weight:800;
+   padding:3px 12px;border-radius:99px;letter-spacing:.05em;
+ }
  .slot.next{border-color:var(--gold-light);box-shadow:0 0 0 1px var(--gold-light)}
  .slot.next .prochain{display:block}
- /* Formulaires */
+
+ /* Forms */
  label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
- input,select,textarea{font:inherit;background:var(--night);color:#fff;border:1px solid #475569;border-radius:10px;padding:11px 13px;width:100%}
+ input,select,textarea{
+   font:inherit;background:var(--night);color:#fff;
+   border:1px solid #475569;border-radius:10px;padding:11px 13px;width:100%;
+ }
  input::placeholder,textarea::placeholder{color:#64748b}
  .f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
  @media(max-width:520px){.f2{grid-template-columns:1fr}}
  .form-stack{display:flex;flex-direction:column;gap:14px}
  .err{color:#f87171;font-size:13px;font-weight:600;min-height:18px}
- .note{font-size:12.5px;opacity:.7}
- /* Galerie */
+ .note{font-size:12.5px;opacity:.75}
+
+ /* Gallery */
  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
  .gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:var(--night)}
  .gallery-item img,.gallery-item video{width:100%;height:100%;object-fit:cover;transition:transform .4s}
  .gallery-item:hover img,.gallery-item:hover video{transform:scale(1.05)}
- .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff;font-size:42px}
- .del-btn{position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:800;cursor:pointer;display:none;z-index:5}
+ .play-overlay{
+   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+   background:rgba(0,0,0,.35);color:#fff;font-size:42px;pointer-events:none;
+ }
+ .del-btn{
+   position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;
+   border:none;border-radius:50%;width:26px;height:26px;font-weight:800;
+   cursor:pointer;display:none;z-index:5;
+ }
  body.editing .del-btn{display:block}
+
  /* Quiz */
- .quiz-container{background:#fff;border-radius:20px;padding:30px;max-width:820px;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.08);color:var(--ink)}
- .opt{text-align:left;padding:15px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;transition:all .15s;color:var(--ink)}
+ .quiz-container{
+   background:#fff;border-radius:20px;padding:30px;max-width:820px;
+   margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.08);color:var(--ink);
+ }
+ .opt{
+   text-align:left;padding:15px;border:2px solid #e2e8f0;border-radius:12px;
+   background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;
+   transition:all .15s;color:var(--ink);
+ }
  .opt:hover:not(:disabled){border-color:var(--gold);background:#fffbeb}
  .opt.correct{background:#dcfce7;border-color:#22c55e;color:#15803d}
  .opt.wrong{background:#fee2e2;border-color:#ef4444;color:#b91c1c}
@@ -145,424 +302,609 @@
  .chip{padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:700;background:#f1f5f9;color:#475569}
  .q-opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
  @media(max-width:600px){.q-opts-grid{grid-template-columns:1fr}}
- /* Dons */
+
+ /* Donations */
  .don-icon{font-size:30px}
  .don-name{color:var(--gold-light);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
  .don-number{font-size:21px;font-weight:800;font-family:ui-monospace,monospace;letter-spacing:.02em}
  .verse{font-style:italic;color:#94a3b8;font-size:14.5px;max-width:640px;margin-top:28px}
  .verse b{color:var(--gold-light);font-style:normal}
- /* Espace membres */
- .stat-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:var(--gold-light);padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px}
+
+ /* Members & Chat */
+ .stat-chip{
+   display:inline-flex;align-items:center;gap:8px;
+   background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);
+   color:var(--gold-light);padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;
+ }
  .tabs{display:flex;gap:8px;margin-bottom:20px}
- .tab{flex:1;padding:10px;border-radius:10px;background:var(--night);border:1px solid #334155;color:#cbd5e1;font-weight:700;font-size:13.5px;cursor:pointer}
+ .tab{
+   flex:1;padding:10px;border-radius:10px;background:var(--night);
+   border:1px solid #334155;color:#cbd5e1;font-weight:700;font-size:13.5px;cursor:pointer;
+ }
  .tab.active{background:var(--gold);color:#fff;border-color:var(--gold)}
- .avatar-circle{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0}
+ .avatar-circle{
+   width:64px;height:64px;border-radius:50%;
+   background:linear-gradient(135deg,var(--gold),var(--gold-light));
+   color:#0f172a;display:flex;align-items:center;justify-content:center;
+   font-size:26px;font-weight:800;flex-shrink:0;
+ }
  .chat-box{display:flex;flex-direction:column;height:460px}
- .chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px;background:#0b1120;border-radius:12px;border:1px solid #334155;margin-bottom:12px}
- .msg{max-width:82%;padding:9px 14px;border-radius:14px;background:var(--night2);border:1px solid #334155;font-size:14px;align-self:flex-start}
+ .chat-msgs{
+   flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;
+   padding:16px;background:#0b1120;border-radius:12px;border:1px solid #334155;margin-bottom:12px;
+ }
+ .msg{
+   max-width:82%;padding:9px 14px;border-radius:14px;
+   background:var(--night2);border:1px solid #334155;font-size:14px;align-self:flex-start;
+ }
  .msg.me{align-self:flex-end;background:var(--gold);border-color:var(--gold);color:#fff}
- .msg .who{font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:2px}
- .msg.me .who{color:rgba(255,255,255,.85)}
+ .msg .who{font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:2px;display:flex;align-items:center;gap:6px}
+ .msg.me .who{color:rgba(255,255,255,.88)}
  .msg .txt{word-break:break-word;white-space:pre-wrap}
- .msg .who{display:flex;align-items:center;gap:6px}
  .msg-actions{margin-left:auto;display:inline-flex;gap:4px;padding-left:10px}
- .msg-act{background:rgba(0,0,0,.25);color:#fff;border:none;border-radius:6px;width:22px;height:22px;font-size:11px;font-weight:700;cursor:pointer;line-height:1}
+ .msg-act{
+   background:rgba(0,0,0,.25);color:#fff;border:none;border-radius:6px;
+   width:22px;height:22px;font-size:11px;font-weight:700;cursor:pointer;line-height:1;
+ }
  .msg-act:hover{background:rgba(0,0,0,.5)}
  .chat-empty{color:#64748b;font-size:13.5px;text-align:center;margin:auto}
  .chat-input-row{display:flex;gap:10px}
  .chat-input-row input{flex:1}
- .chat-lock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:#0b1120;border-radius:12px;border:1px dashed #334155;padding:30px;color:#94a3b8}
+ .chat-lock{
+   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+   text-align:center;background:#0b1120;border-radius:12px;border:1px dashed #334155;
+   padding:30px;color:#94a3b8;
+ }
  .chat-lock .lock-ico{font-size:42px}
  #chat-status{font-size:12px;color:#f87171;min-height:16px;margin-top:6px}
+
  /* Modals */
- .modal-backdrop{position:fixed;inset:0;z-index:1500;background:rgba(2,6,23,.85);display:none;align-items:center;justify-content:center;padding:16px}
+ .modal-backdrop{
+   position:fixed;inset:0;z-index:1500;background:rgba(2,6,23,.85);
+   display:none;align-items:center;justify-content:center;padding:16px;
+ }
  .modal-backdrop.active{display:flex}
- .modal-box{width:100%;max-width:600px;max-height:90vh;overflow:auto;background:var(--night);color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+ .modal-box{
+   width:100%;max-width:600px;max-height:90vh;overflow:auto;
+   background:var(--night);color:#f8fafc;border:1px solid #334155;
+   border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;
+ }
  .modal-box.wide{max-width:820px}
  .mh{display:flex;justify-content:space-between;align-items:center;color:var(--gold-light);font-weight:700}
  .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
  .b1{background:#10b981;color:#0f172a;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
  .b2{background:#334155;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
  #ms{font-size:12.5px;color:#38bdf8;min-height:16px}
- #media-modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:20px}
+ #media-modal{
+   position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.95);
+   display:none;align-items:center;justify-content:center;padding:20px;
+ }
  #media-modal.active{display:flex}
  #mm-content img,#mm-content video{max-width:90vw;max-height:85vh;border-radius:10px}
- .mm-close{position:fixed;top:20px;right:20px;color:#0f172a;background:#fff;font-size:20px;cursor:pointer;border:none;border-radius:50%;width:40px;height:40px;font-weight:800;z-index:2001}
+ .mm-close{
+   position:fixed;top:20px;right:20px;color:#0f172a;background:#fff;
+   font-size:20px;cursor:pointer;border:none;border-radius:50%;
+   width:40px;height:40px;font-weight:800;z-index:2001;
+ }
  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
- .tbl th{text-align:left;color:var(--gold-light);padding:8px 10px;border-bottom:1px solid #334155;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+ .tbl th{
+   text-align:left;color:var(--gold-light);padding:8px 10px;
+   border-bottom:1px solid #334155;font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+ }
  .tbl td{padding:8px 10px;border-bottom:1px solid #1e293b;color:#e2e8f0}
- /* Admin */
+
+ /* Admin Controls */
  .ed{display:none;position:absolute;top:10px;right:10px;z-index:10;gap:6px}
- .ed button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:700}
+ .ed button{
+   background:#fff;color:#0f172a;border:1px solid #cbd5e1;
+   border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:700;
+ }
  body.editing .ed{display:flex}
  .edbar{display:none}
  body.editing .edbar{display:inline-flex}
- body.editing [data-k]{outline:2px dashed rgba(251,191,36,.7);outline-offset:3px;cursor:text}
- #coebar{position:fixed;bottom:20px;right:20px;z-index:900;background:var(--night);padding:10px 14px;border-radius:12px;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:96vw;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid #334155;font-size:12.5px}
+ body.editing [data-k]{outline:2px dashed rgba(251,191,36,.75);outline-offset:3px;cursor:text}
+ #coebar{
+   position:fixed;bottom:68px;right:20px;z-index:900;
+   background:var(--night);padding:10px 14px;border-radius:14px;
+   display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:96vw;
+   box-shadow:0 12px 32px rgba(0,0,0,.55);border:1px solid #334155;font-size:12.5px;
+ }
  #st{color:var(--gold-light);font-weight:600}
- #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--night);color:#fff;border:1px solid #334155;padding:10px 20px;border-radius:99px;z-index:3000;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center;font-size:14px}
+ #toast{
+   position:fixed;left:50%;bottom:82px;transform:translateX(-50%);
+   background:var(--night);color:#fff;border:1px solid #334155;
+   padding:10px 20px;border-radius:99px;z-index:3000;opacity:0;
+   pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center;font-size:14px;
+ }
  #toast.show{opacity:1}
+
+ /* Extra Sections */
+ .extra-section{padding:72px 0;background:var(--night);border-top:1px solid rgba(255,255,255,.07)}
+ .extra-card{background:var(--night2);border:1px solid #334155;border-radius:16px;padding:22px;color:#f8fafc}
+ .extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+ .extra-section h2,.extra-section h3{color:#fff}
+ .extra-section p{color:#cbd5e1}
+ .extra-section .game-panel h3{color:#0f172a}
+ .extra-section input,.extra-section textarea{background:#0b1120}
+ .video-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px}
+ .video-post{background:#0b1120;border:1px solid #334155;border-radius:14px;overflow:hidden;position:relative}
+ .video-post video{display:block;width:100%;max-height:300px;background:#000}
+ .video-post-body{padding:14px}
+ .video-post small{color:#94a3b8}
+ .game-panel{background:#fff;color:var(--ink);border-radius:18px;padding:22px;margin-top:18px}
+ .game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+ .game-btn{
+   border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);
+   padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer;
+ }
+ .game-btn:hover{border-color:var(--gold);background:#fffbeb}
+ .game-btn:disabled{opacity:.55;cursor:default}
+ .memory-grid{display:grid;grid-template-columns:repeat(4,minmax(50px,1fr));gap:9px;max-width:430px;margin-top:15px}
+ .memory-card{
+   min-height:68px;border-radius:10px;border:0;background:var(--night2);
+   color:#fff;font-size:24px;cursor:pointer;transition:transform .15s,background-color .2s;
+ }
+ .memory-card.open,.memory-card.done{background:#fef3c7;color:#78350f}
+ .prayer-success{color:#86efac!important;min-height:22px}
+
  /* Footer */
- .foot{background:#020617;padding:60px 0 24px;border-top:1px solid rgba(255,255,255,.05);font-size:14px;color:#94a3b8}
+ .foot{background:#020617;padding:60px 0 32px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;color:#94a3b8}
  .foot h3,.foot h4{color:#fff;margin-bottom:14px}
  .foot a:hover{color:var(--gold-light)}
  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-/* ===== COMPLEMENTS : vidéos, jeux, prières et responsive ===== */
-.extra-section{padding:72px 0;background:var(--night);border-top:1px solid rgba(255,255,255,.07)}
-.extra-card{background:var(--night2);border:1px solid #334155;border-radius:16px;padding:22px;color:#f8fafc}
-.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.extra-section h2,.extra-section h3{color:#fff}
-.extra-section p{color:#cbd5e1}
-.extra-section .game-panel h3{color:#0f172a}
-.extra-section input,.extra-section textarea{background:#0b1120}
-.video-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px}
-.video-post{background:#0b1120;border:1px solid #334155;border-radius:14px;overflow:hidden;position:relative}
-.video-post video{display:block;width:100%;max-height:300px;background:#000}
-.video-post-body{padding:14px}
-.video-post small{color:#94a3b8}
-.game-panel{background:#fff;color:var(--ink);border-radius:18px;padding:22px;margin-top:18px}
-.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.game-btn{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);padding:12px 15px;border-radius:10px;font-weight:700;cursor:pointer}
-.game-btn:hover{border-color:var(--gold);background:#fffbeb}
-.game-btn:disabled{opacity:.55;cursor:default}
-.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(50px,1fr));gap:9px;max-width:430px;margin-top:15px}
-.memory-card{min-height:72px;border-radius:10px;border:0;background:var(--night2);color:#fff;font-size:24px;cursor:pointer}
-.memory-card.open,.memory-card.done{background:#fef3c7;color:#78350f}
-.prayer-success{color:#86efac!important;min-height:22px}
-@media(max-width:600px){.extra-section{padding:52px 0}.extra-card{padding:17px}.memory-card{min-height:58px}}
+ @media(max-width:600px){.extra-section{padding:52px 0}.extra-card{padding:17px}.memory-card{min-height:56px}}
+
+ /* ===== ESPACES (une page par bouton) ===== */
+ html.spa [data-space]:not(.space-on){display:none!important}
+ .nav-desktop a[aria-current="page"]{color:var(--gold-light);background:rgba(251,191,36,.14)}
+ main#main{min-height:calc(100vh - var(--hh) - 220px)}
+ @keyframes spaceIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ html.spa [data-space].space-on{animation:spaceIn .35s ease both}
+ .tiles{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+ .tile{display:flex;flex-direction:column;gap:6px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);transition:transform .2s,border-color .2s,box-shadow .2s}
+ .tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 24px rgba(217,119,6,.15)}
+ .tile-ico{font-size:30px;line-height:1}
+ .tile b{font-size:17px;color:#0f172a}
+ .tile small{font-size:13.5px;color:var(--muted);line-height:1.5}
 </style>
 </head>
 <body>
 <div id="coe-loader" aria-label="Chargement du site">
   <div class="logo-box loader-logo" style="width:52px;height:52px;font-size:26px">✝</div>
   <div class="spin" aria-hidden="true"></div>
-  <p style="font-size:14px;opacity:.7">Chargement…</p>
+  <p style="font-size:14px;opacity:.75">Chargement du Centre Œuvre Évangélique…</p>
 </div>
+
 <header class="hd">
   <div class="hd-inner">
     <a href="#accueil" class="brand">
       <div class="logo-box" id="brand-logo-box">✝</div>
-      <span><span id="brand-name-txt" data-k="brand.name">Centre Œuvre</span><small id="brand-sub-txt" data-k="brand.sub" style="font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--gold-light);display:block">ÉVANGÉLIQUE</small></span>
+      <span>
+        <span id="brand-name-txt" data-k="brand.name">Centre Œuvre</span>
+        <small id="brand-sub-txt" data-k="brand.sub" style="font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--gold-light);display:block">ÉVANGÉLIQUE</small>
+      </span>
     </a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
-    <nav class="nav-desktop" id="nav">
-      <a href="#accueil">Accueil</a>
-      <a href="#apropos">À propos</a>
-      <a href="#pasteurs">Pasteurs</a>
-      <a href="#visite">Cultes</a>
-      <a href="#medias">Médias</a>
-      <a href="#jeux">Jeux</a>
-      <a href="#annonces">Annonces</a>
-      <a href="#publications-video">Vidéos</a>
-      <a href="#jeux-plus">Autres jeux</a>
-      <a href="#priere">Prière</a>
-      <a href="#dons">Dons</a>
-      <a href="#membres">Membres</a>
-      <a href="#contact">Contact</a>
-      <a href="#membres" class="btn btn-gold btn-sm" style="margin-left:8px;color:#fff">Se connecter</a>
+    <nav class="nav-desktop" id="nav" aria-label="Navigation principale">
+      <a href="#accueil" data-go="accueil">Accueil</a>
+      <a href="#apropos" data-go="apropos">À propos</a>
+      <a href="#louange" data-go="louange">Louange</a>
+      <a href="#visite" data-go="visite">Cultes</a>
+      <a href="#medias" data-go="medias">Médias</a>
+      <a href="#jeux" data-go="jeux">Jeux</a>
+      <a href="#annonces" data-go="annonces">Annonces</a>
+      <a href="#priere" data-go="priere">Prière</a>
+      <a href="#dons" data-go="dons">Dons</a>
+      <a href="#membres" data-go="membres">Membres</a>
+      <a href="#contact" data-go="contact">Contact</a>
+      <a href="#membres" class="btn btn-gold btn-sm" style="margin-left:6px;color:#fff">Se connecter</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
-<!-- ACCUEIL -->
-<section class="hero" id="accueil">
-  <div class="wrap">
-    <div class="hero-content">
-      <span class="eyebrow" data-k="hero.eyebrow">Bienvenue à la maison — vous êtes chez vous</span>
-      <h1><span data-k="hero.title.start">Une famille ancrée dans la</span> <em data-k="hero.title.highlight">Foi</em><span data-k="hero.title.end">, l'Amour et la Grâce.</span></h1>
-      <p class="lead" data-k="hero.description">Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la Parole transforme les cœurs et restaure les familles.</p>
-      <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
-        <a href="#visite" class="btn btn-gold">📅 Planifier ma visite</a>
-        <a href="#membres" class="btn btn-outline">👥 Espace membres</a>
-      </div>
-    </div>
-    <div class="next-service-widget">
-      <div class="ns-date"><div class="ns-day" id="ns-day">--</div><div class="ns-month" id="ns-month">--</div></div>
-      <div class="ns-info">
-        <span class="eyebrow" style="color:#fff;opacity:.55;margin-bottom:4px">PROCHAIN RENDEZ-VOUS</span>
-        <h3 id="ns-title">Chargement…</h3>
-        <p id="ns-time" style="color:#cbd5e1;font-size:14.5px">--</p>
-      </div>
-      <div class="ns-timer" id="ns-countdown">…</div>
-    </div>
-  </div>
-</section>
-<!-- À PROPOS -->
-<section class="sec light-sec" id="apropos">
-  <div class="wrap grid grid-2" style="align-items:center">
-    <div style="position:relative">
-      <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" width="800" height="533" style="border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.12);height:auto" loading="lazy" decoding="async">
-      <div class="ed"><button type="button" id="btn-change-about-img" title="Changer la photo">✎ Photo</button></div>
-    </div>
-    <div>
-      <span class="eyebrow" data-k="about.eyebrow">Notre vision</span>
-      <h2 style="font-size:34px;margin-bottom:18px;color:#0f172a" data-k="about.title">Plus qu'une église, une famille.</h2>
-      <p class="text-muted" data-k="about.text">Nous sommes une communauté passionnée par Jésus et par les gens. Notre mission est simple : aimer Dieu, aimer les autres et servir notre ville. Que vous soyez croyant depuis longtemps ou simplement curieux, il y a une place pour vous ici.</p>
-      <div style="display:flex;gap:32px;margin-top:26px;flex-wrap:wrap">
-        <div><b style="font-size:26px;color:var(--gold)" class="member-count">—</b><br><small class="text-muted">Fidèles recensés</small></div>
-        <div><b style="font-size:26px;color:var(--gold)" id="s-count">—</b><br><small class="text-muted">Rendez-vous par semaine</small></div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ÉQUIPE PASTORALE -->
-<section class="sec light-sec" id="pasteurs" style="background:var(--soft);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sh">
-      <div>
-        <span class="eyebrow" data-k="pastors.eyebrow">Équipe pastorale</span>
-        <h2 style="color:#0f172a" data-k="pastors.title">Des serviteurs à votre écoute</h2>
-        <p class="lead" data-k="pastors.description">Une équipe dévouée qui enseigne, accompagne et prie avec vous au quotidien.</p>
-      </div>
-      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="pastors">+ Ajouter un pasteur</button></span>
-    </div>
-    <div class="grid grid-3" id="l-pastors"></div>
-  </div>
-</section>
-<!-- CULTES & VISITE -->
-<section class="sec dark-sec" id="visite">
-  <div class="wrap">
-    <div class="sh">
-      <div>
-        <span class="eyebrow" data-k="schedule.eyebrow">Cultes & visite</span>
-        <h2 data-k="schedule.title">Planifiez votre visite</h2>
-        <p class="lead" data-k="schedule.description">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
-      </div>
-      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="schedule">+ Ajouter un culte</button></span>
-    </div>
-    <div class="grid grid-2">
-      <div>
-        <h3 style="margin-bottom:16px;font-size:21px">Horaires des cultes</h3>
-        <div style="display:grid;gap:14px" id="l-schedule"></div>
-      </div>
-      <form class="card card-dark form-stack" id="visit-form" novalidate>
-        <h3>Je prépare ma venue</h3>
-        <label><span>Nom complet</span><input id="v-name" autocomplete="name" placeholder="Votre nom"></label>
-        <label><span>Téléphone</span><input id="v-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
-        <div class="f2">
-          <label><span>Date souhaitée</span><input id="v-date" type="date"></label>
-          <label><span>Culte</span><select id="v-time"></select></label>
+  <!-- ACCUEIL -->
+  <section class="hero" id="accueil" data-space="accueil">
+    <div class="wrap">
+      <div class="hero-content">
+        <span class="eyebrow" data-k="hero.eyebrow">Bienvenue à la maison — vous êtes chez vous</span>
+        <h1>
+          <span data-k="hero.title.start">Une famille ancrée dans la</span>
+          <em data-k="hero.title.highlight">Foi</em><span data-k="hero.title.end">, l'Amour et la Grâce.</span>
+        </h1>
+        <p class="lead" data-k="hero.description">
+          Au Centre Œuvre Évangélique à Abidjan, nous croyons que chaque vie a un but divin. Rejoignez une communauté authentique où la louange élève les cœurs et où la Parole transforme les familles.
+        </p>
+        <div class="verse-banner">
+          <span data-k="hero.verse">« Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance. »</span>
+          <b data-k="hero.verse.ref"> — Jérémie 29:11</b>
         </div>
-        <label><span>Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
-        <label><span>Message (facultatif)</span><textarea id="v-msg" rows="2" placeholder="Une question, un besoin de prière…"></textarea></label>
-        <button type="submit" class="btn btn-gold">💬 Envoyer par WhatsApp</button>
-        <p class="note">Votre demande est transmise directement à l'équipe d'accueil.</p>
-      </form>
-    </div>
-  </div>
-</section>
-<!-- MÉDIAS -->
-<section class="sec dark2-sec" id="medias">
-  <div class="wrap">
-    <div class="sh">
-      <div>
-        <span class="eyebrow" data-k="media.eyebrow">Galerie</span>
-        <h2 data-k="media.title">Photos & vidéos</h2>
-        <p class="lead" data-k="media.description">Revivez la louange, la communion et la joie partagée.</p>
-      </div>
-      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" id="add-media-btn">+ Ajouter photo / vidéo</button></span>
-    </div>
-    <div class="gallery-grid" id="l-medias"></div>
-    <p id="medias-empty" class="text-muted" style="text-align:center;padding:40px">Aucun média pour le moment. L'administrateur peut en ajouter via le mode édition.</p>
-  </div>
-</section>
-<!-- JEUX -->
-<section class="sec light-sec" id="jeux">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:36px">
-      <span class="eyebrow" data-k="quiz.eyebrow">Espace ludique</span>
-      <h2 style="color:#0f172a" data-k="quiz.title">Quiz biblique</h2>
-      <p class="lead" style="margin:12px auto 0" data-k="quiz.description">Testez vos connaissances seul ou en famille !</p>
-      <span class="edbar" style="justify-content:center;margin-top:14px"><button type="button" class="btn btn-gold btn-sm" data-add="quiz">+ Ajouter une question</button></span>
-    </div>
-    <div class="quiz-container">
-      <div class="flex justify-between wrap-flex" style="margin-bottom:18px">
-        <div class="flex"><span class="chip">Score : <b id="q-score">0</b></span><span class="chip">Série : <b id="q-streak">0</b></span></div>
-        <div class="flex">
-          <button type="button" class="btn btn-sm" id="bo-50" style="background:#e0e7ff;color:#1e1b4b">🎯 50/50 (<span id="n-50">2</span>)</button>
-          <button type="button" class="btn btn-sm" id="bo-hint" style="background:#fef3c7;color:#92400e">💡 Indice (<span id="n-hint">2</span>)</button>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#visite" class="btn btn-gold">📅 Planifier ma visite</a>
+          <a href="#louange" class="btn btn-outline">🎵 Louange & chants</a>
+          <a href="#pasteurs" class="btn btn-outline">🙏 Équipe pastorale</a>
+          <a href="#membres" class="btn btn-outline">👥 Espace membres</a>
         </div>
       </div>
-      <h3 id="q-text" style="font-size:20px;margin-bottom:20px;color:#0f172a">…</h3>
-      <div id="q-hint" style="display:none;background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px"></div>
-      <div id="q-opts" class="q-opts-grid"></div>
-      <div id="q-fb" style="margin-top:16px;font-weight:700;text-align:center;min-height:24px;font-size:14px"></div>
-      <div class="flex justify-between" style="margin-top:20px">
-        <button type="button" class="btn btn-sm" id="q-reset" style="background:#f1f5f9;color:#334155">Nouvelle partie</button>
-        <button type="button" class="btn btn-gold btn-sm" id="q-next">Question suivante →</button>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ANNONCES MODIFIABLES PAR L'ADMINISTRATEUR -->
-<section class="sec light-sec" id="annonces" style="background:var(--soft);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sh">
-      <div>
-        <span class="eyebrow" data-k="announcements.eyebrow">Vie de l'église</span>
-        <h2 style="color:#0f172a" data-k="announcements.title">Actualités et annonces</h2>
-        <p class="lead" data-k="announcements.description">Retrouvez ici les nouvelles, informations et activités de notre communauté.</p>
-      </div>
-      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="announcements">+ Ajouter une annonce</button></span>
-    </div>
-    <div class="grid grid-3" id="l-announcements"></div>
-    <p id="announcements-empty" class="text-muted" style="text-align:center;padding:24px">Aucune annonce pour le moment.</p>
-  </div>
-</section>
-<!-- DONS -->
-<section class="sec dark-sec" id="dons">
-  <div class="wrap">
-    <div class="sh">
-      <div>
-        <span class="eyebrow" data-k="donations.eyebrow">Offrandes & dîmes</span>
-        <h2 data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
-        <p class="lead" data-k="donations.description">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
-      </div>
-      <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="donations">+ Moyen de don</button></span>
-    </div>
-    <div class="grid grid-3" id="l-donations"></div>
-    <p class="verse">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. » <b>2 Corinthiens 9:7</b></p>
-  </div>
-</section>
-<!-- ESPACE MEMBRES -->
-<section class="sec dark2-sec" id="membres">
-  <div class="wrap">
-    <div class="sh">
-      <div>
-        <span class="eyebrow" data-k="members.eyebrow">Communauté</span>
-        <h2 data-k="members.title">Espace membres</h2>
-        <p class="lead" data-k="members.description">Inscrivez-vous pour être recensé parmi les fidèles de l'église et rejoindre la discussion entre membres.</p>
-      </div>
-      <span class="stat-chip">👥 <span class="member-count">—</span> fidèles recensés</span>
-    </div>
-    <div class="grid grid-2" style="align-items:start">
-      <!-- Connexion / Inscription -->
-      <div class="card card-dark" id="auth-card">
-        <div class="tabs">
-          <button type="button" class="tab active" id="tab-login">Connexion</button>
-          <button type="button" class="tab" id="tab-signup">Inscription</button>
+
+      <div class="next-service-widget">
+        <div class="ns-date">
+          <div class="ns-day" id="ns-day">--</div>
+          <div class="ns-month" id="ns-month">--</div>
         </div>
-        <form id="login-form" class="form-stack">
-          <label><span>E-mail</span><input id="l-email" type="email" autocomplete="username" required></label>
-          <label><span>Mot de passe</span><input id="l-pass" type="password" autocomplete="current-password" required></label>
-          <p class="err" id="l-err"></p>
-          <button type="submit" class="btn btn-gold">Se connecter</button>
-        </form>
-        <form id="signup-form" class="form-stack" style="display:none">
-          <label><span>Nom complet</span><input id="s-name" autocomplete="name" required placeholder="Ex. Aya Kouadio"></label>
-          <label><span>E-mail</span><input id="s-email" type="email" autocomplete="email" required></label>
+        <div class="ns-info">
+          <span class="eyebrow" style="color:#fff;opacity:.6;margin-bottom:4px">PROCHAIN RENDEZ-VOUS</span>
+          <h3 id="ns-title">Chargement…</h3>
+          <p id="ns-time" style="color:#cbd5e1;font-size:14.5px">--</p>
+        </div>
+        <div class="ns-timer" id="ns-countdown">…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORER LE SITE (accueil) -->
+  <section class="sec light-sec" id="explorer" data-space="accueil">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:34px">
+        <span class="eyebrow">Explorer le site</span>
+        <h2 style="color:#0f172a">Trouvez votre espace</h2>
+        <p class="lead" style="margin:12px auto 0">Chaque espace a sa propre page : choisissez celui qui vous correspond.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#visite"><span class="tile-ico">📅</span><b>Cultes &amp; visite</b><small>Horaires, prochain culte et préparation de votre venue.</small></a>
+        <a class="tile" href="#louange"><span class="tile-ico">🎵</span><b>Louange &amp; chants</b><small>Écoutez les chants et suivez les paroles.</small></a>
+        <a class="tile" href="#priere"><span class="tile-ico">🙏</span><b>Prière</b><small>Confiez-nous votre intention de prière.</small></a>
+        <a class="tile" href="#jeux"><span class="tile-ico">🎮</span><b>Jeux bibliques</b><small>Quiz, vrai ou faux et jeu de mémoire.</small></a>
+        <a class="tile" href="#medias"><span class="tile-ico">🎬</span><b>Photos &amp; vidéos</b><small>La galerie et les vidéos de la communauté.</small></a>
+        <a class="tile" href="#annonces"><span class="tile-ico">📣</span><b>Annonces</b><small>Actualités et activités de l'église.</small></a>
+        <a class="tile" href="#dons"><span class="tile-ico">💝</span><b>Dons</b><small>Soutenir l'œuvre par vos offrandes et dîmes.</small></a>
+        <a class="tile" href="#membres"><span class="tile-ico">👥</span><b>Espace membres</b><small>Inscription, recensement et discussion.</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="sec light-sec" id="apropos" data-space="apropos">
+    <div class="wrap grid grid-2" style="align-items:center">
+      <div style="position:relative">
+        <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" width="800" height="533" style="border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.12);height:auto" loading="lazy" decoding="async">
+        <div class="ed"><button type="button" id="btn-change-about-img" title="Changer la photo">✎ Photo</button></div>
+      </div>
+      <div>
+        <span class="eyebrow" data-k="about.eyebrow">Notre vision</span>
+        <h2 style="font-size:34px;margin-bottom:18px;color:#0f172a" data-k="about.title">Plus qu'une église, une famille.</h2>
+        <p class="text-muted" data-k="about.text">
+          Nous sommes une communauté passionnée par Jésus et par les gens. Notre mission est simple : aimer Dieu, aimer les autres et servir notre ville. Que vous soyez croyant depuis longtemps ou simplement curieux, il y a une place pour vous ici.
+        </p>
+        <div style="display:flex;gap:32px;margin-top:26px;flex-wrap:wrap">
+          <div><b style="font-size:26px;color:var(--gold)" class="member-count">—</b><br><small class="text-muted">Fidèles recensés</small></div>
+          <div><b style="font-size:26px;color:var(--gold)" id="s-count">—</b><br><small class="text-muted">Rendez-vous par semaine</small></div>
+          <div><b style="font-size:26px;color:var(--gold)" id="w-count">—</b><br><small class="text-muted">Chants de louange</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉQUIPE PASTORALE -->
+  <section class="sec light-sec" id="pasteurs" data-space="apropos" style="background:var(--soft);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="pastors.eyebrow">Équipe pastorale</span>
+          <h2 style="color:#0f172a" data-k="pastors.title">Des serviteurs à votre écoute</h2>
+          <p class="lead" data-k="pastors.description">Une équipe dévouée qui enseigne, accompagne et prie avec vous au quotidien.</p>
+        </div>
+        <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="pastors">+ Ajouter un pasteur</button></span>
+      </div>
+      <div class="grid grid-3" id="l-pastors"></div>
+    </div>
+  </section>
+
+  <!-- LOUANGE & CHANTS -->
+  <section class="sec dark-sec" id="louange" data-space="louange">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="worship.eyebrow">Adoration & louange</span>
+          <h2 data-k="worship.title">Chants, cantiques & méditation musicale</h2>
+          <p class="lead" data-k="worship.description">Élevez votre âme avec les chants de notre communauté et suivez les paroles clés d'adoration.</p>
+        </div>
+        <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="worship">+ Ajouter un chant</button></span>
+      </div>
+      <div class="grid grid-3" id="l-worship"></div>
+    </div>
+  </section>
+
+  <!-- CULTES & VISITE -->
+  <section class="sec dark2-sec" id="visite" data-space="visite">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="schedule.eyebrow">Cultes & visite</span>
+          <h2 data-k="schedule.title">Planifiez votre visite</h2>
+          <p class="lead" data-k="schedule.description">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
+        </div>
+        <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="schedule">+ Ajouter un culte</button></span>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <h3 style="margin-bottom:16px;font-size:21px">Horaires des cultes</h3>
+          <div style="display:grid;gap:14px" id="l-schedule"></div>
+        </div>
+        <form class="card card-dark form-stack" id="visit-form" novalidate>
+          <h3>Je prépare ma venue</h3>
+          <label><span>Nom complet</span><input id="v-name" autocomplete="name" placeholder="Votre nom"></label>
+          <label><span>Téléphone</span><input id="v-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
           <div class="f2">
-            <label><span>Téléphone (facultatif)</span><input id="s-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
-            <label><span>Commune</span>
-              <select id="s-commune">
-                <option value="">— Choisir —</option>
-                <option>Abobo</option><option>Adjamé</option><option>Attécoubé</option><option>Cocody</option><option>Koumassi</option><option>Marcory</option><option>Plateau</option><option>Port-Bouët</option><option>Treichville</option><option>Yopougon</option><option>Anyama</option><option>Bingerville</option><option>Songon</option><option>Autre / hors Abidjan</option>
-              </select>
-            </label>
+            <label><span>Date souhaitée</span><input id="v-date" type="date"></label>
+            <label><span>Culte</span><select id="v-time"></select></label>
           </div>
-          <label><span>Mot de passe (6 caractères min.)</span><input id="s-pass" type="password" minlength="6" autocomplete="new-password" required></label>
-          <p class="err" id="s-err"></p>
-          <button type="submit" class="btn btn-gold" id="s-submit">✨ Rejoindre la communauté</button>
-          <p class="note">Votre inscription vous ajoute au recensement des fidèles du Centre Œuvre Évangélique.</p>
+          <label><span>Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
+          <label><span>Message (facultatif)</span><textarea id="v-msg" rows="2" placeholder="Une question, un besoin de prière…"></textarea></label>
+          <button type="submit" class="btn btn-gold">💬 Envoyer par WhatsApp</button>
+          <p class="note">Votre demande est transmise directement à l'équipe d'accueil.</p>
         </form>
       </div>
-      <!-- Profil (connecté) -->
-      <div class="card card-dark form-stack" id="profile-card" style="display:none">
-        <div class="flex" style="gap:16px">
-          <div class="avatar-circle" id="p-avatar">?</div>
-          <div>
-            <h3 id="p-name" style="font-size:20px">—</h3>
-            <p class="text-muted" id="p-meta" style="font-size:13.5px;color:#94a3b8">—</p>
+    </div>
+  </section>
+
+  <!-- MÉDIAS -->
+  <section class="sec dark-sec" id="medias" data-space="medias">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="media.eyebrow">Galerie</span>
+          <h2 data-k="media.title">Photos & vidéos</h2>
+          <p class="lead" data-k="media.description">Revivez la louange, la communion et la joie partagée.</p>
+        </div>
+        <span class="edbar"><button type="button" class="btn btn-gold btn-sm" id="add-media-btn">+ Ajouter photo / vidéo</button></span>
+      </div>
+      <div class="gallery-grid" id="l-medias"></div>
+      <p id="medias-empty" class="text-muted" style="text-align:center;padding:40px">Aucun média pour le moment. L'administrateur peut en ajouter via le mode édition.</p>
+    </div>
+  </section>
+
+  <!-- JEUX -->
+  <section class="sec light-sec" id="jeux" data-space="jeux">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:36px">
+        <span class="eyebrow" data-k="quiz.eyebrow">Espace ludique</span>
+        <h2 style="color:#0f172a" data-k="quiz.title">Quiz biblique</h2>
+        <p class="lead" style="margin:12px auto 0" data-k="quiz.description">Testez vos connaissances seul ou en famille !</p>
+        <span class="edbar" style="justify-content:center;margin-top:14px"><button type="button" class="btn btn-gold btn-sm" data-add="quiz">+ Ajouter une question</button></span>
+      </div>
+      <div class="quiz-container">
+        <div class="flex justify-between wrap-flex" style="margin-bottom:18px">
+          <div class="flex"><span class="chip">Score : <b id="q-score">0</b></span><span class="chip">Série : <b id="q-streak">0</b></span></div>
+          <div class="flex">
+            <button type="button" class="btn btn-sm" id="bo-50" style="background:#e0e7ff;color:#1e1b4b">🎯 50/50 (<span id="n-50">2</span>)</button>
+            <button type="button" class="btn btn-sm" id="bo-hint" style="background:#fef3c7;color:#92400e">💡 Indice (<span id="n-hint">2</span>)</button>
           </div>
         </div>
-        <p style="font-size:14.5px;color:#cbd5e1">Bienvenue dans la famille ! Vous faites partie des <b class="member-count" style="color:var(--gold-light)">—</b> fidèles recensés. Échangez avec les autres membres dans la discussion ci-contre. 🙏</p>
-        <div class="flex wrap-flex">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Se déconnecter</button>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-census" style="display:none">📋 Voir le recensement</button>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-admins" style="display:none">👑 Gérer les administrateurs</button>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-prayers" style="display:none">🙏 Intentions de prière</button>
+        <h3 id="q-text" style="font-size:20px;margin-bottom:20px;color:#0f172a">…</h3>
+        <div id="q-hint" style="display:none;background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px"></div>
+        <div id="q-opts" class="q-opts-grid"></div>
+        <div id="q-fb" style="margin-top:16px;font-weight:700;text-align:center;min-height:24px;font-size:14px"></div>
+        <div class="flex justify-between" style="margin-top:20px">
+          <button type="button" class="btn btn-sm" id="q-reset" style="background:#f1f5f9;color:#334155">Nouvelle partie</button>
+          <button type="button" class="btn btn-gold btn-sm" id="q-next">Question suivante →</button>
         </div>
       </div>
-      <!-- Discussion -->
-      <div class="card card-dark">
-        <h3 style="margin-bottom:14px;font-size:19px">💬 Discussion des membres</h3>
-        <div class="chat-box">
-          <div class="chat-lock" id="chat-lock">
-            <span class="lock-ico">🔒</span>
-            <p>La discussion est réservée aux membres connectés.<br>Connectez-vous ou inscrivez-vous pour participer.</p>
-            <button type="button" class="btn btn-gold btn-sm" id="lock-btn">Se connecter</button>
+    </div>
+  </section>
+
+  <!-- ANNONCES MODIFIABLES PAR L'ADMINISTRATEUR -->
+  <section class="sec light-sec" id="annonces" data-space="annonces" style="background:var(--soft);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="announcements.eyebrow">Vie de l'église</span>
+          <h2 style="color:#0f172a" data-k="announcements.title">Actualités et annonces</h2>
+          <p class="lead" data-k="announcements.description">Retrouvez ici les nouvelles, informations et activités de notre communauté.</p>
+        </div>
+        <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="announcements">+ Ajouter une annonce</button></span>
+      </div>
+      <div class="grid grid-3" id="l-announcements"></div>
+      <p id="announcements-empty" class="text-muted" style="text-align:center;padding:24px">Aucune annonce pour le moment.</p>
+    </div>
+  </section>
+
+  <!-- DONS -->
+  <section class="sec dark-sec" id="dons" data-space="dons">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="donations.eyebrow">Offrandes & dîmes</span>
+          <h2 data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
+          <p class="lead" data-k="donations.description">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
+        </div>
+        <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="donations">+ Moyen de don</button></span>
+      </div>
+      <div class="grid grid-3" id="l-donations"></div>
+      <p class="verse">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. » <b>2 Corinthiens 9:7</b></p>
+    </div>
+  </section>
+
+  <!-- ESPACE MEMBRES -->
+  <section class="sec dark2-sec" id="membres" data-space="membres">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow" data-k="members.eyebrow">Communauté</span>
+          <h2 data-k="members.title">Espace membres</h2>
+          <p class="lead" data-k="members.description">Inscrivez-vous pour être recensé parmi les fidèles de l'église et rejoindre la discussion entre membres.</p>
+        </div>
+        <span class="stat-chip">👥 <span class="member-count">—</span> fidèles recensés</span>
+      </div>
+      <div class="grid grid-2" style="align-items:start">
+        <!-- Connexion / Inscription -->
+        <div class="card card-dark" id="auth-card">
+          <div class="tabs">
+            <button type="button" class="tab active" id="tab-login">Connexion</button>
+            <button type="button" class="tab" id="tab-signup">Inscription</button>
           </div>
-          <div id="chat-ui" style="display:none;flex:1;flex-direction:column;min-height:0">
-            <div class="chat-msgs" id="chat-msgs"></div>
-            <div class="chat-input-row">
-              <input id="chat-input" maxlength="600" placeholder="Écrire un message d'encouragement…" aria-label="Message">
-              <button type="button" class="btn btn-gold btn-sm" id="chat-send">Envoyer</button>
+          <form id="login-form" class="form-stack">
+            <label><span>E-mail</span><input id="l-email" type="email" autocomplete="username" required></label>
+            <label><span>Mot de passe</span><input id="l-pass" type="password" autocomplete="current-password" required></label>
+            <p class="err" id="l-err"></p>
+            <button type="submit" class="btn btn-gold">Se connecter</button>
+          </form>
+          <form id="signup-form" class="form-stack" style="display:none">
+            <label><span>Nom complet</span><input id="s-name" autocomplete="name" required placeholder="Ex. Aya Kouadio"></label>
+            <label><span>E-mail</span><input id="s-email" type="email" autocomplete="email" required></label>
+            <div class="f2">
+              <label><span>Téléphone (facultatif)</span><input id="s-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
+              <label><span>Commune</span>
+                <select id="s-commune">
+                  <option value="">— Choisir —</option>
+                  <option>Abobo</option><option>Adjamé</option><option>Attécoubé</option><option>Cocody</option><option>Koumassi</option><option>Marcory</option><option>Plateau</option><option>Port-Bouët</option><option>Treichville</option><option>Yopougon</option><option>Anyama</option><option>Bingerville</option><option>Songon</option><option>Autre / hors Abidjan</option>
+                </select>
+              </label>
             </div>
-            <p id="chat-status"></p>
+            <label><span>Mot de passe (6 caractères min.)</span><input id="s-pass" type="password" minlength="6" autocomplete="new-password" required></label>
+            <p class="err" id="s-err"></p>
+            <button type="submit" class="btn btn-gold" id="s-submit">✨ Rejoindre la communauté</button>
+            <p class="note">Votre inscription vous ajoute au recensement des fidèles du Centre Œuvre Évangélique.</p>
+          </form>
+        </div>
+
+        <!-- Profil (connecté) -->
+        <div class="card card-dark form-stack" id="profile-card" style="display:none">
+          <div class="flex" style="gap:16px">
+            <div class="avatar-circle" id="p-avatar">?</div>
+            <div>
+              <h3 id="p-name" style="font-size:20px">—</h3>
+              <p class="text-muted" id="p-meta" style="font-size:13.5px;color:#94a3b8">—</p>
+            </div>
+          </div>
+          <p style="font-size:14.5px;color:#cbd5e1">Bienvenue dans la famille ! Vous faites partie des <b class="member-count" style="color:var(--gold-light)">—</b> fidèles recensés. Échangez avec les autres membres dans la discussion ci-contre. 🙏</p>
+          <div class="flex wrap-flex">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Se déconnecter</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-census" style="display:none">📋 Voir le recensement</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-admins" style="display:none">👑 Gérer les administrateurs</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-prayers" style="display:none">🙏 Intentions de prière</button>
+          </div>
+        </div>
+
+        <!-- Discussion -->
+        <div class="card card-dark">
+          <h3 style="margin-bottom:14px;font-size:19px">💬 Discussion des membres</h3>
+          <div class="chat-box">
+            <div class="chat-lock" id="chat-lock">
+              <span class="lock-ico">🔒</span>
+              <p>La discussion est réservée aux membres connectés.<br>Connectez-vous ou inscrivez-vous pour participer.</p>
+              <button type="button" class="btn btn-gold btn-sm" id="lock-btn">Se connecter</button>
+            </div>
+            <div id="chat-ui" style="display:none;flex:1;flex-direction:column;min-height:0">
+              <div class="chat-msgs" id="chat-msgs"></div>
+              <div class="chat-input-row">
+                <input id="chat-input" maxlength="600" placeholder="Écrire un message d'encouragement…" aria-label="Message">
+                <button type="button" class="btn btn-gold btn-sm" id="chat-send">Envoyer</button>
+              </div>
+              <p id="chat-status"></p>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-</main>
-<!-- ===== COMPLEMENTS DU SITE : PUBLICATIONS VIDÉO ===== -->
-<section class="extra-section" id="publications-video">
-  <div class="wrap">
-    <div class="sh"><div><span class="eyebrow">La communauté en image</span><h2>Partagez vos vidéos</h2><p class="lead">Les membres connectés peuvent publier une vidéo de témoignage, de louange ou d'un événement de l'église.</p></div></div>
-    <div class="extra-grid">
-      <div class="extra-card">
-        <h3>＋ Publier une vidéo</h3>
-        <p style="font-size:13px;margin:8px 0 16px">Connectez-vous à l'espace membres avant de publier. Formats vidéo acceptés selon les capacités du navigateur. Taille maximale : 100 Mo.</p>
-        <form id="community-video-form" class="form-stack">
-          <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
-          <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="3" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
-          <label><span>Fichier vidéo</span><input id="community-video-file" type="file" accept="video/*" required></label>
-          <button class="btn btn-gold" id="community-video-submit" type="submit">Publier la vidéo</button>
-          <p class="note" id="community-video-status" aria-live="polite">La publication est réservée aux membres connectés.</p>
+  </section>
+
+  <!-- PUBLICATIONS VIDÉO COMMUNAUTAIRES -->
+  <section class="extra-section" id="publications-video" data-space="medias">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow">La communauté en image</span>
+          <h2>Partagez vos vidéos</h2>
+          <p class="lead">Les membres connectés peuvent publier une vidéo de témoignage, de louange ou d'un événement de l'église.</p>
+        </div>
+      </div>
+      <div class="extra-grid">
+        <div class="extra-card">
+          <h3>＋ Publier une vidéo</h3>
+          <p style="font-size:13px;margin:8px 0 16px">Connectez-vous à l'espace membres avant de publier. Formats vidéo acceptés selon les capacités du navigateur. Taille maximale : 100 Mo.</p>
+          <form id="community-video-form" class="form-stack">
+            <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
+            <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="3" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
+            <label><span>Fichier vidéo</span><input id="community-video-file" type="file" accept="video/*" required></label>
+            <button class="btn btn-gold" id="community-video-submit" type="submit">Publier la vidéo</button>
+            <p class="note" id="community-video-status" aria-live="polite">La publication est réservée aux membres connectés.</p>
+          </form>
+        </div>
+        <div class="extra-card">
+          <h3>Règles de publication</h3>
+          <ul style="padding-left:20px;color:#cbd5e1;margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li>
+            <li>Demandez l'autorisation des personnes visibles dans la vidéo.</li>
+            <li>Ne publiez aucune information personnelle ou confidentielle.</li>
+            <li>L'équipe de l'église peut retirer un contenu inapproprié.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="margin-top:34px">Vidéos partagées par la communauté</h3>
+      <div id="community-video-feed" class="video-feed"><p>Chargement des publications…</p></div>
+    </div>
+  </section>
+
+  <!-- JEUX BIBLIQUES COMPLÉMENTAIRES -->
+  <section class="extra-section light-sec" id="jeux-plus" data-space="jeux" style="background:var(--cream);color:var(--ink)">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow">Apprendre en s'amusant</span>
+          <h2 style="color:#0f172a">Autres jeux bibliques</h2>
+          <p class="lead">En complément du quiz biblique, découvrez le vrai ou faux et le jeu de mémoire.</p>
+        </div>
+      </div>
+      <div class="extra-grid">
+        <div class="game-panel">
+          <h3>⚖️ Vrai ou faux biblique</h3>
+          <p id="tf-question" style="font-weight:700;margin-top:14px;color:#1e293b">La Bible contient 66 livres.</p>
+          <div class="game-actions">
+            <button class="game-btn" id="tf-true" type="button">Vrai</button>
+            <button class="game-btn" id="tf-false" type="button">Faux</button>
+            <button class="game-btn" id="tf-next" type="button">Question suivante</button>
+          </div>
+          <p id="tf-feedback" aria-live="polite" style="margin-top:12px;color:#475569"></p>
+          <p style="margin-top:8px;color:#475569">Score : <b id="tf-score">0</b></p>
+        </div>
+        <div class="game-panel">
+          <h3>🧠 Jeu de mémoire</h3>
+          <p style="margin-top:8px;color:#475569">Retrouvez les paires de symboles identiques.</p>
+          <div id="memory-grid" class="memory-grid"></div>
+          <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
+          <p id="memory-status" aria-live="polite" style="margin-top:10px;color:#475569">Paires trouvées : 0/8</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMANDE DE PRIÈRE -->
+  <section class="extra-section" id="priere" data-space="priere">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow">Nous sommes à votre écoute</span>
+          <h2>Besoin de prière ?</h2>
+          <p class="lead">Vous pouvez transmettre une intention de prière à l'équipe pastorale.</p>
+        </div>
+      </div>
+      <div class="extra-card" style="max-width:720px">
+        <form id="prayer-form" class="form-stack">
+          <label><span>Votre nom (facultatif)</span><input id="prayer-name" maxlength="80" placeholder="Votre nom"></label>
+          <label><span>Votre intention de prière</span><textarea id="prayer-text" rows="4" maxlength="1200" required placeholder="Écrivez votre demande de prière…"></textarea></label>
+          <label style="display:flex;flex-direction:row;align-items:center;gap:9px">
+            <input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle
+          </label>
+          <button type="submit" class="btn btn-gold" id="prayer-submit">Envoyer mon intention</button>
+          <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
         </form>
       </div>
-      <div class="extra-card"><h3>Règles de publication</h3><ul style="padding-left:20px;color:#cbd5e1;margin-top:12px"><li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li><li>Demandez l'autorisation des personnes visibles dans la vidéo.</li><li>Ne publiez aucune information personnelle ou confidentielle.</li><li>L'équipe de l'église peut retirer un contenu inapproprié.</li></ul></div>
     </div>
-    <h3 style="margin-top:34px">Vidéos partagées par la communauté</h3>
-    <div id="community-video-feed" class="video-feed"><p>Chargement des publications…</p></div>
-  </div>
-</section>
-<!-- ===== JEUX BIBLIQUES COMPLÉMENTAIRES ===== -->
-<section class="extra-section light-sec" id="jeux-plus" style="background:var(--cream);color:var(--ink)">
-  <div class="wrap">
-    <div class="sh"><div><span class="eyebrow">Apprendre en s'amusant</span><h2 style="color:#0f172a">Autres jeux bibliques</h2><p class="lead">En complément du quiz biblique, découvrez le vrai ou faux et le jeu de mémoire.</p></div></div>
-    <div class="extra-grid">
-      <div class="game-panel">
-        <h3>⚖️ Vrai ou faux biblique</h3><p id="tf-question" style="font-weight:700;margin-top:14px;color:#1e293b">La Bible contient 66 livres.</p>
-        <div class="game-actions"><button class="game-btn" id="tf-true" type="button">Vrai</button><button class="game-btn" id="tf-false" type="button">Faux</button><button class="game-btn" id="tf-next" type="button">Question suivante</button></div>
-        <p id="tf-feedback" aria-live="polite" style="margin-top:12px;color:#475569"></p><p style="margin-top:8px;color:#475569">Score : <b id="tf-score">0</b></p>
-      </div>
-      <div class="game-panel">
-        <h3>🧠 Jeu de mémoire</h3><p style="margin-top:8px;color:#475569">Retrouvez les paires de symboles identiques.</p>
-        <div id="memory-grid" class="memory-grid"></div>
-        <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
-        <p id="memory-status" aria-live="polite" style="margin-top:10px;color:#475569">Paires trouvées : 0/8</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ===== DEMANDE DE PRIÈRE ===== -->
-<section class="extra-section" id="priere">
-  <div class="wrap">
-    <div class="sh"><div><span class="eyebrow">Nous sommes à votre écoute</span><h2>Besoin de prière ?</h2><p class="lead">Vous pouvez transmettre une intention de prière à l'équipe pastorale.</p></div></div>
-    <div class="extra-card" style="max-width:700px">
-      <form id="prayer-form" class="form-stack">
-        <label><span>Votre nom (facultatif)</span><input id="prayer-name" maxlength="80" placeholder="Votre nom"></label>
-        <label><span>Votre intention de prière</span><textarea id="prayer-text" rows="4" maxlength="1200" required placeholder="Écrivez votre demande de prière…"></textarea></label>
-        <label style="display:flex;flex-direction:row;align-items:center;gap:9px"><input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle</label>
-        <button type="submit" class="btn btn-gold" id="prayer-submit">Envoyer mon intention</button>
-        <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
-      </form>
-    </div>
-  </div>
-</section>
-<!-- CONTACT -->
+  </section>
+</main>
+
+<!-- CONTACT / FOOTER -->
 <footer class="foot" id="contact">
   <div class="wrap grid grid-3">
     <div>
@@ -572,28 +914,50 @@
     <div>
       <h4>Liens rapides</h4>
       <p style="display:flex;flex-direction:column;gap:6px">
+        <a href="#louange">Louange & chants</a>
         <a href="#pasteurs">Équipe pastorale</a>
         <a href="#visite">Horaires des cultes</a>
+        <a href="#priere">Demande de prière</a>
         <a href="#dons">Faire un don</a>
         <a href="#membres">Espace membres</a>
       </p>
     </div>
     <div>
       <h4>Contact</h4>
-      <p><a href="tel:+2252700000000" data-k="contact.phone">+225 27 00 00 00 00</a><br><a href="mailto:contact@centre-oeuvre-evangelique.org" data-k="contact.email">contact@centre-oeuvre-evangelique.org</a></p>
+      <p>
+        <a href="tel:+2252700000000" data-k="contact.phone">+225 27 00 00 00 00</a><br>
+        <a href="mailto:contact@centre-oeuvre-evangelique.org" data-k="contact.email">contact@centre-oeuvre-evangelique.org</a>
+      </p>
     </div>
   </div>
   <div style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">
     <span data-k="footer.copy">© 2026 Centre Œuvre Évangélique — Fait avec ❤️ et foi à Abidjan.</span>
-    <a href="#membres" id="admin-link" style="margin-left:10px;opacity:.5;font-size:12px">Administration</a>
+    <a href="#membres" id="admin-link" style="margin-left:12px;opacity:.7;font-size:12px;text-decoration:underline">Administration</a>
   </div>
 </footer>
-<!-- Modal média -->
+
+<!-- LECTEUR AUDIO DE LOUANGE PERSISTANT -->
+<div id="audio-bar" role="region" aria-label="Lecteur de louange">
+  <div class="flex" style="gap:10px;min-width:0">
+    <span style="font-size:20px">🎵</span>
+    <div style="min-width:0">
+      <div id="ab-title" style="font-weight:700;font-size:14px;color:var(--gold-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aucun chant sélectionné</div>
+      <div id="ab-artist" style="font-size:12px;color:#94a3b8">Louange — Centre Œuvre Évangélique</div>
+    </div>
+  </div>
+  <div class="flex" style="gap:8px">
+    <button type="button" class="btn btn-gold btn-sm" id="ab-toggle">❚❚ Pause</button>
+    <button type="button" class="btn btn-outline btn-sm" id="ab-stop">✕ Stop</button>
+  </div>
+</div>
+
+<!-- MODAL MÉDIA -->
 <div id="media-modal">
   <button class="mm-close" id="mm-close" aria-label="Fermer">✕</button>
   <div id="mm-content"></div>
 </div>
-<!-- Modal générique (admin) -->
+
+<!-- MODAL GÉNÉRIQUE (ADMIN) -->
 <div class="modal-backdrop" id="modal">
   <div class="modal-box" role="dialog" aria-modal="true">
     <div class="mh"><b id="mt"></b><button type="button" id="mx" class="b2" aria-label="Fermer">✕</button></div>
@@ -602,14 +966,16 @@
     <div class="mf"><button type="button" id="mc" class="b2">Annuler</button><button type="button" id="mo" class="b1">Valider</button></div>
   </div>
 </div>
-<!-- Modal recensement (admin) -->
+
+<!-- MODAL RECENSEMENT (ADMIN) -->
 <div class="modal-backdrop" id="census-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true">
     <div class="mh"><b>📋 Recensement des fidèles — <span id="census-total">0</span> inscrits</b><button type="button" id="census-close" class="b2">✕</button></div>
     <div id="census-body" style="overflow:auto"></div>
   </div>
 </div>
-<!-- Modal de gestion des administrateurs -->
+
+<!-- MODAL GESTION DES ADMINISTRATEURS -->
 <div class="modal-backdrop" id="admins-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="admins-title">
     <div class="mh"><b id="admins-title">👑 Gestion des administrateurs</b><button type="button" id="admins-close" class="b2" aria-label="Fermer">✕</button></div>
@@ -619,14 +985,16 @@
     <p id="admins-status" aria-live="polite" style="font-size:12.5px;color:#38bdf8;min-height:16px"></p>
   </div>
 </div>
-<!-- Modal des demandes de prière (admin) -->
+
+<!-- MODAL DEMANDES DE PRIÈRE (ADMIN) -->
 <div class="modal-backdrop" id="prayers-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="prayers-title">
     <div class="mh"><b id="prayers-title">🙏 Demandes de prière</b><button type="button" id="prayers-close" class="b2" aria-label="Fermer">✕</button></div>
     <div id="prayers-body" style="overflow:auto;max-height:60vh"><p style="padding:12px">Chargement…</p></div>
   </div>
 </div>
-<!-- Barre admin -->
+
+<!-- BARRE D'ADMINISTRATION FLOTTANTE -->
 <div id="coebar">
   <span id="st"></span>
   <button type="button" class="btn btn-sm" id="b-theme" style="background:#a855f7;color:#fff">Thème & Fonts</button>
@@ -637,19 +1005,63 @@
   <button type="button" class="btn btn-sm" id="b-save" style="background:#10b981;color:#0f172a">Enregistrer</button>
   <button type="button" class="btn btn-sm btn-outline" id="b-out">Déconnexion</button>
 </div>
+
 <div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* ================= LOGIQUE DU SITE ================= */
+/* ================= NAVIGATION PAR ESPACES ================= */
+(function(){
+  var SPACES=['accueil','apropos','louange','visite','medias','jeux','annonces','priere','dons','membres'];
+  var ALIAS={pasteurs:'apropos','publications-video':'medias','jeux-plus':'jeux'};
+  var LABEL={accueil:'',apropos:'À propos',louange:'Louange & chants',visite:'Cultes & visite',medias:'Photos & vidéos',jeux:'Jeux bibliques',annonces:'Annonces',priere:'Demande de prière',dons:'Dons',membres:'Espace membres'};
+  var BASE=document.title,current=null;
+  document.documentElement.classList.add('spa');
+  function resolve(h){
+    h=decodeURIComponent((h||'').replace(/^#/,''));
+    if(!h)return{space:'accueil'};
+    if(h==='contact')return{space:null,target:'contact'};
+    var sp=ALIAS[h]||h;
+    if(SPACES.indexOf(sp)<0)return{space:'accueil'};
+    return{space:sp,target:sp!==h&&document.getElementById(h)?h:null};
+  }
+  function show(h){
+    var r=resolve(h),changed=false;
+    if(r.space&&r.space!==current){
+      current=r.space;changed=true;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-space]'),function(s){s.classList.toggle('space-on',s.getAttribute('data-space')===current)});
+      Array.prototype.forEach.call(document.querySelectorAll('#nav a[data-go]'),function(a){
+        if(a.getAttribute('data-go')===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      });
+      document.title=LABEL[current]?LABEL[current]+' — Centre Œuvre Évangélique':BASE;
+    }
+    var t=r.target?document.getElementById(r.target):null;
+    if(t){requestAnimationFrame(function(){t.scrollIntoView({behavior:'smooth',block:'start'})});}
+    else if(changed){window.scrollTo({top:0,behavior:'instant'});}
+  }
+  window.COENav={
+    go:function(id){
+      if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id)}catch(e){location.hash='#'+id;return}}
+      show(id);
+    },
+    current:function(){return current}
+  };
+  window.addEventListener('hashchange',function(){show(location.hash)});
+  window.addEventListener('popstate',function(){show(location.hash)});
+  show(location.hash);
+})();
+</script>
+
+<script>
+/* ================= LOGIQUE PRINCIPALE DU SITE ================= */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var safeUrl=function(u){return /^https?:\/\//i.test(u||'')?String(u).replace(/"/g,'%22'):''};
+var safeUrl=function(u){return /^(https?:\/\/|blob:|data:audio\/)/i.test(u||'')?String(u).replace(/"/g,'%22'):''};
 var DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 var CLOUD='wmgnstoi',PRESET='coe_uploads';
 
-/* ---- Optimisation des médias Cloudinary (format/qualité/taille automatiques) ---- */
 function optImg(u,w){
   u=safeUrl(u);
   if(!u||u.indexOf('res.cloudinary.com')<0||u.indexOf('/upload/')<0||/\/upload\/[^/]*(f_auto|q_auto)/.test(u))return u;
@@ -706,13 +1118,18 @@ var DEF={
  },
  settings:{
    visitWhatsapp:'',
-   nextServiceMode:'auto', /* 'auto' ou 'index:0', 'index:1', etc. */
+   nextServiceMode:'auto',
    customNextLabel:''
  },
  pastors:[
-  {name:'Pasteur Samuel Konan',role:'Pasteur principal & fondateur',bio:"Un berger au cœur de père, passionné par l'enseignement de la Parole et la restauration des familles.",photoUrl:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=70'},
-  {name:'Pasteur Marc Adjoumani',role:'Pasteur associé — Enseignement',bio:"Il conduit les études bibliques et accompagne les nouveaux convertis dans leurs premiers pas de foi.",photoUrl:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=70'},
-  {name:'Pasteure Esther Konan',role:'Intercession & familles',bio:"Elle anime les veillées de prière et le ministère des femmes, avec douceur et sagesse.",photoUrl:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=70'}
+  {name:'Pasteur Samuel Konan',role:'Pasteur principal & fondateur',bio:"Un berger au cœur de père, passionné par l'enseignement de la Parole et la restauration des familles.",contact:'Culte du dimanche & conseil pastoral',photoUrl:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=70'},
+  {name:'Pasteur Marc Adjoumani',role:'Pasteur associé — Enseignement',bio:"Il conduit les études bibliques et accompagne les nouveaux convertis dans leurs premiers pas de foi.",contact:'Étude biblique du mercredi',photoUrl:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=70'},
+  {name:'Pasteure Esther Konan',role:'Intercession & familles',bio:"Elle anime les veillées de prière et le ministère des femmes, avec douceur et sagesse.",contact:'Veillée & accompagnement familial',photoUrl:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=70'}
+ ],
+ worship:[
+  {title:'Tu es digne de gloire',artist:'Chorale Centre Œuvre Évangélique',category:'Adoration',lyrics:"Tu es digne, Seigneur, de recevoir la gloire,\nL'honneur et la puissance pour les siècles des siècles.",audioUrl:'',melody:0},
+  {title:'Mon âme bénit l’Éternel',artist:'Ministère de Louange COE',category:'Cantique',lyrics:"Bénis l'Éternel, ô mon âme,\nEt n'oublie aucun de ses bienfaits !",audioUrl:'',melody:1},
+  {title:'Lumière sur notre sentier',artist:'Équipe Louange & Jeunesse',category:'Méditation',lyrics:"Ta Parole est une lampe à mes pieds,\nEt une lumière sur mon sentier.",audioUrl:'',melody:2}
  ],
  schedule:[
   {day:'Dimanche',time:'08:30',label:'Culte de célébration'},
@@ -744,48 +1161,58 @@ var DEF={
   {q:"Quel est le premier livre de la Bible ?",o:['Exode','Psaumes','Matthieu','Genèse'],a:3,hint:"Il raconte les commencements."}
  ]
 };
+
 var S=JSON.parse(JSON.stringify(DEF));
 var editing=false,dirty=false,isAdminUser=false;
 
-/* ---- Toast ---- */
-var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3000)}
+var tt;
+function toast(m){
+  var t=$('#toast');
+  t.textContent=m;
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt=setTimeout(function(){t.classList.remove('show')},3200);
+}
 
-/* ---- Upload Cloudinary ---- */
 async function cloud(f,type){
-  var fd=new FormData();fd.append('file',f);fd.append('upload_preset',PRESET);
+  var fd=new FormData();
+  fd.append('file',f);
+  fd.append('upload_preset',PRESET);
   var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/'+(type==='audio'?'video':type)+'/upload',{method:'POST',body:fd});
   if(!r.ok)throw new Error("Échec de l'envoi du fichier");
   return (await r.json()).secure_url;
 }
-function pickFile(accept){return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=function(){res(i.files[0]||null)};i.click()})}
+function pickFile(accept){
+  return new Promise(function(res){
+    var i=document.createElement('input');
+    i.type='file';i.accept=accept;
+    i.onchange=function(){res(i.files[0]||null)};
+    i.click();
+  });
+}
 
-/* ---- Application du thème, des polices, du logo et des images ---- */
-function applyThemeAndBrand(){
-  function syncFavicon(logoUrl, logoSymbol) {
+function syncFavicon(logoUrl, logoSymbol){
   var links = [
     document.getElementById('coe-favicon'),
     document.getElementById('coe-shortcut-icon'),
     document.getElementById('coe-apple-icon')
   ].filter(Boolean);
-
-  if (!links.length) return;
-
-  var href = '';
-  if (logoUrl && /^https?:\/\//i.test(logoUrl)) {
-    href = logoUrl;
-  } else {
-    var sym = String(logoSymbol || '✝').slice(0, 2);
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+  if(!links.length)return;
+  var href='';
+  if(logoUrl && /^https?:\/\//i.test(logoUrl)){
+    href=logoUrl;
+  }else{
+    var sym=String(logoSymbol||'✝').slice(0,2);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
       '<rect width="64" height="64" rx="14" fill="#d97706"/>' +
       '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="36" fill="#0f172a">' +
-      sym + '</text></svg>';
-    href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      esc(sym)+'</text></svg>';
+    href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
-
-  links.forEach(function (el) {
-    el.setAttribute('href', href);
-  });
+  links.forEach(function(el){el.setAttribute('href',href)});
 }
+
+function applyThemeAndBrand(){
   var th=S.theme||DEF.theme;
   var root=document.documentElement.style;
   if(th.gold)root.setProperty('--gold',th.gold);
@@ -799,13 +1226,13 @@ function applyThemeAndBrand(){
   var logoUrl=optImg(th.logoUrl,120);
   var sym=esc(th.logoSymbol||'✝');
   var logoHtml=logoUrl?'<img src="'+esc(logoUrl)+'" alt="Logo" width="40" height="40" decoding="async">':sym;
-  var logoBoxes = (typeof $$ === 'function' ? $$('.logo-box') : document.querySelectorAll('.logo-box')) || [];
-Array.from(logoBoxes).forEach(function(box){
-  if(box.dataset.h!==logoHtml){
-    box.innerHTML=logoHtml;
-    box.dataset.h=logoHtml;
-  }
-});
+  $$('.logo-box').forEach(function(box){
+    if(box.dataset.h!==logoHtml){
+      box.innerHTML=logoHtml;
+      box.dataset.h=logoHtml;
+    }
+  });
+  syncFavicon(logoUrl,th.logoSymbol||'✝');
 
   var aboutImg=$('#about-img');
   var aboutUrl=optImg(th.aboutImageUrl,900)||DEF.theme.aboutImageUrl;
@@ -814,15 +1241,25 @@ Array.from(logoBoxes).forEach(function(box){
 
 /* ---- Modal générique ---- */
 var modal=$('#modal'),onOk=null;
-function openModal(title,html,ok,label){$('#mt').textContent=title;$('#mb').innerHTML=html;$('#ms').textContent='';$('#mo').textContent=label||'Valider';$('#mo').style.display=ok?'':'none';onOk=ok;modal.classList.add('active')}
+function openModal(title,html,ok,label){
+  $('#mt').textContent=title;
+  $('#mb').innerHTML=html;
+  $('#ms').textContent='';
+  $('#mo').textContent=label||'Valider';
+  $('#mo').style.display=ok?'':'none';
+  onOk=ok;
+  modal.classList.add('active');
+}
 function closeModal(){modal.classList.remove('active');$('#mb').innerHTML='';onOk=null}
-$('#mx').addEventListener('click',closeModal);$('#mc').addEventListener('click',closeModal);
+$('#mx').addEventListener('click',closeModal);
+$('#mc').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
 $('#mo').addEventListener('click',async function(){
   if(!onOk){closeModal();return}
   var b=$('#mo');b.disabled=true;
   try{var r=await onOk();if(r!==false)closeModal()}catch(e){$('#ms').textContent=e.message}finally{b.disabled=false}
 });
+
 function form(title,fields,vals,done){
   var h=fields.map(function(f){
     var k=f[0],t=f[2],v=vals[k]==null?'':vals[k],inp;
@@ -833,7 +1270,8 @@ function form(title,fields,vals,done){
       return '<option value="'+esc(val)+'"'+(String(val)===String(v)?' selected':'')+'>'+esc(lbl)+'</option>';
     }).join('')+'</select>';
     else if(t==='color')inp='<input type="color" data-f="'+k+'" value="'+esc(v||'#d97706')+'" style="height:42px;padding:4px">';
-    else if(t==='img')inp='<input type="file" data-f="'+k+'" accept="image/*">'+(v?'<small class="note">Image actuelle : '+esc(v)+'</small>':'');
+    else if(t==='img')inp='<input type="file" data-f="'+k+'" accept="image/*">'+(v?'<small class="note">Actuel : '+esc(v)+'</small>':'');
+    else if(t==='audio')inp='<input type="file" data-f="'+k+'" accept="audio/*">'+(v?'<small class="note">Audio actuel : '+esc(v)+'</small>':'');
     else inp='<input data-f="'+k+'" type="text" value="'+esc(v)+'">';
     return '<label><span>'+esc(f[1])+'</span>'+inp+'</label>';
   }).join('');
@@ -841,8 +1279,13 @@ function form(title,fields,vals,done){
     var out={};
     for(var i=0;i<fields.length;i++){
       var k=fields[i][0],t=fields[i][2],el=$('[data-f="'+k+'"]',modal);
-      if(t==='img'){var f=el.files[0];if(f){$('#ms').textContent="Envoi de l'image…";out[k]=await cloud(f,'image')}else out[k]=vals[k]||''}
-      else out[k]=el.value.trim();
+      if(t==='img'||t==='audio'){
+        var f=el.files[0];
+        if(f){
+          $('#ms').textContent="Envoi du fichier…";
+          out[k]=await cloud(f,t==='audio'?'audio':'image');
+        }else out[k]=vals[k]||'';
+      }else out[k]=el.value.trim();
     }
     return done(out);
   });
@@ -850,12 +1293,55 @@ function form(title,fields,vals,done){
 
 /* ---- Listes éditables ---- */
 var LISTS={
- pastors:{n:'pasteur',f:[['name','Nom complet'],['role','Rôle / ministère'],['bio','Présentation','area'],['photoUrl','Photo','img']],t:{role:'Pasteur associé'}},
- schedule:{n:'culte',f:[['day','Jour','sel',DAYS],['time','Heure (ex. 18:00)'],['label','Intitulé']],t:{day:'Vendredi',time:'18:00',label:'Culte de prière'}},
- donations:{n:'moyen de don',f:[['icon','Icône (emoji)'],['name','Nom (Wave, Orange Money…)'],['number','Numéro'],['note','Précision (facultatif)']],t:{icon:'💛'}},
- quiz:{n:'question du quiz',f:[['q','Question','area'],['optionsText','Les 4 réponses, séparées par le caractère |','area'],['correct','Numéro de la bonne réponse (1, 2, 3 ou 4)'],['hint','Indice','area']],t:{q:'Nouvelle question ?',optionsText:'Réponse 1 | Réponse 2 | Réponse 3 | Réponse 4',correct:'1',hint:'Indice'}},
- announcements:{n:'annonce',f:[['title','Titre'],['body','Texte de l’annonce','area']],t:{title:'Nouvelle annonce',body:''}}
+ pastors:{
+   n:'pasteur',
+   f:[
+     ['name','Nom complet'],
+     ['role','Rôle / ministère'],
+     ['bio','Présentation','area'],
+     ['contact','Disponibilité / ministère'],
+     ['photoUrl','Photo','img']
+   ],
+   t:{role:'Pasteur associé',contact:'Accompagnement pastoral'}
+ },
+ worship:{
+   n:'chant de louange',
+   f:[
+     ['title','Titre du chant'],
+     ['artist','Chorale ou conducteur'],
+     ['category','Catégorie','sel',['Adoration','Cantique','Méditation','Jeunesse']],
+     ['lyrics','Paroles ou extrait (optionnel)','area'],
+     ['audioUrl','Fichier audio MP3/WAV (optionnel)','audio']
+   ],
+   t:{artist:'Chorale Centre Œuvre Évangélique',category:'Adoration',lyrics:'',audioUrl:'',melody:0}
+ },
+ schedule:{
+   n:'culte',
+   f:[['day','Jour','sel',DAYS],['time','Heure (ex. 18:00)'],['label','Intitulé']],
+   t:{day:'Vendredi',time:'18:00',label:'Culte de prière'}
+ },
+ donations:{
+   n:'moyen de don',
+   f:[['icon','Icône (emoji)'],['name','Nom (Wave, Orange Money…)'],['number','Numéro'],['note','Précision (facultatif)']],
+   t:{icon:'💛'}
+ },
+ quiz:{
+   n:'question du quiz',
+   f:[
+     ['q','Question','area'],
+     ['optionsText','Les 4 réponses, séparées par le caractère |','area'],
+     ['correct','Numéro de la bonne réponse (1, 2, 3 ou 4)'],
+     ['hint','Indice','area']
+   ],
+   t:{q:'Nouvelle question ?',optionsText:'Réponse 1 | Réponse 2 | Réponse 3 | Réponse 4',correct:'1',hint:'Indice'}
+ },
+ announcements:{
+   n:'annonce',
+   f:[['title','Titre'],['body','Texte de l’annonce','area']],
+   t:{title:'Nouvelle annonce',body:''}
+ }
 };
+
 function editItem(l,i){
   var L=LISTS[l],isNew=i<0,vals=isNew?Object.assign({},L.t):Object.assign({},S[l][i]);
   if(l==='quiz'&&!isNew){vals.optionsText=(vals.o||[]).join(' | ');vals.correct=String((Number(vals.a)||0)+1)}
@@ -868,19 +1354,140 @@ function editItem(l,i){
       if(!Number.isInteger(answer)||answer<1||answer>4){$('#ms').textContent='La bonne réponse doit être un nombre de 1 à 4.';return false}
       o={q:o.q,o:opts,a:answer-1,hint:o.hint||''};
     }
+    if(l==='worship'&&!isNew){
+      o.melody=vals.melody!=null?vals.melody:(i%3);
+    }
     if(isNew)S[l].push(o);else S[l][i]=o;
     renderList(l);mark();
   });
 }
-function edBtns(l,i){return '<div class="ed"><button type="button" data-ed="'+l+':'+i+'" title="Modifier">✎</button><button type="button" data-del="'+l+':'+i+'" title="Supprimer">✕</button></div>'}
+
+function edBtns(l,i){
+  return '<div class="ed"><button type="button" data-ed="'+l+':'+i+'" title="Modifier">✎</button><button type="button" data-del="'+l+':'+i+'" title="Supprimer">✕</button></div>';
+}
 
 function renderPastors(){
   $('#l-pastors').innerHTML=S.pastors.map(function(p,i){
     var u=optImg(p.photoUrl,300);
-    return '<article class="card">'+(u?'<img class="pastor-photo" src="'+esc(u)+'" alt="'+esc(p.name)+'" width="110" height="110" loading="lazy" decoding="async">':'<div class="pastor-photo pastor-ph">🙏</div>')+
-      '<p class="pastor-role">'+esc(p.role)+'</p><h3 style="font-size:20px;color:#0f172a;margin-bottom:8px">'+esc(p.name)+'</h3><p class="text-muted" style="font-size:14.5px">'+esc(p.bio)+'</p>'+edBtns('pastors',i)+'</article>';
+    return '<article class="card pastor-card">' +
+      (u?'<img class="pastor-photo" src="'+esc(u)+'" alt="'+esc(p.name)+'" width="106" height="106" loading="lazy" decoding="async">':'<div class="pastor-photo pastor-ph">🙏</div>') +
+      '<p class="pastor-role">'+esc(p.role)+'</p>' +
+      '<h3 style="font-size:20px;color:#0f172a;margin-bottom:8px">'+esc(p.name)+'</h3>' +
+      '<p class="text-muted" style="font-size:14.5px">'+esc(p.bio)+'</p>' +
+      (p.contact?'<p class="pastor-meta">✦ '+esc(p.contact)+'</p>':'') +
+      edBtns('pastors',i)+'</article>';
   }).join('')||'<p class="text-muted">Présentation de l\'équipe bientôt disponible.</p>';
 }
+
+/* ---- Lecteur de louange (audio réel ou synthèse harmonique douce) ---- */
+var audioEl=new Audio(),currentSongIdx=-1,isPaused=false,synthLoop=null,synthInst=null;
+var MELODIES=[
+  ['C4','E4','G4','B4','C5','B4','G4','E4'],
+  ['F4','A4','C5','E5','D5','C5','A4','G4'],
+  ['G4','B4','D5','G5','F#5','D5','B4','D5']
+];
+
+function stopAllWorshipAudio(){
+  try{audioEl.pause();audioEl.currentTime=0;}catch(e){}
+  try{if(synthLoop){synthLoop.stop();synthLoop.dispose();synthLoop=null;}}catch(e){}
+  try{if(window.Tone&&Tone.Transport)Tone.Transport.stop();}catch(e){}
+  currentSongIdx=-1;isPaused=false;
+  $('#audio-bar').classList.remove('active');
+  $$('.song-card').forEach(function(c){c.classList.remove('is-playing')});
+  renderWorship();
+}
+
+async function playWorshipSong(idx){
+  var song=S.worship[idx];
+  if(!song)return;
+  if(currentSongIdx===idx&&!isPaused){
+    togglePauseWorship();
+    return;
+  }
+  stopAllWorshipAudio();
+  currentSongIdx=idx;
+  isPaused=false;
+  $('#ab-title').textContent=song.title;
+  $('#ab-artist').textContent=(song.artist||'Louange COE')+' · '+(song.category||'Adoration');
+  $('#ab-toggle').textContent='❚❚ Pause';
+  $('#audio-bar').classList.add('active');
+  renderWorship();
+
+  var url=safeUrl(song.audioUrl);
+  if(url){
+    audioEl.src=url;
+    audioEl.play().catch(function(){toast("Lecture audio bloquée par le navigateur.");});
+  }else if(window.Tone){
+    try{
+      await Tone.start();
+      if(!synthInst){
+        synthInst=new Tone.PolySynth(Tone.Synth,{
+          oscillator:{type:'sine'},
+          envelope:{attack:0.25,decay:0.3,sustain:0.45,release:1.2}
+        }).toDestination();
+        synthInst.volume.value=-12;
+      }
+      var notes=MELODIES[(song.melody!=null?song.melody:idx)%MELODIES.length];
+      var step=0;
+      synthLoop=new Tone.Loop(function(time){
+        synthInst.triggerAttackRelease(notes[step%notes.length],'2n',time);
+        step++;
+      },'2n').start(0);
+      Tone.Transport.start();
+    }catch(e){/* fallback silencieux */}
+  }
+}
+
+async function togglePauseWorship(){
+  if(currentSongIdx<0)return;
+  var song=S.worship[currentSongIdx];
+  if(!isPaused){
+    isPaused=true;
+    $('#ab-toggle').textContent='▶ Reprendre';
+    if(safeUrl(song&&song.audioUrl))audioEl.pause();
+    else if(window.Tone&&Tone.Transport)Tone.Transport.pause();
+  }else{
+    isPaused=false;
+    $('#ab-toggle').textContent='❚❚ Pause';
+    if(safeUrl(song&&song.audioUrl))audioEl.play().catch(function(){});
+    else if(window.Tone&&Tone.Transport){await Tone.start();Tone.Transport.start();}
+  }
+  renderWorship();
+}
+
+$('#ab-toggle').addEventListener('click',togglePauseWorship);
+$('#ab-stop').addEventListener('click',stopAllWorshipAudio);
+audioEl.addEventListener('ended',function(){
+  if(S.worship.length>1)playWorshipSong((currentSongIdx+1)%S.worship.length);
+  else stopAllWorshipAudio();
+});
+
+function renderWorship(){
+  var box=$('#l-worship');
+  if(!box)return;
+  $('#w-count').textContent=S.worship.length;
+  box.innerHTML=S.worship.map(function(w,i){
+    var playing=currentSongIdx===i&&!isPaused;
+    return '<article class="card card-dark song-card'+(playing?' is-playing':'')+'">' +
+      '<div>' +
+        '<span class="song-tag">🎵 '+esc(w.category||'Louange')+'</span>' +
+        '<h3 style="font-size:20px;margin-top:10px">'+esc(w.title)+'</h3>' +
+        '<p style="font-size:13.5px;color:#94a3b8;margin-top:4px">'+esc(w.artist||'Chorale du Centre')+'</p>' +
+        (w.lyrics?'<p class="song-lyrics" style="margin-top:12px">'+esc(w.lyrics)+'</p>':'') +
+      '</div>' +
+      '<div class="flex justify-between">' +
+        '<button type="button" class="btn btn-gold btn-sm" data-play-song="'+i+'">'+(playing?'❚❚ En lecture':'▶ Écouter')+'</button>' +
+        '<span style="font-size:12px;color:#94a3b8">'+(safeUrl(w.audioUrl)?'Piste audio':'Mélodie douce')+'</span>' +
+      '</div>' +
+      edBtns('worship',i)+'</article>';
+  }).join('')||'<p class="text-muted">Aucun chant enregistré pour le moment.</p>';
+}
+
+$('#l-worship').addEventListener('click',function(e){
+  var p=e.target.closest('[data-play-song]');
+  if(p)playWorshipSong(+p.dataset.playSong);
+});
+
 function renderDonations(){
   $('#l-donations').innerHTML=S.donations.map(function(d,i){
     return '<article class="card card-dark">'+
@@ -890,6 +1497,7 @@ function renderDonations(){
       '<button type="button" class="btn btn-outline btn-sm" data-copy="'+esc(d.number)+'" style="margin-top:14px">📋 Copier le numéro</button>'+edBtns('donations',i)+'</article>';
   }).join('');
 }
+
 function renderSchedule(){
   $('#l-schedule').innerHTML=S.schedule.map(function(s,i){
     return '<article class="card card-dark slot" data-key="'+esc(s.day+'|'+s.time+'|'+s.label)+'"><span class="prochain">⭐ PROCHAIN</span>'+
@@ -902,6 +1510,7 @@ function renderSchedule(){
   $('#s-count').textContent=S.schedule.length;
   updateNext();
 }
+
 function renderAnnouncements(){
   var box=$('#l-announcements');
   if(!box)return;
@@ -910,15 +1519,17 @@ function renderAnnouncements(){
   }).join('');
   $('#announcements-empty').style.display=S.announcements.length?'none':'block';
 }
+
 function renderList(l){
   if(l==='pastors')renderPastors();
+  else if(l==='worship')renderWorship();
   else if(l==='donations')renderDonations();
   else if(l==='schedule')renderSchedule();
   else if(l==='quiz')renderQuiz();
   else if(l==='announcements')renderAnnouncements();
 }
 
-/* ---- Prochain culte (séquentiel sur tous les jours du programme) ---- */
+/* ---- Prochain culte ---- */
 function parseTime(t){var m=String(t||'').match(/(\d{1,2})\s*[h:]\s*(\d{2})?/i);return m?{h:+m[1],m:+(m[2]||0)}:{h:9,m:0}}
 function computeOccurrenceForSlot(s,now){
   var di=DAYS.indexOf(s.day);
@@ -935,7 +1546,6 @@ function nextService(){
   var now=new Date();
   var mode=(S.settings&&S.settings.nextServiceMode)||'auto';
   var list=Array.isArray(S.schedule)&&S.schedule.length?S.schedule:DEF.schedule;
-
   if(mode.indexOf('index:')===0){
     var idx=parseInt(mode.split(':')[1],10);
     if(!isNaN(idx)&&list[idx]){
@@ -944,17 +1554,12 @@ function nextService(){
       return {s:chosen,date:dt};
     }
   }
-
   var best=null;
- var best = null;
-if (Array.isArray(list)) {
-  list.forEach(function(s) {
-    var d = computeOccurrenceForSlot(s, now);
-    if (!d) return;
-    if (!best || d < best.date) best = { s: s, date: d };
+  list.forEach(function(s){
+    var d=computeOccurrenceForSlot(s,now);
+    if(!d)return;
+    if(!best||d<best.date)best={s:s,date:d};
   });
-}
-return best || { s: DEF.schedule[0], date: computeOccurrenceForSlot(DEF.schedule[0], now) };
   return best||{s:DEF.schedule[0],date:computeOccurrenceForSlot(DEF.schedule[0],now)};
 }
 function updateNext(){
@@ -969,7 +1574,6 @@ function updateNext(){
   var key=b.s.day+'|'+b.s.time+'|'+b.s.label;
   $$('.slot').forEach(function(el){el.classList.toggle('next',el.dataset.key===key)});
 }
-/* Le minuteur ne tourne que lorsque l'onglet est visible */
 var nextTimer=setInterval(updateNext,30000);
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){clearInterval(nextTimer);nextTimer=null}
@@ -1008,6 +1612,7 @@ $('#l-medias').addEventListener('click',function(e){
 function closeMedia(){$('#media-modal').classList.remove('active');$('#mm-content').innerHTML=''}
 $('#mm-close').addEventListener('click',closeMedia);
 $('#media-modal').addEventListener('click',function(e){if(e.target===$('#media-modal'))closeMedia()});
+
 $('#add-media-btn').addEventListener('click',async function(){
   if(!editing){toast('Activez le mode édition');return}
   var f=await pickFile('image/*,video/*');if(!f)return;
@@ -1047,28 +1652,24 @@ function renderQuiz(){
     return;
   }
   $('#q-next').disabled=false;
-  qIdx = (S.quiz && S.quiz.length) ? (qIdx % S.quiz.length) : 0;
-var q = (S.quiz && S.quiz[qIdx]) || null;
-answered = false;
-$('#q-score').textContent = score;
-$('#q-streak').textContent = streak;
-$('#n-50').textContent = boosters.fifty;
-$('#n-hint').textContent = boosters.hint;
-$('#q-text').textContent = (q && q.q) || '';
-$('#q-fb').textContent = '';
-$('#q-hint').style.display = 'none';
-var box = $('#q-opts');
-box.innerHTML = '';
-if (q && Array.isArray(q.o)) {
-  q.o.forEach(function(txt, i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'opt';
-    b.textContent = txt;
-    b.addEventListener('click', function() { checkAnswer(i, b); });
+  qIdx=qIdx%S.quiz.length;
+  var q=S.quiz[qIdx];
+  answered=false;
+  $('#q-score').textContent=score;
+  $('#q-streak').textContent=streak;
+  $('#n-50').textContent=boosters.fifty;
+  $('#n-hint').textContent=boosters.hint;
+  $('#q-text').textContent=q.q||'';
+  $('#q-fb').textContent='';
+  $('#q-hint').style.display='none';
+  var box=$('#q-opts');
+  box.innerHTML='';
+  (q.o||[]).forEach(function(txt,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='opt';b.textContent=txt;
+    b.addEventListener('click',function(){checkAnswer(i,b)});
     box.appendChild(b);
   });
-}
 }
 function checkAnswer(i,btn){
   if(answered)return;answered=true;
@@ -1081,7 +1682,7 @@ function checkAnswer(i,btn){
 $('#q-next').addEventListener('click',function(){qIdx++;renderQuiz()});
 $('#q-reset').addEventListener('click',function(){qIdx=0;score=0;streak=0;boosters={fifty:2,hint:2};renderQuiz()});
 $('#bo-50').addEventListener('click',function(){
-  if(answered||boosters.fifty<=0)return;
+  if(answered||boosters.fifty<=0||!S.quiz.length)return;
   var q=S.quiz[qIdx%S.quiz.length],removed=0;
   $$('.opt').forEach(function(b,i){if(i!==q.a&&removed<2){b.style.opacity='.25';b.disabled=true;removed++}});
   boosters.fifty--;$('#n-50').textContent=boosters.fifty;
@@ -1145,7 +1746,7 @@ $('#b-theme').addEventListener('click',function(){
 
 $('#b-logo').addEventListener('click',function(){
   if(!isAdminUser){toast('Accès réservé à l’administrateur.');return}
-  form('Logo, Image À propos & Vidéo Galerie', [
+  form('Logo, Image À propos & Médias', [
     ['logoSymbol','Symbole ou lettres du logo (si pas d’image)','text',S.theme.logoSymbol],
     ['logoUrl','Image du logo (upload)','img',S.theme.logoUrl],
     ['aboutImageUrl','Photo de la section À propos (upload)','img',S.theme.aboutImageUrl]
@@ -1198,9 +1799,16 @@ $('#b-save').addEventListener('click',async function(){
   if(!isAdminUser){$('#st').textContent='Accès réservé à l’administrateur';return}
   if(!window.COE||!COE.save){$('#st').textContent='Enregistrement indisponible';return}
   $('#st').textContent='Enregistrement…';
-  try{var cfg=JSON.parse(JSON.stringify(S));await COE.save({config:cfg,updatedAt:new Date().toISOString()});dirty=false;if(COE.cacheConfig)COE.cacheConfig(cfg);$('#st').textContent='Tout est enregistré ✓'}
-  catch(e){$('#st').textContent='Erreur : '+e.message}
+  try{
+    var cfg=JSON.parse(JSON.stringify(S));
+    await COE.save({config:cfg,updatedAt:new Date().toISOString()});
+    dirty=false;
+    if(COE.cacheConfig)COE.cacheConfig(cfg);
+    $('#st').textContent='Tout est enregistré ✓';
+    toast('Modifications enregistrées avec succès ✓');
+  }catch(e){$('#st').textContent='Erreur : '+e.message}
 });
+
 $('#b-out').addEventListener('click',function(){if(window.COE&&COE.logout)COE.logout()});
 
 document.addEventListener('click',function(e){
@@ -1210,11 +1818,13 @@ document.addEventListener('click',function(e){
   else if(a.dataset.ed){var p=a.dataset.ed.split(':');editItem(p[0],+p[1])}
   else if(a.dataset.del){var q=a.dataset.del.split(':');if(confirm('Supprimer cet élément ?')){S[q[0]].splice(+q[1],1);renderList(q[0]);mark()}}
 });
+
 document.addEventListener('input',function(e){
   if(!editing)return;
   var el=e.target.closest&&e.target.closest('[data-k]');
   if(el){S.texts[el.dataset.k]=el.textContent.trim();mark()}
 });
+
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
 
 /* ---- Navigation ---- */
@@ -1222,7 +1832,24 @@ $('#burger').addEventListener('click',function(){var o=$('#nav').classList.toggl
 $('#nav').addEventListener('click',function(e){if(e.target.closest('a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
 
 /* ---- Rendu global & hooks Firebase ---- */
-function applyTexts(){$$('[data-k]').forEach(function(el){var k=el.dataset.k;if(S.texts[k])el.textContent=S.texts[k];});}function renderAll(){applyThemeAndBrand();renderPastors();renderDonations();renderSchedule();renderMedias();renderQuiz();renderAnnouncements();applyTexts()}
+function applyTexts(){
+  $$('[data-k]').forEach(function(el){
+    var k=el.dataset.k;
+    if(S.texts[k])el.textContent=S.texts[k];
+  });
+}
+function renderAll(){
+  applyThemeAndBrand();
+  renderPastors();
+  renderWorship();
+  renderDonations();
+  renderSchedule();
+  renderMedias();
+  renderQuiz();
+  renderAnnouncements();
+  applyTexts();
+}
+
 window.COE=window.COE||{};
 COE.toast=toast;
 COE.setEdit=function(on){setEdit(!!on)};
@@ -1238,22 +1865,22 @@ COE.setUser=function(user,isAdmin){
   if(!isAdminUser&&editing)setEdit(false);
   if(isAdminUser)$('#st').textContent='Connecté comme administrateur';
 };
+
 var CACHE_KEY='coe_cfg_v1',lastRaw=null;
 function mergeConfig(c){
   ['texts','theme','settings'].forEach(function(k){if(c[k])S[k]=Object.assign({},S[k],c[k])});
-  ['pastors','schedule','donations','medias','quiz','announcements'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
+  ['pastors','worship','schedule','donations','medias','quiz','announcements'].forEach(function(k){if(Array.isArray(c[k]))S[k]=c[k]});
 }
 COE.cacheConfig=function(c){try{var raw=JSON.stringify(c);lastRaw=raw;localStorage.setItem(CACHE_KEY,raw)}catch(e){}};
 COE.applyRemote=function(d){
   var c=(d&&d.config)||{},raw;
   try{raw=JSON.stringify(c)}catch(e){raw=null}
-  /* Si le contenu distant est identique à celui déjà affiché (cache), on évite tout nouveau rendu */
   if(raw&&raw===lastRaw)return;
   mergeConfig(c);
   renderAll();
   if(raw){lastRaw=raw;try{localStorage.setItem(CACHE_KEY,raw)}catch(e){}}
 };
-/* Affichage instantané du dernier contenu connu (visites suivantes) : plus de page par défaut visible */
+
 var hadCache=false;
 try{
   var cached=localStorage.getItem(CACHE_KEY);
@@ -1263,11 +1890,13 @@ renderAll();
 if(hadCache)COE.reveal();
 })();
 </script>
+
 <script type="module">
 /* ================= FIREBASE : AUTH, RECENSEMENT, CHAT, RÔLES ADMIN ================= */
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, getDocs, deleteDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, runTransaction, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
   authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
@@ -1276,17 +1905,20 @@ const firebaseConfig = {
   messagingSenderId: "364452640963",
   appId: "1:364452640963:web:a08009bcf82e80b2e3ca76"
 };
+
 const ADMIN_EMAILS = ['maxou1832@gmail.com'];
 const normaliseEmail = email => String(email || '').trim().toLowerCase();
 const isOwner = u => !!u && ADMIN_EMAILS.map(normaliseEmail).includes(normaliseEmail(u.email));
 const adminIds = new Set();
 const isAdmin = u => !!u && (isOwner(u) || adminIds.has(u.uid));
+
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const configRef = doc(db, 'coe_site', 'main_content');
+
 async function ensureMemberRecord(user) {
   if (!user) return;
   const memberRef = doc(db, 'members', user.uid);
@@ -1329,6 +1961,7 @@ async function ensureMemberRecord(user) {
     throw err;
   }
 }
+
 window.COE.logout = () => signOut(auth);
 window.COE.save = p => {
   if (!isAdmin(auth.currentUser)) {
@@ -1336,20 +1969,28 @@ window.COE.save = p => {
   }
   return setDoc(configRef, p, { merge: true });
 };
-/* Contenu du site (pasteurs, dons, cultes, médias…) */
+
 let configLoaded = false;
 function loadConfig(){
   return getDoc(configRef)
-    .then(s => { configLoaded = true; if (s.exists()) window.COE.applyRemote(s.data()); window.COE.reveal(); })
-    .catch(err => { console.error('Lecture du contenu refusée :', err); window.COE.reveal(); window.COE.toast('Contenu non chargé : ' + (err.code || err.message)); });
+    .then(s => {
+      configLoaded = true;
+      if (s.exists()) window.COE.applyRemote(s.data());
+      window.COE.reveal();
+    })
+    .catch(err => {
+      console.error('Lecture du contenu refusée :', err);
+      window.COE.reveal();
+      window.COE.toast('Contenu non chargé : ' + (err.code || err.message));
+    });
 }
 loadConfig();
-/* Compteur public de fidèles (temps réel) */
+
 onSnapshot(doc(db, 'stats', 'members'), s => {
   const n = s.exists() ? (s.data().count || 0) : 0;
   document.querySelectorAll('.member-count').forEach(el => el.textContent = n);
 }, () => {});
-/* Onglets connexion / inscription */
+
 function showTab(login){
   $('#tab-login').classList.toggle('active', login);
   $('#tab-signup').classList.toggle('active', !login);
@@ -1358,13 +1999,16 @@ function showTab(login){
 }
 $('#tab-login').addEventListener('click', () => showTab(true));
 $('#tab-signup').addEventListener('click', () => showTab(false));
-$('#lock-btn').addEventListener('click', () => { showTab(true); $('#auth-card').scrollIntoView({behavior:'smooth'}); });
+const goAuth = (block) => { window.COENav.go('membres'); setTimeout(() => $('#auth-card').scrollIntoView({behavior:'smooth', block: block || 'start'}), 80); };
+$('#lock-btn').addEventListener('click', () => { showTab(true); goAuth('center'); });
+
 function activateAdminEditor(user) {
   window.COE.setUser(user, true);
   window.COE.setEdit(true);
   window.COE.toast('Mode éditeur activé. Cliquez sur les textes ou utilisez les boutons +, ✎ et ✕.');
-  $('#accueil').scrollIntoView({ behavior: 'smooth' });
+  window.COENav.go('accueil');
 }
+
 let openEditorAfterAuth = false;
 $('#admin-link').addEventListener('click', async e => {
   e.preventDefault();
@@ -1372,8 +2016,8 @@ $('#admin-link').addEventListener('click', async e => {
   if (!current) {
     openEditorAfterAuth = true;
     showTab(true);
-    $('#auth-card').scrollIntoView({behavior:'smooth', block:'center'});
-    setTimeout(() => $('#l-email').focus(), 350);
+    goAuth('center');
+    setTimeout(() => $('#l-email').focus(), 450);
     window.COE.toast('Connectez-vous avec un compte administrateur pour modifier le site.');
     return;
   }
@@ -1388,12 +2032,12 @@ $('#admin-link').addEventListener('click', async e => {
       activateAdminEditor(current);
       return;
     }
-  } catch (err) { /* ignoré */ }
+  } catch (err) {}
   showTab(true);
-  $('#auth-card').scrollIntoView({behavior:'smooth', block:'center'});
+  goAuth('center');
   window.COE.toast('Ce compte ne possède pas les droits administrateur.');
 });
-/* Messages d'erreur en français */
+
 function frErr(e){
   const c = e && e.code || '';
   if (c.includes('email-already-in-use')) return "Un compte existe déjà avec cet e-mail.";
@@ -1404,13 +2048,13 @@ function frErr(e){
   if (c.includes('network')) return "Problème de connexion internet.";
   return (e && e.message) || "Une erreur est survenue.";
 }
-/* Connexion */
+
 $('#login-form').addEventListener('submit', async e => {
   e.preventDefault(); $('#l-err').textContent = '';
   try { await signInWithEmailAndPassword(auth, $('#l-email').value.trim(), $('#l-pass').value); }
   catch (err) { $('#l-err').textContent = frErr(err); }
 });
-/* Inscription + recensement */
+
 let chatUnsub = null, myProfile = null, adminRoleUnsub = null, chatArr = [];
 $('#signup-form').addEventListener('submit', async e => {
   e.preventDefault(); $('#s-err').textContent = '';
@@ -1427,7 +2071,6 @@ $('#signup-form').addEventListener('submit', async e => {
     await setDoc(doc(db, 'members', cred.user.uid), {
       name, email: normaliseEmail(email), phone, commune, role: 'Membre'
     }, { merge: true });
-    /* Met à jour l'affichage du profil avec les vraies informations saisies */
     myProfile = Object.assign({}, myProfile || {}, { name, email: normaliseEmail(email), phone, commune, role: 'Membre' });
     $('#p-avatar').textContent = name.charAt(0).toUpperCase();
     $('#p-name').textContent = name;
@@ -1436,8 +2079,9 @@ $('#signup-form').addEventListener('submit', async e => {
   } catch (err) { $('#s-err').textContent = frErr(err); }
   finally { submitBtn.disabled = false; }
 });
+
 $('#btn-logout').addEventListener('click', () => signOut(auth));
-/* État de connexion : profil + chat */
+
 onAuthStateChanged(auth, async u => {
   if (adminRoleUnsub) { adminRoleUnsub(); adminRoleUnsub = null; }
   adminIds.clear();
@@ -1453,11 +2097,8 @@ onAuthStateChanged(auth, async u => {
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
   if (u) {
     if (!configLoaded) loadConfig();
-    try {
-      await ensureMemberRecord(u);
-    } catch (err) {
-      window.COE.toast('Connexion active, mais le recensement a rencontré un souci : ' + frErr(err));
-    }
+    try { await ensureMemberRecord(u); }
+    catch (err) { window.COE.toast('Connexion active, mais le recensement a rencontré un souci : ' + frErr(err)); }
     if (openEditorAfterAuth && isAdmin(u)) {
       openEditorAfterAuth = false;
       activateAdminEditor(u);
@@ -1483,12 +2124,10 @@ onAuthStateChanged(auth, async u => {
       $('#btn-census').style.display = fallbackAdmin ? 'inline-flex' : 'none';
       $('#btn-prayers').style.display = fallbackAdmin ? 'inline-flex' : 'none';
     });
-    /* Le chat démarre immédiatement, sans attendre la lecture du profil */
     subChat(u);
     try {
       const ps = await getDoc(doc(db, 'members', u.uid));
       const fetched = ps.exists() ? ps.data() : { name: u.displayName || u.email, email: u.email, commune: '' };
-      /* Ne pas écraser un profil plus récent mis à jour pendant l'inscription */
       myProfile = (myProfile && myProfile.commune && !fetched.commune) ? myProfile : fetched;
     } catch (e) { myProfile = myProfile || { name: u.displayName || u.email, email: u.email, commune: '' }; }
     $('#p-avatar').textContent = (myProfile.name || '?').trim().charAt(0).toUpperCase();
@@ -1497,6 +2136,7 @@ onAuthStateChanged(auth, async u => {
       (myProfile.commune ? '📍 ' + myProfile.commune + ' · ' : '') + u.email + ' · Inscrit au recensement';
   } else { myProfile = null; chatArr = []; $('#chat-msgs').innerHTML = ''; }
 });
+
 /* Gestion des administrateurs */
 let membersForAdmin = [];
 let adminRoleDocs = new Map();
@@ -1519,6 +2159,7 @@ $('#btn-admins').addEventListener('click', async () => {
     $('#admins-body').innerHTML = '<p style="padding:12px;color:#f87171">Impossible de charger les membres : ' + esc(frErr(err)) + '</p>';
   }
 });
+
 function renderAdminMembers(){
   const term = normaliseEmail($('#admin-search').value);
   const list = membersForAdmin.filter(m => normaliseEmail((m.name || '') + ' ' + (m.email || '')).includes(term));
@@ -1539,6 +2180,7 @@ function renderAdminMembers(){
     : '<p style="padding:12px;color:#cbd5e1">Aucun membre correspondant. Les personnes doivent d’abord créer un compte sur le site.</p>';
 }
 $('#admin-search').addEventListener('input', renderAdminMembers);
+
 $('#admins-body').addEventListener('click', async e => {
   const add = e.target.closest('[data-admin-add]');
   const remove = e.target.closest('[data-admin-remove]');
@@ -1547,20 +2189,15 @@ $('#admins-body').addEventListener('click', async e => {
   const uid = (add || remove).dataset.adminAdd || (add || remove).dataset.adminRemove;
   const member = membersForAdmin.find(m => m.uid === uid);
   if (!member) return;
-  const targetIsOwner = isOwner({email:member.email});
-  if (targetIsOwner) { $('#admins-status').textContent = 'Le compte administrateur principal ne peut pas être modifié ici.'; return; }
+  if (isOwner({email:member.email})) { $('#admins-status').textContent = 'Le compte administrateur principal ne peut pas être modifié ici.'; return; }
   try {
     if (add) {
       if (!member.email) { $('#admins-status').textContent = 'Ce membre ne possède pas d’adresse e-mail enregistrée.'; return; }
       if (!confirm('Nommer ' + (member.name || member.email) + ' administrateur ?')) return;
       add.disabled = true;
       await setDoc(doc(db, 'admins', uid), {
-        uid,
-        email: normaliseEmail(member.email),
-        name: member.name || '',
-        grantedAt: serverTimestamp(),
-        grantedBy: auth.currentUser.uid,
-        grantedByEmail: normaliseEmail(auth.currentUser.email)
+        uid, email: normaliseEmail(member.email), name: member.name || '',
+        grantedAt: serverTimestamp(), grantedBy: auth.currentUser.uid, grantedByEmail: normaliseEmail(auth.currentUser.email)
       });
       await setDoc(doc(db, 'members', uid), { role: 'Administrateur' }, { merge: true });
       adminRoleDocs.set(uid, {uid, email:member.email, name:member.name || ''});
@@ -1583,6 +2220,7 @@ $('#admins-body').addEventListener('click', async e => {
 });
 $('#admins-close').addEventListener('click', closeAdminsModal);
 $('#admins-modal').addEventListener('click', e => { if (e.target === $('#admins-modal')) closeAdminsModal(); });
+
 /* Lecture des demandes de prière (administrateurs) */
 const prayersModal = $('#prayers-modal');
 function closePrayersModal(){ if (prayersModal) prayersModal.classList.remove('active'); }
@@ -1606,7 +2244,8 @@ $('#btn-prayers')?.addEventListener('click', async () => {
 });
 $('#prayers-close')?.addEventListener('click', closePrayersModal);
 prayersModal?.addEventListener('click', e => { if (e.target === prayersModal) closePrayersModal(); });
-/* Chat temps réel : modification et suppression des messages */
+
+/* Chat temps réel */
 function renderChat(u){
   const box = $('#chat-msgs');
   const admin = isAdmin(u);
@@ -1652,6 +2291,7 @@ $('#chat-msgs').addEventListener('click', async e => {
     }
   } catch (err) { status.textContent = 'Action impossible : ' + frErr(err) + ' (vérifiez les règles Firestore).'; }
 });
+
 async function sendMsg(){
   const inp = $('#chat-input'), txt = inp.value.trim();
   if (!txt || !auth.currentUser) return;
@@ -1668,6 +2308,7 @@ async function sendMsg(){
 }
 $('#chat-send').addEventListener('click', sendMsg);
 $('#chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+
 /* Recensement complet (admin) */
 $('#btn-census').addEventListener('click', async () => {
   $('#census-modal').classList.add('active');
@@ -1687,18 +2328,35 @@ $('#btn-census').addEventListener('click', async () => {
 $('#census-close').addEventListener('click', () => $('#census-modal').classList.remove('active'));
 $('#census-modal').addEventListener('click', e => { if (e.target === $('#census-modal')) $('#census-modal').classList.remove('active'); });
 </script>
+
 <script type="module">
-/* ===== MODULES AJOUTÉS : publications, prières et jeux ===== */
+/* ===== MODULES COMPLÉMENTAIRES : PUBLICATIONS VIDÉO, PRIÈRES & JEUX ===== */
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-/* firebase-storage est chargé à la demande (uniquement lors d'une publication vidéo) */
-const extraConfig={apiKey:"AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",authDomain:"centre-oeuvre-evangelique.firebaseapp.com",projectId:"centre-oeuvre-evangelique",storageBucket:"centre-oeuvre-evangelique.firebasestorage.app",messagingSenderId:"364452640963",appId:"1:364452640963:web:a08009bcf82e80b2e3ca76"};
-const extraApp=getApps().length?getApps()[0]:initializeApp(extraConfig),extraAuth=getAuth(extraApp),extraDb=getFirestore(extraApp);
+
+const extraConfig={
+  apiKey:"AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
+  authDomain:"centre-oeuvre-evangelique.firebaseapp.com",
+  projectId:"centre-oeuvre-evangelique",
+  storageBucket:"centre-oeuvre-evangelique.firebasestorage.app",
+  messagingSenderId:"364452640963",
+  appId:"1:364452640963:web:a08009bcf82e80b2e3ca76"
+};
+const extraApp=getApps().length?getApps()[0]:initializeApp(extraConfig);
+const extraAuth=getAuth(extraApp);
+const extraDb=getFirestore(extraApp);
 const byId=id=>document.getElementById(id);
-const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>{switch(c){case '&':return '&amp;';case '<':return '&lt;';case '>':return '&gt;';case '"':return '&quot;';case "'":return '&#39;';default:return c;}});
-onAuthStateChanged(extraAuth,u=>{const form=byId('community-video-form');if(form){byId('community-video-submit').disabled=!u;byId('community-video-status').textContent=u?'Vous êtes connecté : vous pouvez publier une vidéo.':'Connectez-vous dans l’espace membres pour publier une vidéo.';}});
-/* Publications vidéo en temps réel (chargement différé jusqu'à l'approche de la section) */
+const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+onAuthStateChanged(extraAuth,u=>{
+  const form=byId('community-video-form');
+  if(form){
+    byId('community-video-submit').disabled=!u;
+    byId('community-video-status').textContent=u?'Vous êtes connecté : vous pouvez publier une vidéo.':'Connectez-vous dans l’espace membres pour publier une vidéo.';
+  }
+});
+
 const feed=byId('community-video-feed');
 function startFeed(){
   const qv=query(collection(extraDb,'community_videos'),orderBy('createdAt','desc'),limit(40));
@@ -1709,7 +2367,12 @@ function startFeed(){
       const v=d.data(),article=document.createElement('article');article.className='video-post';
       const video=document.createElement('video');video.src=v.url;video.controls=true;video.preload='none';video.playsInline=true;
       const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='del-btn';delBtn.title='Supprimer la vidéo';delBtn.textContent='✕';
-      delBtn.addEventListener('click',async()=>{if(!document.body.classList.contains('editing'))return;if(!confirm('Supprimer cette vidéo de la communauté ?'))return;try{await deleteDoc(doc(extraDb,'community_videos',d.id));}catch(err){alert('Suppression impossible : '+(err.message||'vérifiez les règles Firestore.'));}});
+      delBtn.addEventListener('click',async()=>{
+        if(!document.body.classList.contains('editing'))return;
+        if(!confirm('Supprimer cette vidéo de la communauté ?'))return;
+        try{await deleteDoc(doc(extraDb,'community_videos',d.id));}
+        catch(err){alert('Suppression impossible : '+(err.message||'vérifiez les règles Firestore.'));}
+      });
       const body=document.createElement('div');body.className='video-post-body';
       body.innerHTML='<h3>'+safeText(v.title||'Vidéo')+'</h3><p style="margin-top:6px">'+safeText(v.description||'')+'</p><small>Publié par '+safeText(v.name||'Un membre')+'</small>';
       article.append(video,delBtn,body);frag.append(article);
@@ -1725,6 +2388,7 @@ if(feed){
     setTimeout(go,6000);
   }else go();
 }
+
 byId('community-video-form')?.addEventListener('submit',async e=>{
   e.preventDefault();
   const status=byId('community-video-status'),btn=byId('community-video-submit'),file=byId('community-video-file').files[0],title=byId('community-video-title').value.trim(),description=byId('community-video-description').value.trim();
@@ -1742,25 +2406,97 @@ byId('community-video-form')?.addEventListener('submit',async e=>{
   }catch(err){status.textContent='Publication impossible : '+(err.message||'vérifiez les règles Firebase Storage et Firestore.');}
   finally{btn.disabled=!extraAuth.currentUser;}
 });
-/* Envoi des intentions de prière */
+
 byId('prayer-form')?.addEventListener('submit',async e=>{
   e.preventDefault();
   const status=byId('prayer-status'),btn=byId('prayer-submit'),message=byId('prayer-text').value.trim();
   if(!message)return;
   btn.disabled=true;
   try{
-    await addDoc(collection(extraDb,'prayer_requests'),{name:byId('prayer-name').value.trim()||'Anonyme',message,private:byId('prayer-private').checked,uid:extraAuth.currentUser?.uid||null,createdAt:serverTimestamp()});
-    byId('prayer-form').reset();status.textContent='Votre intention a bien été transmise. Que Dieu vous fortifie.';status.className='prayer-success';
-  }catch(err){status.textContent='Envoi impossible. Vérifiez les règles Firestore.';status.className='note';}
+    await addDoc(collection(extraDb,'prayer_requests'),{
+      name:byId('prayer-name').value.trim()||'Anonyme',
+      message,
+      private:byId('prayer-private').checked,
+      uid:extraAuth.currentUser?.uid||null,
+      createdAt:serverTimestamp()
+    });
+    byId('prayer-form').reset();
+    status.textContent='Votre intention a bien été transmise. Que Dieu vous fortifie.';
+    status.className='prayer-success';
+  }catch(err){
+    status.textContent='Envoi impossible. Vérifiez les règles Firestore.';
+    status.className='note';
+  }
   finally{btn.disabled=false;}
 });
-/* Vrai ou faux */
-const tfItems=[['La Bible contient 66 livres.',true],['Noé a construit une arche.',true],['David a vaincu Goliath avec une épée.',false],['Jésus est né à Bethléhem.',true],['Moïse a conduit le peuple hors d’Égypte.',true],['Jonas a été avalé par un grand poisson.',true],['Salomon a demandé la sagesse à Dieu.',true],['Paul était l’un des douze disciples choisis par Jésus.',false],['Le dernier livre de la Bible est l’Apocalypse.',true],['Pierre a renié Jésus trois fois.',true]];let tfIndex=0,tfScore=0,tfAnswered=false;function showTf(){const item=tfItems[tfIndex%tfItems.length];byId('tf-question').textContent=item[0];byId('tf-feedback').textContent='';tfAnswered=false;byId('tf-true').disabled=false;byId('tf-false').disabled=false;}function answerTf(v){if(tfAnswered)return;tfAnswered=true;const ok=v===tfItems[tfIndex%tfItems.length][1];if(ok)tfScore++;byId('tf-score').textContent=tfScore;byId('tf-feedback').textContent=ok?'Bonne réponse !':'Ce n’est pas la bonne réponse. Réessayez à la prochaine question.';byId('tf-true').disabled=true;byId('tf-false').disabled=true;}byId('tf-true')?.addEventListener('click',()=>answerTf(true));byId('tf-false')?.addEventListener('click',()=>answerTf(false));byId('tf-next')?.addEventListener('click',()=>{tfIndex++;showTf();});showTf();
-/* Jeu de mémoire (mélange Fisher-Yates, plus fiable que sort aléatoire) */
-const symbols=['✝️','📖','🕊️','⭐','🙏','🌿','🐟','👑'];let memFirst=null,memLock=false,memFound=0,memMoves=0;
+
+const tfItems=[
+  ['La Bible contient 66 livres.',true],
+  ['Noé a construit une arche.',true],
+  ['David a vaincu Goliath avec une épée.',false],
+  ['Jésus est né à Bethléhem.',true],
+  ['Moïse a conduit le peuple hors d’Égypte.',true],
+  ['Jonas a été avalé par un grand poisson.',true],
+  ['Salomon a demandé la sagesse à Dieu.',true],
+  ['Paul était l’un des douze disciples choisis par Jésus.',false],
+  ['Le dernier livre de la Bible est l’Apocalypse.',true],
+  ['Pierre a renié Jésus trois fois.',true]
+];
+let tfIndex=0,tfScore=0,tfAnswered=false;
+function showTf(){
+  const item=tfItems[tfIndex%tfItems.length];
+  byId('tf-question').textContent=item[0];
+  byId('tf-feedback').textContent='';
+  tfAnswered=false;
+  byId('tf-true').disabled=false;
+  byId('tf-false').disabled=false;
+}
+function answerTf(v){
+  if(tfAnswered)return;tfAnswered=true;
+  const ok=v===tfItems[tfIndex%tfItems.length][1];
+  if(ok)tfScore++;
+  byId('tf-score').textContent=tfScore;
+  byId('tf-feedback').textContent=ok?'Bonne réponse !':'Ce n’est pas la bonne réponse. Réessayez à la prochaine question.';
+  byId('tf-true').disabled=true;byId('tf-false').disabled=true;
+}
+byId('tf-true')?.addEventListener('click',()=>answerTf(true));
+byId('tf-false')?.addEventListener('click',()=>answerTf(false));
+byId('tf-next')?.addEventListener('click',()=>{tfIndex++;showTf();});
+showTf();
+
+const symbols=['✝️','📖','🕊️','⭐','🙏','🌿','🐟','👑'];
+let memFirst=null,memLock=false,memFound=0,memMoves=0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function setupMemory(){const deck=shuffle([...symbols,...symbols]),grid=byId('memory-grid');if(!grid)return;grid.innerHTML='';memFirst=null;memLock=false;memFound=0;memMoves=0;byId('memory-status').textContent='Paires trouvées : 0/8 · Coups : 0';deck.forEach((symbol,i)=>{const b=document.createElement('button');b.type='button';b.className='memory-card';b.textContent='?';b.setAttribute('aria-label','Carte '+(i+1));b.addEventListener('click',()=>{if(memLock||b.classList.contains('done')||b===memFirst)return;b.textContent=symbol;b.classList.add('open');if(!memFirst){memFirst=b;return;}memMoves++;if(memFirst.textContent===b.textContent){memFirst.classList.remove('open');b.classList.remove('open');memFirst.classList.add('done');b.classList.add('done');memFirst=null;memFound++;byId('memory-status').textContent='Paires trouvées : '+memFound+'/8 · Coups : '+memMoves;if(memFound===8)byId('memory-status').textContent='Bravo ! Toutes les paires trouvées en '+memMoves+' coups.';}else{memLock=true;const first=memFirst;memFirst=null;byId('memory-status').textContent='Paires trouvées : '+memFound+'/8 · Coups : '+memMoves;setTimeout(()=>{first.textContent='?';b.textContent='?';first.classList.remove('open');b.classList.remove('open');memLock=false;},750);}});grid.append(b);});}
-byId('memory-reset')?.addEventListener('click',setupMemory);setupMemory();
+function setupMemory(){
+  const deck=shuffle([...symbols,...symbols]),grid=byId('memory-grid');
+  if(!grid)return;
+  grid.innerHTML='';memFirst=null;memLock=false;memFound=0;memMoves=0;
+  byId('memory-status').textContent='Paires trouvées : 0/8 · Coups : 0';
+  deck.forEach((symbol,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='memory-card';b.textContent='?';b.setAttribute('aria-label','Carte '+(i+1));
+    b.addEventListener('click',()=>{
+      if(memLock||b.classList.contains('done')||b===memFirst)return;
+      b.textContent=symbol;b.classList.add('open');
+      if(!memFirst){memFirst=b;return;}
+      memMoves++;
+      if(memFirst.textContent===b.textContent){
+        memFirst.classList.remove('open');b.classList.remove('open');
+        memFirst.classList.add('done');b.classList.add('done');
+        memFirst=null;memFound++;
+        byId('memory-status').textContent='Paires trouvées : '+memFound+'/8 · Coups : '+memMoves;
+        if(memFound===8)byId('memory-status').textContent='Bravo ! Toutes les paires trouvées en '+memMoves+' coups.';
+      }else{
+        memLock=true;const first=memFirst;memFirst=null;
+        byId('memory-status').textContent='Paires trouvées : '+memFound+'/8 · Coups : '+memMoves;
+        setTimeout(()=>{first.textContent='?';b.textContent='?';first.classList.remove('open');b.classList.remove('open');memLock=false;},750);
+      }
+    });
+    grid.append(b);
+  });
+}
+byId('memory-reset')?.addEventListener('click',setupMemory);
+setupMemory();
 </script>
 </body>
 </html>
