@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<!-- Favicon carré stable (URL absolue HTTPS recommandée) -->
+<!-- Favicon carré stable (URL absolue HTTPS recommandée pour Google Search) -->
 <link id="coe-favicon" rel="icon" type="image/jpeg" sizes="96x96" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
 <link id="coe-shortcut-icon" rel="shortcut icon" type="image/jpeg" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
 <link id="coe-apple-icon" rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_180/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
@@ -22,6 +22,7 @@
   "name": "Centre Œuvre Évangélique",
   "url": "https://github.com/centre-doeuvre-evangelique/COE/",
   "logo": "https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_512/WhatsApp Image 2026-12-06 at 00.04.42.jpeg",
+  "image": "https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_1200/WhatsApp Image 2026-12-06 at 00.04.42.jpeg",
   "telephone": "+2252700000000",
   "email": "contact@centre-oeuvre-evangelique.org",
   "address": {
@@ -48,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="preconnect" href="https://res.cloudinary">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
@@ -1087,6 +1088,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var safeUrl=function(u){return /^(https?:\/\/|blob:|data:audio\/)/i.test(u||'')?String(u).replace(/"/g,'%22'):''};
 var DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 var CLOUD='wmgnstoi',PRESET='coe_uploads';
+var DEFAULT_LOGO_URL='https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg';
 
 function optImg(u,w){
   u=safeUrl(u);
@@ -1217,25 +1219,17 @@ function pickFile(accept){
   });
 }
 
-function syncFavicon(logoUrl, logoSymbol){
+function syncFavicon(logoUrl){
   var links = [
     document.getElementById('coe-favicon'),
     document.getElementById('coe-shortcut-icon'),
     document.getElementById('coe-apple-icon')
   ].filter(Boolean);
   if(!links.length)return;
-  var href='';
-  if(logoUrl && /^https?:\/\//i.test(logoUrl)){
-    href=logoUrl;
-  }else{
-    var sym=String(logoSymbol||'✝').slice(0,2);
-    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-      '<rect width="64" height="64" rx="14" fill="#d97706"/>' +
-      '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="36" fill="#0f172a">' +
-      esc(sym)+'</text></svg>';
-    href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  }
-  links.forEach(function(el){el.setAttribute('href',href)});
+  var href=(logoUrl && /^https?:\/\//i.test(logoUrl)) ? logoUrl : DEFAULT_LOGO_URL;
+  links.forEach(function(el){
+    if(el.getAttribute('href')!==href)el.setAttribute('href',href);
+  });
 }
 
 function applyThemeAndBrand(){
@@ -1258,7 +1252,7 @@ function applyThemeAndBrand(){
       box.dataset.h=logoHtml;
     }
   });
-  syncFavicon(logoUrl,th.logoSymbol||'✝');
+  syncFavicon(logoUrl);
 
   var aboutImg=$('#about-img');
   var aboutUrl=optImg(th.aboutImageUrl,900)||DEF.theme.aboutImageUrl;
@@ -2518,8 +2512,7 @@ function setupMemory(){
         setTimeout(()=>{first.textContent='?';b.textContent='?';first.classList.remove('open');b.classList.remove('open');memLock=false;},750);
       }
     });
-    grid.append(b);Utilisez cette touche Control + Shift + mpour activer ou désactiver le focus. Vous pouvez également l'utiliser pour passer à l'élément interactif suivant sur la page.tabesctab
-
+    grid.append(b);
   });
 }
 byId('memory-reset')?.addEventListener('click',setupMemory);
