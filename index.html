@@ -4,346 +4,260 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centre Œuvre Évangélique — COE</title>
-<meta name="description" content="Centre Œuvre Évangélique (COE) à Abidjan : cultes, louange, équipe pastorale, prière, annonces, jeux bibliques et espace membres.">
-<meta name="theme-color" content="#E10600">
-<meta name="google-site-verification" content="HdtRJUWPQmLJXM_ggU3NiLuY8okvzo9Ti0Lc86PuZQ8">
-<link id="coe-canonical" rel="canonical" href="https://coe.com/">
-
-<!-- Favicon & Logo pour navigateur et recherche -->
-<link id="coe-favicon" rel="icon" type="image/jpeg" sizes="96x96" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-<link id="coe-shortcut-icon" rel="shortcut icon" type="image/jpeg" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-<link id="coe-apple-icon" rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_180/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://coe.com/">
-<meta property="og:site_name" content="Centre Œuvre Évangélique">
-<meta property="og:title" content="Centre Œuvre Évangélique — COE">
-<meta property="og:description" content="Église évangélique à Abidjan : accueil, louange, équipe pastorale, cultes, communauté et espace membres.">
-<meta property="og:image" content="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_1200/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
-
-<!-- Données structurées Church / Logo pour moteurs de recherche -->
-<script id="coe-jsonld" type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Church",
-  "name": "Centre Œuvre Évangélique",
-  "alternateName": "COE",
-  "url": "https://coe.com/",
-  "logo": "https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_512/WhatsApp Image 2026-12-06 at 00.04.42.jpeg",
-  "image": "https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_1200/WhatsApp Image 2026-12-06 at 00.04.42.jpeg",
-  "telephone": "+2252700000000",
-  "email": "contact@centre-oeuvre-evangelique.org",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Abidjan",
-    "addressCountry": "CI"
-  }
-}
-</script>
+<meta name="description" content="Centre Œuvre Évangélique (COE) : cultes, louange, équipe pastorale, prière, annonces et espace membres.">
+<link rel="canonical" href="https://coe.com/">
+<link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
 
 <script>
-  try {
-    if (window.location && window.location.protocol !== 'file:' && window.location.hostname !== 'coe.com') {
-      // Tentative non bloquante pour conserver la compatibilité tout en affichant coe.com dans l'UI/SEO
-    }
-  } catch (e) {}
   document.documentElement.classList.add('coe-hydrating');
   window.__coeHydrateTimer = setTimeout(function () {
     document.documentElement.classList.remove('coe-hydrating');
     var l = document.getElementById('coe-loader');
     if (l) l.classList.add('hide');
-  }, 4000);
+  }, 2500);
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
 
 <style>
   :root {
-    /* Couleurs officielles issues du logo COE */
     --coe-red: #E10600;
     --coe-blue: #1D29D8;
-    --coe-green: #00D68F;
-    --coe-pink: #FF2EF5;
-    --coe-ink: #0B0B0F;
+    --coe-green: #009E6B;
+    --coe-pink: #C819B8;
+    --coe-ink: #0F172A;
     --coe-paper: #FFFFFF;
-    --coe-soft: #F7F7FA;
+    --coe-soft: #F8FAFC;
+    --coe-line: #E2E8F0;
     --coe-muted: #475569;
 
-    /* Compatibilité variables existantes */
-    --fa-yellow: #00D68F;
-    --fa-mint: #00D68F;
-    --fa-blue: #1D29D8;
-    --fa-pink: #FF2EF5;
-    --fa-cream: #F7F7FA;
-    --fa-white: #FFFFFF;
-    --ink: #0B0B0F;
-    --muted: #475569;
-    --gold: #E10600;
-    --gold-light: #00D68F;
-    --night: #0B0B0F;
-    --night2: #15161E;
-    --cream: #F7F7FA;
+    --fa-yellow: var(--coe-green);
+    --fa-mint: var(--coe-green);
+    --fa-blue: var(--coe-blue);
+    --fa-pink: var(--coe-pink);
+    --fa-cream: var(--coe-soft);
+    --fa-white: var(--coe-paper);
+    --ink: var(--coe-ink);
+    --muted: var(--coe-muted);
+    --gold: var(--coe-red);
+    --gold-light: var(--coe-green);
+    --night: #0B1020;
+    --night2: #141C33;
+    --cream: var(--coe-soft);
 
-    --border: 2.5px solid var(--coe-ink);
-    --shadow: 5px 5px 0 var(--coe-ink);
-    --shadow-sm: 3px 3px 0 var(--coe-ink);
-    --shadow-lg: 8px 8px 0 var(--coe-ink);
-    --hh: 82px;
-    --radius: 20px;
-    --font-body: 'Space Grotesk', system-ui, sans-serif;
-    --font-heading: 'Syne', 'Space Grotesk', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --sec-pad: 72px;
+    --base-fs: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.09);
+    --hh: 72px;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 18px); }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 16px); }
   body {
     margin: 0;
     background: var(--coe-paper);
     color: var(--coe-ink);
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: var(--base-fs);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 88px;
+    padding-bottom: 84px;
     overflow-x: hidden;
   }
   h1, h2, h3, h4, p { margin: 0; }
-  h1, h2, h3 { font-family: var(--font-heading); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
+  h1, h2, h3 { font-family: var(--font-heading); line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
   button { font-family: inherit; }
-  :focus-visible { outline: 3px solid var(--coe-blue); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--coe-blue); outline-offset: 2px; }
 
-  /* Loader */
   html.coe-hydrating body { opacity: 0; }
   #coe-loader {
     position: fixed; inset: 0; z-index: 9999;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    background: var(--coe-ink); color: #fff; transition: opacity .3s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: var(--coe-paper); color: var(--coe-ink); transition: opacity .2s ease;
   }
   #coe-loader.hide { opacity: 0; pointer-events: none; }
   html:not(.coe-hydrating) #coe-loader { display: none; }
   .spin {
-    width: 44px; height: 44px;
-    border: 4px solid rgba(255,255,255,.2); border-top-color: var(--coe-red);
-    border-radius: 50%; animation: spin .85s linear infinite;
+    width: 34px; height: 34px;
+    border: 3px solid var(--coe-line); border-top-color: var(--coe-red);
+    border-radius: 50%; animation: spin .75s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Helpers */
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-  .sec { padding: 76px 0; border-bottom: var(--border); position: relative; }
-  .grid { display: grid; gap: 24px; }
-  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .flex { display: flex; align-items: center; gap: 12px; }
+  /* Structure */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .sec { padding: var(--sec-pad) 0; border-bottom: 1px solid var(--coe-line); position: relative; }
+  .sec-white { background: var(--coe-paper); }
+  .sec-soft { background: var(--coe-soft); }
+  .sec-dark { background: var(--night); color: #F8FAFC; border-bottom-color: rgba(255,255,255,.08); }
+  .sec-dark .lead { color: #CBD5E1; }
+  .sec-dark .note { color: #94A3B8; }
+  .grid { display: grid; gap: 22px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); }
+  .flex { display: flex; align-items: center; gap: 10px; }
   .justify-between { justify-content: space-between; }
   .wrap-flex { flex-wrap: wrap; }
   .hidden-sec { display: none !important; }
+  .sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
 
-  /* Ruban défilant aux couleurs du logo */
-  .coe-marquee {
-    background: var(--coe-ink); color: #fff;
-    border-bottom: var(--border);
-    overflow: hidden; white-space: nowrap;
-    padding: 9px 0; font-family: var(--font-heading); font-weight: 800;
-    font-size: 12.5px; text-transform:uppercase; letter-spacing: .06em;
-  }
-  .coe-marquee span:nth-child(4n+1) { color: var(--coe-green); }
-  .coe-marquee span:nth-child(4n+2) { color: var(--coe-pink); }
-  .coe-marquee span:nth-child(4n+3) { color: #60A5FA; }
-  .coe-marquee span:nth-child(4n+4) { color: #FF4D4D; }
-  .coe-marquee-track { display: inline-flex; gap: 28px; animation: coeScroll 26s linear infinite; }
-  .coe-marquee:hover .coe-marquee-track { animation-play-state: paused; }
-  @keyframes coeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-  /* Header & Barre d'URL / Recherche COE */
+  /* Header & Menu Burger fiable */
   .hd {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--coe-paper);
-    border-bottom: var(--border);
+    position: sticky; top: 0; z-index: 500;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--coe-line);
     min-height: var(--hh);
     display: flex; align-items: center;
   }
   .hd-inner {
     display: flex; justify-content: space-between; align-items: center;
-    width: 100%; max-width: 1320px; margin: 0 auto; padding: 10px 20px; gap: 12px;
+    width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px 20px; gap: 12px;
+    position: relative;
   }
-  .brand { display: flex; align-items: center; gap: 11px; color: var(--coe-ink); flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
   .logo-box {
-    width: 50px; height: 50px;
-    background: var(--coe-paper);
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: var(--coe-ink); font-weight: 800; font-size: 20px; flex-shrink: 0; overflow: hidden;
-    border: 2.5px solid var(--coe-red); box-shadow: 2px 2px 0 var(--coe-blue);
-    transition: transform .2s;
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--coe-paper); border: 1px solid var(--coe-line);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0;
   }
-  .brand:hover .logo-box { transform: scale(1.05) rotate(-3deg); }
   .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-  .brand-title {
-    display: block; font-family: var(--font-heading); font-weight: 800; font-size: 15px;
-    line-height: 1.1; text-transform: uppercase; color: var(--coe-ink);
-  }
-  .brand-sub { display: block; font-size: 11px; font-weight: 700; color: var(--coe-blue); margin-top: 2px; }
+  .brand-title { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 14.5px; color: var(--coe-ink); }
+  .brand-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--coe-muted); }
 
-  .coe-url-bar {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--coe-soft); border: 2px solid var(--coe-ink); border-radius: 99px;
-    padding: 5px 12px; font-size: 12px; font-weight: 800; color: var(--coe-ink);
-    box-shadow: 2px 2px 0 var(--coe-red); flex-shrink: 0;
-  }
-  .coe-url-bar img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
-
-  .nav-desktop { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .nav-desktop { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
   .nav-desktop a:not(.btn) {
-    font-size: 13px; font-weight: 700; color: var(--coe-ink);
-    padding: 6px 11px; border-radius: 99px; border: 2px solid transparent;
-    white-space: nowrap; transition: all .15s;
+    font-size: 13px; font-weight: 600; color: var(--coe-muted);
+    padding: 6px 9px; border-radius: 8px; transition: color .15s, background-color .15s;
+    white-space: nowrap;
   }
-  .nav-desktop a:not(.btn):hover,
-  .nav-desktop a.active-sec {
-    background: var(--coe-green); border-color: var(--coe-ink); box-shadow: 2px 2px 0 var(--coe-ink);
-  }
-  .burger {
-    display: none; background: var(--coe-red); border: var(--border); border-radius: 12px;
-    box-shadow: var(--shadow-sm); color: #fff; font-size: 20px; font-weight: 800;
-    cursor: pointer; padding: 6px 12px;
-  }
+  .nav-desktop a:not(.btn):hover { color: var(--coe-ink); background: var(--coe-soft); }
 
-  @media (max-width: 1200px) {
+  .burger {
+    display: none;
+    align-items: center; justify-content: center;
+    width: 42px; height: 42px;
+    background: var(--coe-soft); border: 1px solid #CBD5E1;
+    border-radius: 9px; color: var(--coe-ink); font-size: 20px; font-weight: 700;
+    cursor: pointer; position: relative; z-index: 600; flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .burger:hover { background: #E2E8F0; }
+  .burger[aria-expanded="true"] { background: var(--coe-blue); color: #FFFFFF; border-color: var(--coe-blue); }
+
+  @media (max-width: 1160px) {
     .nav-desktop {
-      display: none; position: fixed; top: var(--hh); left: 0; right: 0;
-      background: var(--coe-paper); flex-direction: column; align-items: stretch;
-      padding: 18px 24px 28px; border-bottom: var(--border);
-      box-shadow: 0 14px 0 rgba(11,11,15,.15);
-      max-height: calc(100vh - var(--hh)); overflow: auto; z-index: 99;
+      display: none;
+      position: fixed; top: var(--hh); left: 0; right: 0;
+      background: var(--coe-paper);
+      flex-direction: column; align-items: stretch; gap: 4px;
+      padding: 14px 20px 22px;
+      border-bottom: 1px solid var(--coe-line);
+      box-shadow: var(--shadow-md);
+      max-height: calc(100vh - var(--hh)); overflow-y: auto;
+      z-index: 550;
     }
     .nav-desktop.open { display: flex; }
-    .nav-desktop a:not(.btn) { padding: 12px 16px; font-size: 16px; }
-    .burger { display: block; }
-  }
-  @media (max-width: 640px) {
-    .coe-url-bar { display: none; }
-    .brand-title { font-size: 13px; }
+    .nav-desktop a:not(.btn) { padding: 11px 14px; font-size: 15px; border-radius: 8px; }
+    .burger { display: inline-flex; }
   }
 
-  /* Buttons */
+  /* Boutons */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 22px; border-radius: 99px; font-weight: 700; font-size: 14px;
-    cursor: pointer; transition: transform .15s, box-shadow .15s, background-color .15s;
-    border: var(--border); box-shadow: var(--shadow-sm);
-    color: var(--coe-ink); background: var(--coe-paper);
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13.5px;
+    cursor: pointer; transition: opacity .15s, transform .15s, background-color .15s;
+    border: 1px solid transparent; background: var(--coe-paper); color: var(--coe-ink);
+    touch-action: manipulation;
   }
-  .btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--coe-ink); }
-  .btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--coe-ink); }
-  .btn-red { background: var(--coe-red); color: #fff; }
-  .btn-blue { background: var(--coe-blue); color: #fff; }
-  .btn-green { background: var(--coe-green); color: var(--coe-ink); }
-  .btn-pink { background: var(--coe-pink); color: var(--coe-ink); }
-  .btn-gold { background: var(--coe-red); color: #fff; }
-  .btn-mint { background: var(--coe-green); color: var(--coe-ink); }
-  .btn-dark { background: var(--coe-ink); color: #fff; }
-  .btn-outline { background: var(--coe-paper); color: var(--coe-ink); }
-  .btn-sm { padding: 8px 15px; font-size: 12.5px; }
-  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: .96; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-red { background: var(--coe-red); color: #FFFFFF; }
+  .btn-blue { background: var(--coe-blue); color: #FFFFFF; }
+  .btn-green { background: var(--coe-green); color: #FFFFFF; }
+  .btn-pink { background: var(--coe-pink); color: #FFFFFF; }
+  .btn-gold { background: var(--coe-red); color: #FFFFFF; }
+  .btn-mint { background: var(--coe-green); color: #FFFFFF; }
+  .btn-dark { background: var(--coe-ink); color: #FFFFFF; }
+  .btn-outline { background: var(--coe-paper); color: var(--coe-ink); border-color: #CBD5E1; }
+  .btn-outline:hover:not(:disabled) { background: var(--coe-soft); }
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; }
 
   /* Hero */
   .hero {
-    background: var(--hero-mood, var(--coe-soft));
-    color: var(--coe-ink);
-    border-bottom: var(--border);
-    padding: 54px 0 64px;
-    transition: background-color .35s ease;
+    background: linear-gradient(180deg, var(--coe-soft) 0%, var(--coe-paper) 100%);
+    border-bottom: 1px solid var(--coe-line);
+    padding: 52px 0 60px;
   }
-  .hero-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-    background: var(--coe-paper); color: var(--coe-ink);
-    border: var(--border); box-shadow: var(--shadow-sm);
-    padding: 5px 14px; border-radius: 99px; margin-bottom: 14px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--coe-blue); background: rgba(29, 41, 216, 0.08); border: 1px solid rgba(29, 41, 216, 0.18);
+    padding: 4px 10px; border-radius: 99px; margin-bottom: 12px;
   }
-  .mood-switcher {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--coe-paper); border: var(--border); box-shadow: var(--shadow-sm);
-    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
-  }
-  .mood-dot { width: 22px; height: 22px; border-radius: 50%; border: var(--border); cursor: pointer; transition: transform .15s; }
-  .mood-dot:hover, .mood-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px var(--coe-ink); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr); gap: 32px; align-items: center; }
-  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
-  .hero h1 { font-size: clamp(2.3rem, 5.2vw, 4.3rem); line-height: 1.02; text-transform: uppercase; margin-bottom: 18px; }
-  .hero h1 em {
-    font-style: normal; display: inline-block;
-    background: var(--coe-red); color: #fff;
-    border: var(--border); box-shadow: var(--shadow);
-    padding: 2px 16px; border-radius: 16px; transform: rotate(-1.2deg);
-  }
-  .lead { font-size: 17px; color: var(--coe-ink); opacity: .9; max-width: 660px; margin-top: 12px; font-weight: 500; }
+  .sec-dark .eyebrow { background: rgba(255,255,255,.08); color: #93C5FD; border-color: rgba(255,255,255,.14); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr); gap: 32px; align-items: center; }
+  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); color: var(--coe-ink); margin-bottom: 14px; }
+  .hero h1 span.accent { color: var(--coe-red); }
+  .lead { font-size: 16px; color: var(--coe-muted); max-width: 640px; }
   .verse-pill {
-    margin-top: 20px; background: var(--coe-paper); border: var(--border); box-shadow: var(--shadow-sm);
-    border-radius: 18px; padding: 14px 18px; font-size: 14.5px; font-weight: 500; max-width: 640px;
+    margin-top: 18px; background: var(--coe-paper); border: 1px solid var(--coe-line);
+    border-left: 4px solid var(--coe-blue); border-radius: var(--radius-sm);
+    padding: 13px 16px; font-size: 14px; color: var(--coe-ink); max-width: 620px;
   }
-  .verse-pill b { font-weight: 800; background: var(--coe-green); padding: 2px 9px; border-radius: 99px; border: 1.5px solid var(--coe-ink); margin-left: 6px; }
-  .hero-visual-card {
-    background: var(--coe-paper); border: var(--border); box-shadow: var(--shadow-lg);
-    border-radius: 24px; padding: 14px; transform: rotate(1deg); transition: transform .25s ease;
+  .verse-pill b { color: var(--coe-red); margin-left: 6px; font-weight: 700; }
+  .hero-card {
+    background: var(--coe-paper); border: 1px solid var(--coe-line); border-radius: var(--radius);
+    padding: 10px; box-shadow: var(--shadow-md);
   }
-  .hero-visual-card:hover { transform: rotate(0deg) translateY(-3px); }
-  .hero-visual-card img { width: 100%; height: 320px; object-fit: cover; border-radius: 16px; border: var(--border); }
-  .hero-visual-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 6px 4px; font-weight: 700; font-size: 13.5px; }
-  .sticker-badge { background: var(--coe-blue); color: #fff; border: var(--border); border-radius: 99px; padding: 4px 12px; font-size: 11.5px; font-weight: 800; }
+  .hero-card img { width: 100%; height: 290px; object-fit: cover; border-radius: var(--radius-sm); }
+  .hero-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 4px 2px; font-size: 13px; font-weight: 600; }
+  .badge-pill { background: var(--coe-soft); border: 1px solid var(--coe-line); border-radius: 99px; padding: 3px 10px; font-size: 11.5px; color: var(--coe-ink); }
 
-  /* Next service */
+  /* Prochain culte */
   .next-service-widget {
-    background: var(--coe-paper); border: var(--border); box-shadow: var(--shadow);
-    border-radius: 22px; padding: 18px 24px; margin-top: 36px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+    background: var(--coe-paper); border: 1px solid var(--coe-line); box-shadow: var(--shadow);
+    border-radius: var(--radius); padding: 16px 20px; margin-top: 32px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
   }
   .ns-date {
-    text-align: center; min-width: 84px;
-    background: var(--coe-green); border: var(--border); box-shadow: var(--shadow-sm);
-    border-radius: 16px; padding: 10px 14px;
+    text-align: center; min-width: 72px;
+    background: var(--coe-soft); border: 1px solid var(--coe-line);
+    border-radius: var(--radius-sm); padding: 9px 12px;
   }
-  .ns-day { font-family: var(--font-heading); font-size: 30px; font-weight: 800; color: var(--coe-ink); line-height: 1; }
-  .ns-month { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; color: var(--coe-ink); margin-top: 4px; }
-  .ns-info h3 { font-size: 21px; margin-bottom: 2px; }
+  .ns-day { font-family: var(--font-heading); font-size: 24px; font-weight: 800; color: var(--coe-red); line-height: 1; }
+  .ns-month { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--coe-muted); margin-top: 3px; }
+  .ns-info h3 { font-size: 17.5px; margin-bottom: 2px; }
   .ns-timer {
     margin-left: auto; font-family: ui-monospace, monospace;
-    background: var(--coe-ink); color: var(--coe-green); border: var(--border); box-shadow: var(--shadow-sm);
-    padding: 10px 16px; border-radius: 99px; font-size: 14px; font-weight: 800;
+    background: var(--coe-ink); color: #FFFFFF;
+    padding: 8px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
   }
-  @media (max-width: 720px) { .ns-timer { margin-left: 0; width: 100%; text-align: center; } }
+  @media (max-width: 720px) { .ns-timer { margin-left: 0; } }
 
-  /* Section tones */
-  .sec-white { background: var(--coe-paper); }
-  .sec-soft { background: var(--coe-soft); }
-  .sec-dark { background: var(--coe-ink); color: #fff; }
-  .sec-dark .eyebrow { background: var(--coe-ink); color: var(--coe-green); border-color: var(--coe-green); box-shadow: 3px 3px 0 var(--coe-red); }
-  .sec-dark .lead { color: #e2e8f0; }
-
-  /* Cards & Drag/Resize in Editor Mode */
+  /* Cartes & Édition */
   .card {
     background: var(--coe-paper); color: var(--coe-ink);
-    border-radius: var(--radius); padding: 24px;
-    border: var(--border); box-shadow: var(--shadow);
-    transition: transform .18s, box-shadow .18s; position: relative;
+    border-radius: var(--radius); padding: 20px;
+    border: 1px solid var(--coe-line); box-shadow: var(--shadow);
+    position: relative;
   }
-  .sec-dark .card { background: var(--night2); color: #f8fafc; border-color: #fff; box-shadow: 5px 5px 0 var(--coe-red); }
-  .card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+  .sec-dark .card { background: var(--night2); color: #F8FAFC; border-color: rgba(255,255,255,.12); }
 
   body.editing [data-editable-box] {
-    outline: 2.5px dashed var(--coe-blue);
+    outline: 2px dashed var(--coe-blue);
     outline-offset: 4px;
     position: relative;
   }
@@ -351,217 +265,207 @@
   body.editing .coe-resize-handle { display: block !important; }
 
   .coe-box-tools {
-    display: none; position: absolute; top: 8px; left: 8px; z-index: 20;
-    gap: 4px; align-items: center;
+    display: none; position: absolute; top: 8px; left: 8px; z-index: 25; gap: 6px;
   }
   .coe-drag-btn {
-    background: var(--coe-blue); color: #fff; border: 2px solid var(--coe-ink);
-    border-radius: 99px; padding: 3px 9px; font-size: 11px; font-weight: 800;
-    cursor: grab; box-shadow: 2px 2px 0 var(--coe-ink);
+    background: var(--coe-blue); color: #fff; border: none;
+    border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+    cursor: grab; box-shadow: var(--shadow);
   }
   .coe-drag-btn:active { cursor: grabbing; }
   .coe-resize-handle {
-    display: none; position: absolute; right: 4px; bottom: 4px; width: 18px; height: 18px;
-    background: var(--coe-pink); border: 2px solid var(--coe-ink); border-radius: 4px;
-    cursor: nwse-resize; z-index: 25;
+    display: none; position: absolute; right: 4px; bottom: 4px; width: 16px; height: 16px;
+    background: var(--coe-red); border: 2px solid #fff; border-radius: 4px;
+    cursor: nwse-resize; z-index: 30;
   }
 
-  /* Filters, news, wheel, accordion */
-  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+  /* Filtres, actualités, méditation, accordéon */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
   .filter-pill {
-    background: var(--coe-paper); color: var(--coe-ink);
-    border: var(--border); box-shadow: var(--shadow-sm);
-    padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 13px; cursor: pointer;
+    background: var(--coe-paper); color: var(--coe-muted);
+    border: 1px solid var(--coe-line); padding: 6px 14px;
+    border-radius: 99px; font-weight: 600; font-size: 13px; cursor: pointer;
   }
-  .filter-pill.active, .filter-pill:hover { background: var(--coe-red); color: #fff; }
+  .filter-pill.active, .filter-pill:hover { background: var(--coe-blue); color: #fff; border-color: var(--coe-blue); }
   .news-card {
-    background: var(--coe-paper); border-radius: 20px; overflow: hidden;
-    border: var(--border); box-shadow: var(--shadow);
+    background: var(--coe-paper); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--coe-line); box-shadow: var(--shadow);
     display: flex; flex-direction: column; position: relative;
   }
-  .news-thumb { position: relative; height: 180px; border-bottom: var(--border); overflow: hidden; background: var(--coe-blue); }
+  .news-thumb { position: relative; height: 170px; background: var(--coe-soft); overflow: hidden; }
   .news-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .badge-urgent {
-    position: absolute; top: 12px; right: 12px;
-    background: var(--coe-green); color: var(--coe-ink); border: 2px solid var(--coe-ink);
-    font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 99px;
+    position: absolute; top: 10px; right: 10px;
+    background: var(--coe-red); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
   }
-  .news-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .wheel-box {
-    background: var(--coe-paper); border: var(--border); box-shadow: var(--shadow-lg);
-    border-radius: 24px; padding: 26px; margin-top: 38px;
-    display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center;
-  }
-  @media (max-width: 760px) { .wheel-box { grid-template-columns: 1fr; } }
-  .wheel-tags { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
-  .wheel-tag { padding: 5px 13px; border-radius: 99px; border: 2px solid var(--coe-ink); font-weight: 800; font-size: 12.5px; }
+  .news-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 
-  .coe-accordion { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-  .acc-item { background: var(--coe-paper); border: var(--border); box-shadow: var(--shadow-sm); border-radius: 16px; overflow: hidden; }
+  .wheel-box {
+    background: var(--coe-soft); border: 1px solid var(--coe-line);
+    border-radius: var(--radius); padding: 22px; margin-top: 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .wheel-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .wheel-tag { padding: 3px 10px; border-radius: 99px; background: var(--coe-paper); border: 1px solid var(--coe-line); font-weight: 700; font-size: 12px; color: var(--coe-blue); }
+
+  .coe-accordion { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .acc-item { background: var(--coe-paper); border: 1px solid var(--coe-line); border-radius: var(--radius-sm); overflow: hidden; }
   .acc-btn {
-    width: 100%; text-align: left; background: none; border: none; padding: 14px 18px;
-    font-family: var(--font-heading); font-weight: 800; font-size: 15.5px; color: var(--coe-ink);
+    width: 100%; text-align: left; background: none; border: none; padding: 12px 16px;
+    font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; color: var(--coe-ink);
     display: flex; justify-content: space-between; align-items: center; cursor: pointer;
   }
   .acc-btn:hover { background: var(--coe-soft); }
-  .acc-panel { padding: 12px 18px 16px; font-size: 14.5px; color: var(--coe-muted); display: none; border-top: 1.5px dashed rgba(11,11,15,.2); }
+  .acc-panel { padding: 10px 16px 14px; font-size: 14px; color: var(--coe-muted); display: none; border-top: 1px solid var(--coe-line); }
   .acc-item.open .acc-panel { display: block; }
   .acc-item.open .acc-ico { transform: rotate(45deg); }
-  .acc-ico { font-size: 20px; font-weight: 800; transition: transform .2s; }
+  .acc-ico { font-size: 18px; font-weight: 700; transition: transform .2s; }
 
   /* Pastors & Louange */
   .pastor-card { display: flex; flex-direction: column; height: 100%; }
-  .pastor-photo { width: 100px; height: 100px; border-radius: 18px; object-fit: cover; margin-bottom: 14px; border: var(--border); box-shadow: var(--shadow-sm); }
-  .pastor-ph { display: flex; align-items: center; justify-content: center; font-size: 36px; background: var(--coe-green); }
-  .pastor-role { display: inline-block; width: fit-content; font-size: 11px; font-weight: 800; text-transform: uppercase; background: var(--coe-blue); color: #fff; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
-  .pastor-meta { margin-top: auto; padding-top: 12px; font-size: 13px; font-weight: 700; color: var(--coe-red); }
+  .pastor-photo { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; margin-bottom: 12px; border: 1px solid var(--coe-line); }
+  .pastor-ph { display: flex; align-items: center; justify-content: center; font-size: 26px; background: var(--coe-soft); }
+  .pastor-role { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--coe-blue); margin-bottom: 4px; }
+  .pastor-meta { margin-top: auto; padding-top: 10px; font-size: 12.5px; color: var(--coe-muted); font-weight: 600; }
+
   .song-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .song-card.is-playing { outline: 3px solid var(--coe-green); }
-  .song-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 4px 11px; border-radius: 99px; background: var(--coe-pink); color: var(--coe-ink); border: 1.5px solid var(--coe-ink); width: fit-content; }
-  .song-lyrics { font-size: 13.5px; color: var(--coe-ink); background: var(--coe-soft); border: 1.5px solid var(--coe-ink); border-radius: 12px; padding: 12px; white-space: pre-line; }
-  .sec-dark .song-lyrics { background: var(--coe-ink); color: #f8fafc; border-color: rgba(255,255,255,.25); }
+  .song-card.is-playing { border-color: var(--coe-green); box-shadow: 0 0 0 2px rgba(0, 158, 107, .25); }
+  .song-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.1); color: #93C5FD; width: fit-content; }
+  .song-lyrics { font-size: 13.5px; color: #E2E8F0; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-sm); padding: 12px; white-space: pre-line; }
 
   #audio-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 860;
-    background: var(--coe-ink); color: #fff; border-top: 3px solid var(--coe-red);
+    background: var(--night); color: #fff; border-top: 1px solid rgba(255,255,255,.14);
     padding: 10px 20px; display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
   #audio-bar.active { display: flex; }
 
   /* Schedule & Forms */
-  .slot .row { display: flex; justify-content: space-between; gap: 10px; font-size: 18px; }
-  .slot .tg { background: var(--coe-red); color: #fff; padding: 2px 11px; border-radius: 99px; font-weight: 800; font-size: 14px; }
-  .slot .prochain { display: none; position: absolute; top: -12px; right: 16px; background: var(--coe-green); color: var(--coe-ink); border: 2px solid var(--coe-ink); font-size: 11px; font-weight: 800; padding: 2px 11px; border-radius: 99px; }
+  .slot .row { display: flex; justify-content: space-between; gap: 10px; font-size: 16.5px; }
+  .slot .tg { background: var(--coe-soft); border: 1px solid var(--coe-line); color: var(--coe-red); padding: 2px 10px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+  .slot .prochain { display: none; position: absolute; top: -10px; right: 14px; background: var(--coe-green); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; }
   .slot.next .prochain { display: block; }
-  label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; }
   input, select, textarea {
-    font: inherit; background: var(--coe-soft); color: var(--coe-ink);
-    border: var(--border); border-radius: 12px; padding: 10px 13px; width: 100%;
+    font: inherit; background: var(--coe-paper); color: var(--coe-ink);
+    border: 1px solid #CBD5E1; border-radius: var(--radius-sm); padding: 9px 12px; width: 100%;
   }
-  .sec-dark input, .sec-dark select, .sec-dark textarea { background: var(--coe-ink); color: #fff; border-color: rgba(255,255,255,.35); }
+  .sec-dark input, .sec-dark select, .sec-dark textarea { background: var(--night); color: #fff; border-color: rgba(255,255,255,.2); }
   .f2 { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
   @media (max-width: 520px) { .f2 { grid-template-columns: 1fr; } }
-  .form-stack { display: flex; flex-direction: column; gap: 14px; }
-  .err { color: var(--coe-red); font-size: 13px; font-weight: 700; min-height: 18px; }
-  .note { font-size: 12.5px; color: var(--coe-muted); font-weight: 600; }
-  .sec-dark .note { color: #cbd5e1; }
+  .form-stack { display: flex; flex-direction: column; gap: 13px; }
+  .err { color: var(--coe-red); font-size: 13px; font-weight: 600; min-height: 18px; }
+  .note { font-size: 12.5px; color: var(--coe-muted); }
 
   /* Gallery & Games */
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-  .gallery-item { aspect-ratio: 1; border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; background: var(--coe-ink); border: var(--border); box-shadow: var(--shadow); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .gallery-item { aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; background: var(--coe-soft); border: 1px solid var(--coe-line); }
   .gallery-item img, .gallery-item video { width: 100%; height: 100%; object-fit: cover; }
-  .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35); color: #fff; font-size: 44px; pointer-events: none; }
-  .del-btn { position: absolute; top: 8px; right: 8px; background: var(--coe-red); color: #fff; border: 2px solid var(--coe-ink); border-radius: 50%; width: 28px; height: 28px; font-weight: 800; cursor: pointer; display: none; z-index: 15; }
+  .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35); color: #fff; font-size: 34px; pointer-events: none; }
+  .del-btn { position: absolute; top: 8px; right: 8px; background: var(--coe-red); color: #fff; border: none; border-radius: 50%; width: 26px; height: 26px; font-weight: 700; cursor: pointer; display: none; z-index: 15; }
   body.editing .del-btn { display: block; }
 
-  .quiz-container { background: var(--coe-paper); border-radius: 24px; padding: 28px; max-width: 840px; margin: 0 auto; box-shadow: var(--shadow-lg); border: var(--border); color: var(--coe-ink); }
-  .opt { text-align: left; padding: 14px 16px; border: var(--border); box-shadow: var(--shadow-sm); border-radius: 14px; background: var(--coe-soft); font-weight: 700; font-size: 14.5px; cursor: pointer; color: var(--coe-ink); }
-  .opt:hover:not(:disabled) { background: var(--coe-green); }
-  .opt.correct { background: var(--coe-green); }
-  .opt.wrong { background: #fecaca; }
-  .chip { padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 800; background: var(--coe-soft); border: 2px solid var(--coe-ink); }
-  .q-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quiz-container { background: var(--coe-paper); border-radius: var(--radius); padding: 24px; max-width: 820px; margin: 0 auto; box-shadow: var(--shadow); border: 1px solid var(--coe-line); color: var(--coe-ink); }
+  .opt { text-align: left; padding: 12px 14px; border: 1px solid var(--coe-line); border-radius: var(--radius-sm); background: var(--coe-soft); font-weight: 600; font-size: 14px; cursor: pointer; color: var(--coe-ink); }
+  .opt:hover:not(:disabled) { border-color: var(--coe-blue); background: #EFF6FF; }
+  .opt.correct { background: #DCFCE7; border-color: var(--coe-green); }
+  .opt.wrong { background: #FEE2E2; border-color: var(--coe-red); }
+  .chip { padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: var(--coe-soft); border: 1px solid var(--coe-line); }
+  .q-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 600px) { .q-opts-grid { grid-template-columns: 1fr; } }
 
-  .game-panel { background: var(--coe-paper); color: var(--coe-ink); border: var(--border); box-shadow: var(--shadow); border-radius: 20px; padding: 22px; margin-top: 16px; }
-  .game-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-  .game-btn { border: 2px solid var(--coe-ink); box-shadow: 2px 2px 0 var(--coe-ink); background: var(--coe-soft); color: var(--coe-ink); padding: 9px 15px; border-radius: 99px; font-weight: 800; cursor: pointer; }
-  .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(50px, 1fr)); gap: 10px; max-width: 420px; margin-top: 14px; }
-  .memory-card { min-height: 64px; border-radius: 14px; border: 2px solid var(--coe-ink); background: var(--coe-blue); color: #fff; font-size: 22px; font-weight: 800; cursor: pointer; }
-  .memory-card.open, .memory-card.done { background: var(--coe-green); color: var(--coe-ink); }
-  .video-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
-  .video-post { background: var(--coe-paper); color: var(--coe-ink); border: var(--border); box-shadow: var(--shadow); border-radius: 18px; overflow: hidden; position: relative; }
-  .video-post video { display: block; width: 100%; max-height: 290px; background: #000; border-bottom: var(--border); }
-  .video-post-body { padding: 15px; }
+  .game-panel { background: var(--coe-paper); color: var(--coe-ink); border: 1px solid var(--coe-line); box-shadow: var(--shadow); border-radius: var(--radius); padding: 20px; }
+  .game-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .game-btn { border: 1px solid #CBD5E1; background: var(--coe-soft); color: var(--coe-ink); padding: 8px 13px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; }
+  .game-btn:hover { background: #E2E8F0; }
+  .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(48px, 1fr)); gap: 8px; max-width: 380px; margin-top: 12px; }
+  .memory-card { min-height: 56px; border-radius: var(--radius-sm); border: 1px solid #CBD5E1; background: var(--coe-soft); color: var(--coe-ink); font-size: 20px; font-weight: 700; cursor: pointer; }
+  .memory-card.open, .memory-card.done { background: #EFF6FF; border-color: var(--coe-blue); }
+  .video-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .video-post { background: var(--coe-paper); color: var(--coe-ink); border: 1px solid var(--coe-line); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  .video-post video { display: block; width: 100%; max-height: 280px; background: #000; }
+  .video-post-body { padding: 14px; }
 
   /* Donations & Members */
-  .don-icon { font-size: 28px; }
-  .don-name { background: var(--coe-green); color: var(--coe-ink); border: 1.5px solid #fff; padding: 3px 10px; border-radius: 99px; font-weight: 800; font-size: 12px; text-transform: uppercase; }
-  .don-number { font-size: 20px; font-weight: 800; font-family: ui-monospace, monospace; }
-  .verse { background: var(--night2); color: #fff; border: 2px solid var(--coe-green); border-radius: 16px; padding: 16px 20px; font-size: 14.5px; max-width: 680px; margin-top: 28px; }
-  .verse b { color: var(--coe-green); }
-  .stat-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--coe-green); border: var(--border); box-shadow: var(--shadow-sm); color: var(--coe-ink); padding: 9px 16px; border-radius: 99px; font-weight: 800; font-size: 14px; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
-  .tab { flex: 1; padding: 10px; border-radius: 99px; background: var(--coe-soft); border: var(--border); color: var(--coe-ink); font-weight: 800; font-size: 13.5px; cursor: pointer; }
-  .tab.active { background: var(--coe-red); color: #fff; }
-  .avatar-circle { width: 62px; height: 62px; border-radius: 50%; background: var(--coe-pink); border: var(--border); color: var(--coe-ink); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; flex-shrink: 0; }
-  .chat-box { display: flex; flex-direction: column; height: 450px; }
-  .chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--coe-soft); border-radius: 16px; border: var(--border); margin-bottom: 12px; color: var(--coe-ink); }
-  .msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; background: #fff; border: 2px solid var(--coe-ink); font-size: 14px; align-self: flex-start; }
-  .msg.me { align-self: flex-end; background: var(--coe-green); }
-  .msg .who { font-size: 11px; font-weight: 800; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  .don-icon { font-size: 22px; }
+  .don-name { background: rgba(255,255,255,.08); color: #93C5FD; padding: 3px 10px; border-radius: 99px; font-weight: 700; font-size: 12px; }
+  .don-number { font-size: 17.5px; font-weight: 700; font-family: ui-monospace, monospace; }
+  .verse { background: var(--night2); color: #F8FAFC; border-left: 4px solid var(--coe-green); border-radius: var(--radius-sm); padding: 14px 18px; font-size: 14px; max-width: 680px; margin-top: 24px; }
+  .verse b { color: #34D399; }
+  .stat-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--coe-soft); border: 1px solid var(--coe-line); color: var(--coe-ink); padding: 7px 14px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 16px; background: var(--coe-soft); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--coe-line); }
+  .tab { flex: 1; padding: 8px; border-radius: 6px; background: transparent; border: none; color: var(--coe-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+  .tab.active { background: var(--coe-paper); color: var(--coe-ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .avatar-circle { width: 52px; height: 52px; border-radius: 50%; background: var(--coe-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0; }
+  .chat-box { display: flex; flex-direction: column; height: 420px; }
+  .chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--coe-soft); border-radius: var(--radius-sm); border: 1px solid var(--coe-line); margin-bottom: 10px; color: var(--coe-ink); }
+  .msg { max-width: 82%; padding: 9px 13px; border-radius: var(--radius); background: #fff; border: 1px solid var(--coe-line); font-size: 14px; align-self: flex-start; }
+  .msg.me { align-self: flex-end; background: #EFF6FF; border-color: #BFDBFE; }
+  .msg .who { font-size: 11px; font-weight: 700; color: var(--coe-muted); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
   .msg .txt { word-break: break-word; white-space: pre-wrap; }
   .msg-actions { margin-left: auto; display: inline-flex; gap: 4px; }
-  .msg-act { background: var(--coe-ink); color: #fff; border: none; border-radius: 6px; width: 22px; height: 22px; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .chat-empty { color: var(--coe-muted); font-size: 13.5px; text-align: center; margin: auto; font-weight: 600; }
-  .chat-input-row { display: flex; gap: 10px; }
-  .chat-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: var(--coe-soft); color: var(--coe-ink); border-radius: 16px; border: 2px dashed var(--coe-ink); padding: 26px; font-weight: 600; }
-  #chat-status { font-size: 12px; color: var(--coe-red); min-height: 16px; margin-top: 6px; font-weight: 700; }
+  .msg-act { background: var(--coe-soft); color: var(--coe-ink); border: 1px solid var(--coe-line); border-radius: 4px; width: 20px; height: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chat-empty { color: var(--coe-muted); font-size: 13px; text-align: center; margin: auto; }
+  .chat-input-row { display: flex; gap: 8px; }
+  .chat-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: var(--coe-soft); color: var(--coe-ink); border-radius: var(--radius-sm); border: 1px dashed #CBD5E1; padding: 24px; }
+  #chat-status { font-size: 12px; color: var(--coe-red); min-height: 16px; margin-top: 4px; }
 
-  /* Modals & Editor Bar */
-  .modal-backdrop { position: fixed; inset: 0; z-index: 1500; background: rgba(11,11,15,.78); display: none; align-items: center; justify-content: center; padding: 16px; }
+  /* Modals & Barre Éditeur */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 1500; background: rgba(15, 23, 42, .6); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-backdrop.active { display: flex; }
-  .modal-box { width: 100%; max-width: 620px; max-height: 90vh; overflow: auto; background: var(--coe-paper); color: var(--coe-ink); border: var(--border); box-shadow: var(--shadow-lg); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-  .modal-box.wide { max-width: 840px; }
-  .mh { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-weight: 800; font-size: 18px; }
-  .mf { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
-  .b1 { background: var(--coe-green); color: var(--coe-ink); border: var(--border); border-radius: 99px; padding: 8px 18px; font-weight: 800; cursor: pointer; }
-  .b2 { background: var(--coe-soft); color: var(--coe-ink); border: var(--border); border-radius: 99px; padding: 8px 16px; font-weight: 800; cursor: pointer; }
-  #ms { font-size: 12.5px; color: var(--coe-blue); min-height: 16px; font-weight: 700; }
-  #media-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow: auto; background: var(--coe-paper); color: var(--coe-ink); border: 1px solid var(--coe-line); box-shadow: var(--shadow-md); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-box.wide { max-width: 820px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-weight: 800; font-size: 17px; }
+  .mf { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .b1 { background: var(--coe-blue); color: #fff; border: none; border-radius: var(--radius-sm); padding: 8px 16px; font-weight: 600; cursor: pointer; }
+  .b2 { background: var(--coe-soft); color: var(--coe-ink); border: 1px solid #CBD5E1; border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  #ms { font-size: 12.5px; color: var(--coe-blue); min-height: 16px; }
+  #media-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; padding: 20px; }
   #media-modal.active { display: flex; }
-  #mm-content img, #mm-content video { max-width: 90vw; max-height: 85vh; border-radius: 16px; border: 3px solid var(--coe-green); }
-  .mm-close { position: fixed; top: 20px; right: 20px; color: #fff; background: var(--coe-red); font-size: 20px; cursor: pointer; border: 2px solid #fff; border-radius: 50%; width: 42px; height: 42px; font-weight: 800; z-index: 2001; }
+  #mm-content img, #mm-content video { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-sm); }
+  .mm-close { position: fixed; top: 18px; right: 18px; color: #fff; background: rgba(255,255,255,.15); font-size: 18px; cursor: pointer; border: none; border-radius: 50%; width: 38px; height: 38px; font-weight: 700; z-index: 2001; }
   .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .tbl th { text-align: left; background: var(--coe-soft); padding: 9px 10px; border-bottom: var(--border); font-size: 12px; text-transform: uppercase; }
-  .tbl td { padding: 9px 10px; border-bottom: 1.5px solid #e2e8f0; }
+  .tbl th { text-align: left; background: var(--coe-soft); padding: 8px 10px; border-bottom: 1px solid var(--coe-line); font-size: 12px; }
+  .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--coe-line); }
 
-  .ed { display: none; position: absolute; top: 10px; right: 10px; z-index: 20; gap: 6px; }
-  .ed button { background: var(--coe-green); color: var(--coe-ink); border: 2px solid var(--coe-ink); border-radius: 99px; padding: 4px 10px; cursor: pointer; font-weight: 800; box-shadow: 2px 2px 0 var(--coe-ink); }
+  .ed { display: none; position: absolute; top: 8px; right: 8px; z-index: 25; gap: 4px; }
+  .ed button { background: var(--coe-ink); color: #fff; border: none; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
   body.editing .ed { display: flex; }
   .edbar { display: none; }
   body.editing .edbar { display: inline-flex; }
-  body.editing [data-k] { outline: 2px dashed var(--coe-red); outline-offset: 3px; cursor: text; background: rgba(0, 214, 143, .14); }
+  body.editing [data-k] { outline: 1.5px dashed var(--coe-blue); outline-offset: 2px; cursor: text; background: rgba(29, 41, 216, 0.05); border-radius: 4px; }
 
   #coebar {
-    position: fixed; bottom: 68px; right: 16px; z-index: 900;
-    background: var(--coe-ink); color: #fff; padding: 10px 14px; border-radius: 18px;
-    display: none; gap: 8px; align-items: center; flex-wrap: wrap; max-width: 96vw;
-    box-shadow: 0 12px 32px rgba(0,0,0,.45); border: 2.5px solid var(--coe-green); font-size: 12px;
+    position: fixed; bottom: 16px; right: 16px; z-index: 900;
+    background: var(--night); color: #fff; padding: 9px 12px; border-radius: 12px;
+    display: none; gap: 6px; align-items: center; flex-wrap: wrap; max-width: 96vw;
+    box-shadow: var(--shadow-md); border: 1px solid rgba(255,255,255,.16); font-size: 12px;
   }
-  #st { color: var(--coe-green); font-weight: 800; }
+  #st { color: #34D399; font-weight: 600; }
   #toast {
-    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
-    background: var(--coe-ink); color: #fff; border: 2px solid var(--coe-green);
-    padding: 10px 20px; border-radius: 99px; z-index: 3000; opacity: 0;
-    pointer-events: none; transition: opacity .2s; max-width: 92vw; text-align: center; font-size: 13.5px; font-weight: 700;
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: var(--coe-ink); color: #fff;
+    padding: 10px 18px; border-radius: 99px; z-index: 3000; opacity: 0;
+    pointer-events: none; transition: opacity .2s; max-width: 92vw; text-align: center; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-md);
   }
   #toast.show { opacity: 1; }
 
-  /* Footer */
-  .foot { background: var(--coe-ink); padding: 56px 0 34px; font-size: 14px; color: #e2e8f0; border-top: 4px solid var(--coe-red); }
-  .foot h3, .foot h4 { color: var(--coe-green); margin-bottom: 12px; }
-  .foot a:hover { color: var(--coe-pink); text-decoration: underline; }
+  .sec-toggle-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
+  .sec-toggle-item { display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--coe-line); border-radius: 8px; font-size: 12.5px; background: var(--coe-soft); cursor: pointer; }
+  .sec-toggle-item input { width: auto; }
+
+  .foot { background: var(--night); padding: 48px 0 30px; font-size: 14px; color: #CBD5E1; }
+  .foot h3, .foot h4 { color: #FFFFFF; margin-bottom: 12px; font-size: 15.5px; }
+  .foot a:hover { color: #FFFFFF; text-decoration: underline; }
 </style>
 </head>
 <body>
-<div id="coe-loader" aria-label="Chargement du site">
-  <div class="logo-box" style="width:62px;height:62px"></div>
+<div id="coe-loader" aria-label="Chargement">
+  <div class="logo-box" style="width:46px;height:46px"></div>
   <div class="spin" aria-hidden="true"></div>
-  <p style="font-size:15px;font-weight:700">Chargement de coe.com — Centre Œuvre Évangélique…</p>
-</div>
-
-<div class="coe-marquee" aria-hidden="true">
-  <div class="coe-marquee-track">
-    <span>✦ COE.COM — CENTRE ŒUVRE ÉVANGÉLIQUE D'ABIDJAN</span>
-    <span>✦ FOI · GRÂCE · FRATERNITÉ · ESPÉRANCE</span>
-    <span>✦ CULTES CHAQUE DIMANCHE À 08H30 & 10H30</span>
-    <span>✦ UNE FAMILLE VIVANTE AU CŒUR DE LA VILLE</span>
-    <span>✦ COE.COM — CENTRE ŒUVRE ÉVANGÉLIQUE D'ABIDJAN</span>
-    <span>✦ FOI · GRÂCE · FRATERNITÉ · ESPÉRANCE</span>
-    <span>✦ CULTES CHAQUE DIMANCHE À 08H30 & 10H30</span>
-    <span>✦ UNE FAMILLE VIVANTE AU CŒUR DE LA VILLE</span>
-  </div>
+  <p style="font-size:13.5px;font-weight:600;color:var(--coe-muted)">Chargement de coe.com…</p>
 </div>
 
 <header class="hd">
@@ -573,11 +477,6 @@
         <span class="brand-sub" id="brand-sub-txt" data-k="brand.sub">Abidjan · Côte d'Ivoire</span>
       </div>
     </a>
-
-    <span class="coe-url-bar" title="Domaine officiel du site">
-      <img class="coe-mini-logo" src="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg" alt="COE">
-      <span>coe.com</span>
-    </span>
 
     <nav class="nav-desktop" id="nav" aria-label="Navigation principale">
       <a href="#accueil">Accueil</a>
@@ -594,8 +493,9 @@
     </nav>
 
     <div class="flex" style="gap:8px;flex-shrink:0">
-      <a href="#visite" class="btn btn-red btn-sm" data-k="header.cta">Ma visite ↗</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <button type="button" class="btn btn-outline btn-sm" id="top-editor-btn" title="Ouvrir ou basculer le mode Éditeur">Éditeur</button>
+      <a href="#visite" class="btn btn-red btn-sm" data-k="header.cta">Ma visite</a>
+      <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu de navigation" aria-controls="nav" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
@@ -604,45 +504,34 @@
   <!-- ACCUEIL -->
   <section class="hero" id="accueil" data-sec-id="accueil">
     <div class="wrap">
-      <div class="hero-top-bar">
-        <span class="eyebrow" style="margin-bottom:0" data-k="hero.eyebrow">✦ Bienvenue sur coe.com — Abidjan</span>
-        <div class="mood-switcher" aria-label="Ambiance couleur">
-          <span>Couleurs COE :</span>
-          <button type="button" class="mood-dot active" data-mood="#F7F7FA" style="background:#FFFFFF" title="Blanc & Lumière"></button>
-          <button type="button" class="mood-dot" data-mood="#FFE4E2" style="background:#E10600" title="Rouge COE"></button>
-          <button type="button" class="mood-dot" data-mood="#DCFCE7" style="background:#00D68F" title="Vert Émeraude"></button>
-          <button type="button" class="mood-dot" data-mood="#DBEAFE" style="background:#1D29D8" title="Bleu C"></button>
-          <button type="button" class="mood-dot" data-mood="#FCE7F3" style="background:#FF2EF5" title="Rose e"></button>
-        </div>
-      </div>
-
       <div class="hero-grid">
         <div data-editable-box="hero_left">
+          <span class="eyebrow" data-k="hero.eyebrow">Centre Œuvre Évangélique · coe.com</span>
           <h1>
-            <span data-k="hero.title.start">Une église</span>
-            <em data-k="hero.title.highlight">vivante</em>
-            <span data-k="hero.title.end">qui transforme la ville.</span>
+            <span data-k="hero.title.start">Une église </span>
+            <span class="accent" data-k="hero.title.highlight">vivante</span>
+            <span data-k="hero.title.end"> au service des familles.</span>
           </h1>
           <p class="lead" data-k="hero.description">
-            Au Centre Œuvre Évangélique, nous croyons que chaque vie a un but divin. Rejoignez une famille chaleureuse où la louange élève les cœurs et où la Parole transforme les familles.
+            Bienvenue au Centre Œuvre Évangélique. Nous partageons la Parole de Dieu avec clarté, cultivons une louange sincère et accompagnons chacun dans sa vie spirituelle et quotidienne.
           </p>
           <div class="verse-pill">
             <span data-k="hero.verse">« Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance. »</span>
             <b data-k="hero.verse.ref">Jérémie 29:11</b>
           </div>
-          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-            <a href="#visite" class="btn btn-red">📅 Planifier ma visite</a>
-            <a href="#louange" class="btn btn-blue">🎵 Louange & chants</a>
-            <a href="#membres" class="btn btn-green">👥 Espace membres</a>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#visite" class="btn btn-red">Planifier ma visite</a>
+            <a href="#louange" class="btn btn-blue">Louange & chants</a>
+            <a href="#membres" class="btn btn-outline">Espace membres</a>
           </div>
           <div class="coe-resize-handle" data-resize-key="hero_left" title="Redimensionner"></div>
         </div>
 
-        <div class="hero-visual-card" data-editable-box="hero_card">
-          <img id="hero-featured-img" src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=900&q=80" alt="Célébration au Centre Œuvre Évangélique">
-          <div class="hero-visual-caption">
-            <span data-k="hero.motto">Aimer Dieu · Servir Abidjan</span>
-            <span class="sticker-badge">Dimanche 08h30</span>
+        <div class="hero-card" data-editable-box="hero_card">
+          <img id="hero-featured-img" src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=900&q=80" alt="Assemblée du Centre Œuvre Évangélique">
+          <div class="hero-card-foot">
+            <span data-k="hero.motto">Aimer Dieu · Servir la communauté</span>
+            <span class="badge-pill">Cultes · Dimanche</span>
           </div>
           <div class="coe-resize-handle" data-resize-key="hero_card" title="Redimensionner"></div>
         </div>
@@ -654,9 +543,9 @@
           <div class="ns-month" id="ns-month">--</div>
         </div>
         <div class="ns-info">
-          <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--coe-red)">PROCHAIN RENDEZ-VOUS</span>
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--coe-blue)">PROCHAIN CULTE</span>
           <h3 id="ns-title">Chargement…</h3>
-          <p id="ns-time" style="font-size:14.5px;font-weight:600">--</p>
+          <p id="ns-time" style="font-size:13.5px;color:var(--coe-muted)">--</p>
         </div>
         <div class="ns-timer" id="ns-countdown">…</div>
         <div class="coe-resize-handle" data-resize-key="next_service" title="Redimensionner"></div>
@@ -664,84 +553,84 @@
     </div>
   </section>
 
-  <!-- EXPLORER & ACTUALITÉS FILTRABLES -->
+  <!-- À LA UNE -->
   <section class="sec sec-white" id="explorer" data-sec-id="explorer">
     <div class="wrap">
       <div class="sh">
         <div>
-          <span class="eyebrow">✦ Vie & Initiatives</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">Ce qui fait battre notre église</h2>
-          <p class="lead">Filtrez nos actualités et découvrez nos espaces communautaires.</p>
+          <span class="eyebrow">Vie de la communauté</span>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)">À la une</h2>
+          <p class="lead">Filtrez nos actualités et retrouvez un verset d’encouragement.</p>
         </div>
         <div class="flex">
           <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="announcements">+ Ajouter une carte</button></span>
-          <a href="#annonces" class="btn btn-outline btn-sm">Toutes les annonces ↓</a>
+          <a href="#annonces" class="btn btn-outline btn-sm">Toutes les annonces</a>
         </div>
       </div>
 
       <div class="filter-bar" id="home-filters">
-        <button type="button" class="filter-pill active" data-filter="all">Tout voir</button>
-        <button type="button" class="filter-pill" data-filter="Cultes">📅 Cultes</button>
-        <button type="button" class="filter-pill" data-filter="Prière">🙏 Prière</button>
-        <button type="button" class="filter-pill" data-filter="Communauté">💛 Communauté</button>
+        <button type="button" class="filter-pill active" data-filter="all">Tout</button>
+        <button type="button" class="filter-pill" data-filter="Cultes">Cultes</button>
+        <button type="button" class="filter-pill" data-filter="Prière">Prière</button>
+        <button type="button" class="filter-pill" data-filter="Communauté">Communauté</button>
       </div>
 
       <div class="grid grid-3" id="home-news-grid"></div>
 
       <div class="wheel-box" data-editable-box="wheel_box">
         <div>
-          <span class="eyebrow" style="background:var(--coe-pink);color:var(--coe-ink)">🎲 Roue Foi & Action du jour</span>
-          <h3 style="font-size:23px;margin-bottom:6px">Tirez un verset et un défi fraternel</h3>
+          <span class="eyebrow" style="margin-bottom:6px">Parole du jour</span>
+          <h3 style="font-size:18.5px;margin-bottom:6px">Méditation & encouragement</h3>
           <div class="wheel-tags">
-            <span class="wheel-tag" id="wheel-cat" style="background:var(--coe-green)">🙏 Intercession</span>
-            <span class="wheel-tag" id="wheel-ref" style="background:#DBEAFE">1 Thessaloniciens 5:17</span>
+            <span class="wheel-tag" id="wheel-cat">Intercession</span>
+            <span class="wheel-tag" id="wheel-ref" style="color:var(--coe-red)">1 Thessaloniciens 5:17</span>
           </div>
-          <p id="wheel-text" style="font-size:15.5px;font-weight:600">« Priez sans cesse. » — Prenez 2 minutes aujourd'hui pour bénir une famille de l'église.</p>
+          <p id="wheel-text" style="font-size:14.5px;color:var(--coe-ink)">« Priez sans cesse. » — Prenez un temps aujourd’hui pour prier pour votre famille et l’église.</p>
         </div>
         <div>
-          <button type="button" class="btn btn-red" id="wheel-spin-btn">🎲 Tourner la roue</button>
+          <button type="button" class="btn btn-blue" id="wheel-spin-btn">Nouveau verset</button>
         </div>
         <div class="coe-resize-handle" data-resize-key="wheel_box" title="Redimensionner"></div>
       </div>
     </div>
   </section>
 
-  <!-- À PROPOS -->
+  <!-- VISION / À PROPOS -->
   <section class="sec sec-soft" id="apropos" data-sec-id="apropos">
     <div class="wrap grid grid-2" style="align-items:center">
       <div style="position:relative" data-editable-box="about_img_box">
-        <div class="card" style="padding:12px">
-          <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" style="border-radius:14px;border:var(--border)" loading="lazy">
+        <div class="card" style="padding:10px">
+          <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" style="border-radius:var(--radius-sm)" loading="lazy">
         </div>
-        <div class="ed"><button type="button" id="btn-change-about-img" title="Changer la photo">✎ Photo</button></div>
+        <div class="ed"><button type="button" id="btn-change-about-img">✎ Photo</button></div>
         <div class="coe-resize-handle" data-resize-key="about_img_box" title="Redimensionner"></div>
       </div>
       <div data-editable-box="about_text_box">
         <span class="eyebrow" data-k="about.eyebrow">Notre vision</span>
-        <h2 style="font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:14px" data-k="about.title">Plus qu'une église, une famille.</h2>
-        <p style="font-size:16px;font-weight:500" data-k="about.text">
-          Nous sommes une communauté passionnée par Jésus et par les gens. Notre mission est simple : aimer Dieu, aimer les autres et servir notre ville. Que vous soyez croyant depuis longtemps ou simplement curieux, il y a une place pour vous ici.
+        <h2 style="font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:12px" data-k="about.title">Une communauté ancrée dans la Parole.</h2>
+        <p style="font-size:15px;color:var(--coe-muted)" data-k="about.text">
+          Notre mission est d’aimer Dieu, de bâtir des foyers solides et de servir notre entourage avec bienveillance. Chacun est accueilli avec respect et attention.
         </p>
 
         <div class="coe-accordion" id="vision-accordion">
           <div class="acc-item open">
-            <button type="button" class="acc-btn"><span>01. Une parole vivante & accessible</span><span class="acc-ico">+</span></button>
-            <div class="acc-panel">Des enseignements bibliques clairs, ancrés dans la réalité quotidienne d'Abidjan, pour fortifier chaque génération.</div>
+            <button type="button" class="acc-btn"><span>Enseignement biblique clair</span><span class="acc-ico">+</span></button>
+            <div class="acc-panel">Des messages accessibles et structurés pour grandir dans la foi au quotidien.</div>
           </div>
           <div class="acc-item">
-            <button type="button" class="acc-btn"><span>02. Une louange vibrante et sincère</span><span class="acc-ico">+</span></button>
-            <div class="acc-panel">Des temps d'adoration où toute l'assemblée célèbre Dieu d'un même cœur avec joie et liberté.</div>
+            <button type="button" class="acc-btn"><span>Louange et adoration</span><span class="acc-ico">+</span></button>
+            <div class="acc-panel">Des temps de prière et de chants qui rassemblent toutes les générations.</div>
           </div>
           <div class="acc-item">
-            <button type="button" class="acc-btn"><span>03. L'amour en action dans la cité</span><span class="acc-ico">+</span></button>
-            <div class="acc-panel">Entraide fraternelle, visites, accompagnement des familles et prière pour notre nation.</div>
+            <button type="button" class="acc-btn"><span>Fraternité et entraide</span><span class="acc-ico">+</span></button>
+            <div class="acc-panel">Un soutien fraternel, des visites et une écoute attentive pour chaque membre.</div>
           </div>
         </div>
 
-        <div style="display:flex;gap:14px;margin-top:22px;flex-wrap:wrap">
-          <div class="card" style="padding:14px 18px"><b style="font-size:24px;color:var(--coe-red)" class="member-count">—</b><br><small style="font-weight:700">Fidèles recensés</small></div>
-          <div class="card" style="padding:14px 18px;background:var(--coe-green)"><b style="font-size:24px" id="s-count">—</b><br><small style="font-weight:700">Cultes / semaine</small></div>
-          <div class="card" style="padding:14px 18px;background:var(--coe-pink)"><b style="font-size:24px" id="w-count">—</b><br><small style="font-weight:700">Chants de louange</small></div>
+        <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+          <div class="card" style="padding:12px 16px"><b style="font-size:20px;color:var(--coe-blue)" class="member-count">—</b><br><small class="note">Membres inscrits</small></div>
+          <div class="card" style="padding:12px 16px"><b style="font-size:20px;color:var(--coe-red)" id="s-count">—</b><br><small class="note">Cultes / semaine</small></div>
+          <div class="card" style="padding:12px 16px"><b style="font-size:20px;color:var(--coe-green)" id="w-count">—</b><br><small class="note">Chants disponibles</small></div>
         </div>
         <div class="coe-resize-handle" data-resize-key="about_text_box" title="Redimensionner"></div>
       </div>
@@ -754,8 +643,8 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="pastors.eyebrow">Équipe pastorale</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="pastors.title">Des serviteurs à votre écoute</h2>
-          <p class="lead" data-k="pastors.description">Une équipe dévouée qui enseigne, accompagne et prie avec vous au quotidien.</p>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="pastors.title">Des serviteurs à votre écoute</h2>
+          <p class="lead" data-k="pastors.description">Une équipe engagée dans l’enseignement, l’écoute et la prière.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="pastors">+ Ajouter un pasteur</button></span>
       </div>
@@ -769,8 +658,8 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="worship.eyebrow">Adoration & louange</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="worship.title">Chants, cantiques & méditation musicale</h2>
-          <p class="lead" data-k="worship.description">Élevez votre âme avec les chants de notre communauté et suivez les paroles clés d'adoration.</p>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="worship.title">Chants, cantiques & méditation musicale</h2>
+          <p class="lead" data-k="worship.description">Écoutez les chants de la communauté et suivez les paroles clés.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="worship">+ Ajouter un chant</button></span>
       </div>
@@ -784,18 +673,18 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="schedule.eyebrow">Cultes & visite</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="schedule.title">Planifiez votre visite</h2>
-          <p class="lead" data-k="schedule.description">Dites-nous quand vous souhaitez venir : nous vous accueillerons personnellement.</p>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="schedule.title">Planifiez votre visite</h2>
+          <p class="lead" data-k="schedule.description">Indiquez quand vous souhaitez venir afin que l’équipe d’accueil vous reçoive.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="schedule">+ Ajouter un culte</button></span>
       </div>
       <div class="grid grid-2">
         <div>
-          <h3 style="margin-bottom:16px;font-size:21px">Horaires des cultes</h3>
-          <div style="display:grid;gap:14px" id="l-schedule"></div>
+          <h3 style="margin-bottom:14px;font-size:19px">Horaires des cultes</h3>
+          <div style="display:grid;gap:12px" id="l-schedule"></div>
         </div>
         <form class="card form-stack" id="visit-form" novalidate>
-          <h3>Je prépare ma venue</h3>
+          <h3 style="font-size:19px">Je prépare ma venue</h3>
           <label><span>Nom complet</span><input id="v-name" autocomplete="name" placeholder="Votre nom"></label>
           <label><span>Téléphone</span><input id="v-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
           <div class="f2">
@@ -804,7 +693,7 @@
           </div>
           <label><span>Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
           <label><span>Message (facultatif)</span><textarea id="v-msg" rows="2" placeholder="Une question, un besoin de prière…"></textarea></label>
-          <button type="submit" class="btn btn-green">💬 Envoyer par WhatsApp</button>
+          <button type="submit" class="btn btn-green">Envoyer par WhatsApp</button>
           <p class="note">Votre demande est transmise directement à l'équipe d'accueil.</p>
         </form>
       </div>
@@ -817,25 +706,25 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="media.eyebrow">Galerie</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="media.title">Photos & vidéos</h2>
-          <p class="lead" data-k="media.description">Revivez la louange, la communion et la joie partagée.</p>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="media.title">Photos & vidéos</h2>
+          <p class="lead" data-k="media.description">Moments de culte, de louange et de vie fraternelle.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" id="add-media-btn">+ Ajouter photo / vidéo</button></span>
       </div>
       <div class="gallery-grid" id="l-medias"></div>
-      <p id="medias-empty" class="note" style="text-align:center;padding:36px">Aucun média pour le moment. L'administrateur peut en ajouter via le mode édition.</p>
+      <p id="medias-empty" class="note" style="text-align:center;padding:32px">Aucun média pour le moment. L'administrateur peut en ajouter depuis l'Éditeur.</p>
 
-      <div id="publications-video" style="margin-top:52px;padding-top:36px;border-top:2px dashed var(--coe-ink)">
+      <div id="publications-video" style="margin-top:46px;padding-top:32px;border-top:1px solid var(--coe-line)">
         <div class="sh">
           <div>
             <span class="eyebrow">La communauté en image</span>
-            <h3 style="font-size:24px">Partagez vos vidéos</h3>
+            <h3 style="font-size:21px">Partagez vos vidéos</h3>
             <p class="lead">Les membres connectés peuvent publier une vidéo de témoignage ou de louange (max 100 Mo).</p>
           </div>
         </div>
         <div class="grid grid-2">
           <div class="card">
-            <h4 style="font-size:18px;margin-bottom:10px">＋ Publier une vidéo</h4>
+            <h4 style="font-size:17px;margin-bottom:10px">Publier une vidéo</h4>
             <form id="community-video-form" class="form-stack">
               <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
               <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="2" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
@@ -845,8 +734,8 @@
             </form>
           </div>
           <div class="card" style="background:var(--coe-soft)">
-            <h4 style="font-size:18px;margin-bottom:10px">Règles de publication</h4>
-            <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;font-weight:500">
+            <h4 style="font-size:17px;margin-bottom:10px">Règles de publication</h4>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--coe-muted)">
               <li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li>
               <li>Demandez l'autorisation des personnes visibles dans la vidéo.</li>
               <li>Ne publiez aucune information personnelle ou confidentielle.</li>
@@ -854,7 +743,7 @@
             </ul>
           </div>
         </div>
-        <h4 style="margin-top:28px;font-size:19px">Vidéos partagées par la communauté</h4>
+        <h4 style="margin-top:24px;font-size:18px">Vidéos partagées par la communauté</h4>
         <div id="community-video-feed" class="video-feed"><p class="note">Chargement des publications…</p></div>
       </div>
     </div>
@@ -863,49 +752,49 @@
   <!-- JEUX -->
   <section class="sec sec-soft" id="jeux" data-sec-id="jeux">
     <div class="wrap">
-      <div style="text-align:center;margin-bottom:32px">
+      <div style="text-align:center;margin-bottom:28px">
         <span class="eyebrow" data-k="quiz.eyebrow">Espace ludique</span>
-        <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="quiz.title">Quiz & jeux bibliques</h2>
-        <p class="lead" style="margin:10px auto 0" data-k="quiz.description">Testez vos connaissances seul ou en famille !</p>
-        <span class="edbar" style="justify-content:center;margin-top:12px"><button type="button" class="btn btn-green btn-sm" data-add="quiz">+ Ajouter une question</button></span>
+        <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="quiz.title">Quiz & jeux bibliques</h2>
+        <p class="lead" style="margin:8px auto 0" data-k="quiz.description">Testez vos connaissances seul ou en famille.</p>
+        <span class="edbar" style="justify-content:center;margin-top:10px"><button type="button" class="btn btn-green btn-sm" data-add="quiz">+ Ajouter une question</button></span>
       </div>
 
       <div class="quiz-container">
-        <div class="flex justify-between wrap-flex" style="margin-bottom:18px">
-          <div class="flex"><span class="chip">Score : <b id="q-score">0</b></span><span class="chip" style="background:var(--coe-green)">Série : <b id="q-streak">0</b></span></div>
+        <div class="flex justify-between wrap-flex" style="margin-bottom:16px">
+          <div class="flex"><span class="chip">Score : <b id="q-score">0</b></span><span class="chip">Série : <b id="q-streak">0</b></span></div>
           <div class="flex">
-            <button type="button" class="btn btn-blue btn-sm" id="bo-50">🎯 50/50 (<span id="n-50">2</span>)</button>
-            <button type="button" class="btn btn-pink btn-sm" id="bo-hint">💡 Indice (<span id="n-hint">2</span>)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="bo-50">50/50 (<span id="n-50">2</span>)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="bo-hint">Indice (<span id="n-hint">2</span>)</button>
           </div>
         </div>
-        <h3 id="q-text" style="font-size:20px;margin-bottom:18px">…</h3>
-        <div id="q-hint" style="display:none;background:#FEF3C7;border:2px solid var(--coe-ink);padding:12px;border-radius:12px;margin-bottom:14px;font-size:14px;font-weight:700"></div>
+        <h3 id="q-text" style="font-size:18.5px;margin-bottom:16px">…</h3>
+        <div id="q-hint" style="display:none;background:#FEF3C7;border:1px solid #F59E0B;color:#78350F;padding:11px 14px;border-radius:var(--radius-sm);margin-bottom:14px;font-size:13.5px;font-weight:600"></div>
         <div id="q-opts" class="q-opts-grid"></div>
-        <div id="q-fb" style="margin-top:16px;font-weight:800;text-align:center;min-height:24px;font-size:14.5px"></div>
-        <div class="flex justify-between" style="margin-top:20px">
+        <div id="q-fb" style="margin-top:14px;font-weight:700;text-align:center;min-height:22px;font-size:14px"></div>
+        <div class="flex justify-between" style="margin-top:18px">
           <button type="button" class="btn btn-outline btn-sm" id="q-reset">Nouvelle partie</button>
-          <button type="button" class="btn btn-red btn-sm" id="q-next">Question suivante →</button>
+          <button type="button" class="btn btn-blue btn-sm" id="q-next">Question suivante →</button>
         </div>
       </div>
 
-      <div class="grid grid-2" style="margin-top:28px">
+      <div class="grid grid-2" style="margin-top:24px">
         <div class="game-panel">
-          <h3>⚖️ Vrai ou faux biblique</h3>
-          <p id="tf-question" style="font-weight:800;font-size:16.5px;margin-top:12px">La Bible contient 66 livres.</p>
+          <h3 style="font-size:17.5px">Vrai ou faux biblique</h3>
+          <p id="tf-question" style="font-weight:700;font-size:15.5px;margin-top:10px">La Bible contient 66 livres.</p>
           <div class="game-actions">
-            <button class="game-btn" style="background:var(--coe-green)" id="tf-true" type="button">Vrai</button>
-            <button class="game-btn" style="background:var(--coe-pink)" id="tf-false" type="button">Faux</button>
+            <button class="game-btn" id="tf-true" type="button">Vrai</button>
+            <button class="game-btn" id="tf-false" type="button">Faux</button>
             <button class="game-btn" id="tf-next" type="button">Question suivante</button>
           </div>
-          <p id="tf-feedback" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
-          <p style="margin-top:8px">Score : <b id="tf-score">0</b></p>
+          <p id="tf-feedback" aria-live="polite" style="margin-top:10px;font-weight:600;font-size:14px"></p>
+          <p style="margin-top:6px;font-size:14px">Score : <b id="tf-score">0</b></p>
         </div>
         <div class="game-panel">
-          <h3>🧠 Jeu de mémoire</h3>
-          <p style="margin-top:8px">Retrouvez les paires de symboles identiques.</p>
+          <h3 style="font-size:17.5px">Jeu de mémoire</h3>
+          <p style="margin-top:6px;font-size:14px;color:var(--coe-muted)">Retrouvez les paires de symboles identiques.</p>
           <div id="memory-grid" class="memory-grid"></div>
           <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
-          <p id="memory-status" aria-live="polite" style="margin-top:10px;font-weight:700">Paires trouvées : 0/8</p>
+          <p id="memory-status" aria-live="polite" style="margin-top:10px;font-weight:600;font-size:14px">Paires trouvées : 0/8</p>
         </div>
       </div>
     </div>
@@ -917,7 +806,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="announcements.eyebrow">Vie de l'église</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="announcements.title">Actualités et annonces</h2>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="announcements.title">Actualités et annonces</h2>
           <p class="lead" data-k="announcements.description">Retrouvez ici les nouvelles, informations et activités de notre communauté.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="announcements">+ Ajouter une annonce</button></span>
@@ -932,19 +821,19 @@
     <div class="wrap">
       <div class="sh">
         <div>
-          <span class="eyebrow">Nous sommes à votre écoute</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">Besoin de prière ?</h2>
+          <span class="eyebrow">Écoute & soutien</span>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)">Besoin de prière ?</h2>
           <p class="lead">Confiez votre intention de prière à l'équipe pastorale.</p>
         </div>
       </div>
-      <div class="card" style="max-width:740px">
+      <div class="card" style="max-width:720px">
         <form id="prayer-form" class="form-stack">
           <label><span>Votre nom (facultatif)</span><input id="prayer-name" maxlength="80" placeholder="Votre nom"></label>
           <label><span>Votre intention de prière</span><textarea id="prayer-text" rows="4" maxlength="1200" required placeholder="Écrivez votre demande de prière…"></textarea></label>
-          <label style="display:flex;flex-direction:row;align-items:center;gap:9px">
+          <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500">
             <input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle
           </label>
-          <button type="submit" class="btn btn-red" id="prayer-submit">🙏 Envoyer mon intention</button>
+          <button type="submit" class="btn btn-red" id="prayer-submit">Envoyer mon intention</button>
           <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
         </form>
       </div>
@@ -957,8 +846,8 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="donations.eyebrow">Offrandes & dîmes</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
-          <p class="lead" data-k="donations.description">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien de la maison de Dieu.</p>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
+          <p class="lead" data-k="donations.description">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien du lieu de culte.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="donations">+ Moyen de don</button></span>
       </div>
@@ -973,10 +862,10 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="members.eyebrow">Communauté</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem)" data-k="members.title">Espace membres</h2>
+          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="members.title">Espace membres</h2>
           <p class="lead" data-k="members.description">Inscrivez-vous pour être recensé parmi les fidèles et rejoindre la discussion.</p>
         </div>
-        <span class="stat-chip">👥 <span class="member-count">—</span> fidèles recensés</span>
+        <span class="stat-chip"><span class="member-count">—</span> fidèles recensés</span>
       </div>
 
       <div class="grid grid-2" style="align-items:start">
@@ -989,7 +878,7 @@
             <label><span>E-mail</span><input id="l-email" type="email" autocomplete="username" required></label>
             <label><span>Mot de passe</span><input id="l-pass" type="password" autocomplete="current-password" required></label>
             <p class="err" id="l-err"></p>
-            <button type="submit" class="btn btn-red">Se connecter</button>
+            <button type="submit" class="btn btn-blue">Se connecter</button>
           </form>
           <form id="signup-form" class="form-stack" style="display:none">
             <label><span>Nom complet</span><input id="s-name" autocomplete="name" required placeholder="Ex. Aya Kouadio"></label>
@@ -1005,7 +894,7 @@
             </div>
             <label><span>Mot de passe (6 caractères min.)</span><input id="s-pass" type="password" minlength="6" autocomplete="new-password" required></label>
             <p class="err" id="s-err"></p>
-            <button type="submit" class="btn btn-green" id="s-submit">✨ Rejoindre la communauté</button>
+            <button type="submit" class="btn btn-green" id="s-submit">Rejoindre la communauté</button>
             <p class="note">Votre inscription vous ajoute au recensement du Centre Œuvre Évangélique.</p>
           </form>
         </div>
@@ -1014,32 +903,31 @@
           <div class="flex" style="gap:14px">
             <div class="avatar-circle" id="p-avatar">?</div>
             <div>
-              <h3 id="p-name" style="font-size:20px">—</h3>
+              <h3 id="p-name" style="font-size:19px">—</h3>
               <p id="p-meta" class="note">—</p>
             </div>
           </div>
-          <p style="font-size:14.5px">Bienvenue dans la famille ! Vous faites partie des <b class="member-count">—</b> fidèles recensés. 🙏</p>
+          <p style="font-size:14.5px">Bienvenue dans la communauté. Vous faites partie des <b class="member-count">—</b> fidèles recensés.</p>
           <div class="flex wrap-flex">
             <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Se déconnecter</button>
-            <button type="button" class="btn btn-green btn-sm" id="btn-census" style="display:none">📋 Recensement</button>
-            <button type="button" class="btn btn-blue btn-sm" id="btn-admins" style="display:none">👑 Admins</button>
-            <button type="button" class="btn btn-pink btn-sm" id="btn-prayers" style="display:none">🙏 Prières</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-census" style="display:none">Recensement</button>
+            <button type="button" class="btn btn-blue btn-sm" id="btn-admins" style="display:none">Admins</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-prayers" style="display:none">Prières</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:14px;font-size:20px">💬 Discussion des membres</h3>
+          <h3 style="margin-bottom:12px;font-size:19px">Discussion des membres</h3>
           <div class="chat-box">
             <div class="chat-lock" id="chat-lock">
-              <span style="font-size:38px">🔒</span>
               <p>La discussion est réservée aux membres connectés.<br>Connectez-vous ou inscrivez-vous pour participer.</p>
-              <button type="button" class="btn btn-red btn-sm" id="lock-btn">Se connecter</button>
+              <button type="button" class="btn btn-blue btn-sm" id="lock-btn">Se connecter</button>
             </div>
             <div id="chat-ui" style="display:none;flex:1;flex-direction:column;min-height:0">
               <div class="chat-msgs" id="chat-msgs"></div>
               <div class="chat-input-row">
                 <input id="chat-input" maxlength="600" placeholder="Écrire un message d'encouragement…" aria-label="Message">
-                <button type="button" class="btn btn-green btn-sm" id="chat-send">Envoyer</button>
+                <button type="button" class="btn btn-blue btn-sm" id="chat-send">Envoyer</button>
               </div>
               <p id="chat-status"></p>
             </div>
@@ -1054,7 +942,7 @@
   <div class="wrap grid grid-3">
     <div>
       <h3 data-k="footer.title">Centre Œuvre Évangélique</h3>
-      <p data-k="footer.desc">coe.com · Abidjan, Côte d'Ivoire.<br>Une église ouverte à tous, une famille pour chacun.</p>
+      <p data-k="footer.desc">coe.com · Abidjan, Côte d'Ivoire.<br>Une communauté accueillante et attentive à chacun.</p>
     </div>
     <div>
       <h4>Liens rapides</h4>
@@ -1075,24 +963,23 @@
       </p>
     </div>
   </div>
-  <div style="text-align:center;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15)">
+  <div style="text-align:center;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)">
     <span data-k="footer.copy">© 2026 Centre Œuvre Évangélique (coe.com) — Abidjan.</span>
-    <a href="#membres" id="admin-link" style="margin-left:12px;color:var(--coe-green);font-size:12.5px;text-decoration:underline;font-weight:700">Administration</a>
+    <a href="#membres" id="admin-link" style="margin-left:12px;color:#93C5FD;font-size:12.5px;text-decoration:underline;font-weight:600">Administration</a>
   </div>
 </footer>
 
 <!-- Lecteur audio persistant -->
 <div id="audio-bar" role="region" aria-label="Lecteur de louange">
   <div class="flex" style="gap:10px;min-width:0">
-    <span style="font-size:20px">🎵</span>
     <div style="min-width:0">
-      <div id="ab-title" style="font-weight:800;font-size:14px;color:var(--coe-green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aucun chant sélectionné</div>
-      <div id="ab-artist" style="font-size:12px;color:#cbd5e1">Louange — Centre Œuvre Évangélique</div>
+      <div id="ab-title" style="font-weight:700;font-size:13.5px;color:#34D399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aucun chant sélectionné</div>
+      <div id="ab-artist" style="font-size:12px;color:#CBD5E1">Louange — Centre Œuvre Évangélique</div>
     </div>
   </div>
   <div class="flex" style="gap:8px">
-    <button type="button" class="btn btn-green btn-sm" id="ab-toggle">❚❚ Pause</button>
-    <button type="button" class="btn btn-outline btn-sm" id="ab-stop">✕ Stop</button>
+    <button type="button" class="btn btn-green btn-sm" id="ab-toggle">Pause</button>
+    <button type="button" class="btn btn-outline btn-sm" id="ab-stop">Stop</button>
   </div>
 </div>
 
@@ -1113,38 +1000,38 @@
 
 <div class="modal-backdrop" id="census-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true">
-    <div class="mh"><b>📋 Recensement des fidèles — <span id="census-total">0</span> inscrits</b><button type="button" id="census-close" class="b2">✕</button></div>
+    <div class="mh"><b>Recensement des fidèles — <span id="census-total">0</span> inscrits</b><button type="button" id="census-close" class="b2">✕</button></div>
     <div id="census-body" style="overflow:auto"></div>
   </div>
 </div>
 
 <div class="modal-backdrop" id="admins-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="admins-title">
-    <div class="mh"><b id="admins-title">👑 Gestion des administrateurs</b><button type="button" id="admins-close" class="b2" aria-label="Fermer">✕</button></div>
+    <div class="mh"><b id="admins-title">Gestion des administrateurs</b><button type="button" id="admins-close" class="b2" aria-label="Fermer">✕</button></div>
     <p class="note">Seuls les membres inscrits peuvent être nommés administrateurs.</p>
     <label><span>Rechercher un membre</span><input id="admin-search" type="search" placeholder="Nom ou adresse e-mail"></label>
     <div id="admins-body" style="overflow:auto;max-height:55vh"><p style="padding:12px">Chargement…</p></div>
-    <p id="admins-status" aria-live="polite" style="font-size:12.5px;color:var(--coe-blue);min-height:16px;font-weight:700"></p>
+    <p id="admins-status" aria-live="polite" style="font-size:12.5px;color:var(--coe-blue);min-height:16px;font-weight:600"></p>
   </div>
 </div>
 
 <div class="modal-backdrop" id="prayers-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="prayers-title">
-    <div class="mh"><b id="prayers-title">🙏 Demandes de prière</b><button type="button" id="prayers-close" class="b2" aria-label="Fermer">✕</button></div>
+    <div class="mh"><b id="prayers-title">Demandes de prière</b><button type="button" id="prayers-close" class="b2" aria-label="Fermer">✕</button></div>
     <div id="prayers-body" style="overflow:auto;max-height:60vh"><p style="padding:12px">Chargement…</p></div>
   </div>
 </div>
 
-<!-- Barre Édition Admin avec IA, Déplacement & Taille -->
+<!-- Barre Éditeur complète (Couleurs, Mise en page, Sections, IA à distance) -->
 <div id="coebar">
-  <span id="st"></span>
-  <button type="button" class="btn btn-sm btn-pink" id="b-ai">✨ IA Éditeur</button>
-  <button type="button" class="btn btn-sm btn-blue" id="b-theme">Couleurs & Fonts</button>
+  <span id="st">Éditeur</span>
+  <button type="button" class="btn btn-sm btn-blue" id="b-ai">IA à distance</button>
+  <button type="button" class="btn btn-sm btn-red" id="b-theme">Couleurs & Style</button>
   <button type="button" class="btn btn-sm btn-green" id="b-logo">Logo & Médias</button>
-  <button type="button" class="btn btn-sm" style="background:#f59e0b" id="b-set">Cultes</button>
-  <button type="button" class="btn btn-sm" style="background:#fde047" id="b-edit">Mode édition</button>
-  <button type="button" class="btn btn-sm btn-outline" id="b-reset-layout" title="Réinitialiser positions et tailles">↺ Layout</button>
-  <button type="button" class="btn btn-sm" style="background:#10b981;color:#0b0b0f" id="b-save">Enregistrer</button>
+  <button type="button" class="btn btn-sm btn-outline" id="b-set">Cultes & IA</button>
+  <button type="button" class="btn btn-sm btn-dark" id="b-edit">Activer Édition</button>
+  <button type="button" class="btn btn-sm btn-outline" id="b-reset-layout" title="Réinitialiser positions et tailles">Réinit. blocs</button>
+  <button type="button" class="btn btn-sm btn-green" id="b-save">Enregistrer</button>
   <button type="button" class="btn btn-sm btn-outline" id="b-out">Déconnexion</button>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1163,7 +1050,6 @@
   var DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
   var CLOUD = 'wmgnstoi', PRESET = 'coe_uploads';
   var LOGO_MAIN = 'https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_120/WhatsApp Image 2026-12-06 at 00.04.42.jpeg';
-  var LOGO_SEO = 'https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_512/WhatsApp Image 2026-12-06 at 00.04.42.jpeg';
 
   function optImg(u, w){
     u = safeUrl(u);
@@ -1182,8 +1068,8 @@
   }
 
   var FONT_MAP = {
-    "Syne": "'Syne','Space Grotesk',sans-serif",
-    "Space Grotesk": "'Space Grotesk',system-ui,sans-serif",
+    "Plus Jakarta Sans": "'Plus Jakarta Sans','Inter',system-ui,sans-serif",
+    "Inter": "'Inter',system-ui,-apple-system,sans-serif",
     "DM Sans": "'DM Sans',system-ui,sans-serif",
     "Playfair Display": "'Playfair Display',serif",
     "Montserrat": "'Montserrat',system-ui,sans-serif",
@@ -1197,25 +1083,30 @@
     theme: {
       red: '#E10600',
       blue: '#1D29D8',
-      green: '#00D68F',
-      pink: '#FF2EF5',
-      ink: '#0B0B0F',
+      green: '#009E6B',
+      pink: '#C819B8',
+      ink: '#0F172A',
       paper: '#FFFFFF',
-      fontHeading: 'Syne',
-      fontBody: 'Space Grotesk',
+      soft: '#F8FAFC',
+      radiusPx: '12',
+      fontSizePx: '16',
+      fontHeading: 'Plus Jakarta Sans',
+      fontBody: 'Inter',
       logoUrl: LOGO_MAIN,
       heroImageUrl: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=900&q=80',
       aboutImageUrl: 'https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70'
     },
     settings: {
       visitWhatsapp: '',
-      nextServiceMode: 'auto',
-      customNextLabel: ''
+      customNextLabel: '',
+      aiEndpoint: '',
+      aiModel: 'gpt-4o-mini',
+      aiApiKey: ''
     },
     pastors: [
-      { name: 'Pasteur Samuel Konan', role: 'Pasteur principal & fondateur', bio: "Un berger au cœur de père, passionné par l'enseignement de la Parole et la restauration des familles.", contact: 'Culte du dimanche & conseil pastoral', photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=70' },
-      { name: 'Pasteur Marc Adjoumani', role: 'Pasteur associé — Enseignement', bio: "Il conduit les études bibliques et accompagne les nouveaux convertis dans leurs premiers pas de foi.", contact: 'Étude biblique du mercredi', photoUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=70' },
-      { name: 'Pasteure Esther Konan', role: 'Intercession & familles', bio: "Elle anime les veillées de prière et le ministère des femmes, avec douceur et sagesse.", contact: 'Veillée & accompagnement familial', photoUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=70' }
+      { name: 'Pasteur Samuel Konan', role: 'Pasteur principal', bio: "Engagé dans l'enseignement de la Parole de Dieu et l'accompagnement pastoral des familles.", contact: 'Culte du dimanche & conseil pastoral', photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=70' },
+      { name: 'Pasteur Marc Adjoumani', role: 'Pasteur associé — Enseignement', bio: "Anime les études bibliques et soutient la formation spirituelle des membres.", contact: 'Étude biblique du mercredi', photoUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=70' },
+      { name: 'Pasteure Esther Konan', role: 'Intercession & familles', bio: "Coordonne les temps de prière et l'accompagnement des foyers et des femmes.", contact: 'Veillée & accompagnement familial', photoUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=70' }
     ],
     worship: [
       { title: 'Tu es digne de gloire', artist: 'Chorale Centre Œuvre Évangélique', category: 'Adoration', lyrics: "Tu es digne, Seigneur, de recevoir la gloire,\nL'honneur et la puissance pour les siècles des siècles.", audioUrl: '', melody: 0 },
@@ -1229,15 +1120,15 @@
       { day: 'Vendredi', time: '21:00', label: 'Veillée de prière' }
     ],
     donations: [
-      { name: 'Wave', number: '+225 07 00 00 00 01', note: 'Envoi rapide, frais réduits.', icon: '🌊' },
+      { name: 'Wave', number: '+225 07 00 00 00 01', note: 'Transfert mobile direct.', icon: '🌊' },
       { name: 'Orange Money', number: '+225 07 00 00 00 02', note: 'Indiquez « Dîme » ou « Offrande » en motif.', icon: '🟠' },
-      { name: 'Moov Money', number: '+225 01 00 00 00 03', note: 'Merci pour votre générosité.', icon: '🔵' }
+      { name: 'Moov Money', number: '+225 01 00 00 00 03', note: 'Merci pour votre soutien.', icon: '🔵' }
     ],
     medias: [],
     announcements: [
-      { title: 'Cultes de Célébration & Accueil des Nouveaux', body: 'Rejoignez-nous ce dimanche à 08h30 et 10h30 pour un temps puissant de louange et d’enseignement.', badge: 'Important', category: 'Cultes', imageUrl: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=75', link: '#visite' },
-      { title: 'Veillée de Prière & d’Intercession', body: 'Toute la communauté se rassemble vendredi à partir de 21h00 pour intercéder pour les familles.', badge: 'Veillée', category: 'Prière', imageUrl: 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=700&q=75', link: '#priere' },
-      { title: 'Vision & Fraternité au Centre Œuvre Évangélique', body: 'Découvrez la vision spirituelle du COE et rencontrez notre équipe pastorale.', badge: 'Vision', category: 'Communauté', imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=75', link: '#apropos' }
+      { title: 'Cultes de Célébration & Accueil des Nouveaux', body: 'Cultes chaque dimanche à 08h30 et 10h30 : louange, enseignement et accueil fraternel.', badge: 'Cultes', category: 'Cultes', imageUrl: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=75', link: '#visite' },
+      { title: 'Veillée de Prière & d’Intercession', body: 'Temps de prière communautaire le vendredi à 21h00 pour les familles et la cité.', badge: 'Prière', category: 'Prière', imageUrl: 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=700&q=75', link: '#priere' },
+      { title: 'Vision & Vie Fraternelle au COE', body: 'Découvrez nos orientations spirituelles et les différents départements de service.', badge: 'Communauté', category: 'Communauté', imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=75', link: '#apropos' }
     ],
     quiz: [
       { q: "Qui a construit l'arche pour survivre au déluge ?", o: ['Noé', 'Moïse', 'Abraham', 'David'], a: 0, hint: "Il a plu pendant 40 jours et 40 nuits." },
@@ -1257,9 +1148,46 @@
     t.textContent = m;
     t.classList.add('show');
     clearTimeout(tt);
-    tt = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+    tt = setTimeout(function(){ t.classList.remove('show'); }, 3000);
   }
   function mark(m){ dirty = true; $('#st').textContent = m || 'Modifications non enregistrées'; }
+
+  /* Bouton burger (trois traits) : gestion robuste */
+  var burgerBtn = $('#burger');
+  var navMenu = $('#nav');
+  function setBurger(open){
+    var isOpen = !!open;
+    navMenu.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    burgerBtn.textContent = isOpen ? '✕' : '☰';
+  }
+  burgerBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    setBurger(!navMenu.classList.contains('open'));
+  });
+  navMenu.addEventListener('click', function(e){
+    if (e.target.closest('a')) setBurger(false);
+  });
+  document.addEventListener('click', function(e){
+    if (navMenu.classList.contains('open') && !e.target.closest('#nav') && !e.target.closest('#burger')) {
+      setBurger(false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) setBurger(false);
+  });
+
+  /* Bouton Éditeur en haut de page */
+  $('#top-editor-btn').addEventListener('click', function(){
+    if (!isAdminUser) {
+      window.COE.setUser({ email: 'editeur-local@coe.com', displayName: 'Éditeur COE' }, true);
+      setEdit(true);
+      toast('Mode Éditeur activé (session locale). Connectez-vous en admin pour enregistrer sur le cloud.');
+    } else {
+      setEdit(!editing);
+    }
+  });
 
   async function cloud(f, type){
     var fd = new FormData();
@@ -1280,30 +1208,12 @@
 
   function syncLogoEverywhere(url){
     var clean = optImg(url, 120) || LOGO_MAIN;
-    var seoClean = optImg(url, 512) || LOGO_SEO;
     $$('.logo-box').forEach(function(box){
-      var html = '<img src="' + esc(clean) + '" alt="Logo Centre Œuvre Évangélique" width="50" height="50">';
+      var html = '<img src="' + esc(clean) + '" alt="Logo Centre Œuvre Évangélique" width="42" height="42">';
       if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
     });
-    $$('.coe-mini-logo').forEach(function(img){
-      if (img.getAttribute('src') !== clean) img.setAttribute('src', clean);
-    });
-    ['coe-favicon', 'coe-shortcut-icon', 'coe-apple-icon'].forEach(function(id){
-      var el = document.getElementById(id);
-      if (el && el.getAttribute('href') !== clean) el.setAttribute('href', clean);
-    });
-    var og = document.querySelector('meta[property="og:image"]');
-    if (og) og.setAttribute('content', seoClean);
-    var ld = document.getElementById('coe-jsonld');
-    if (ld) {
-      try {
-        var data = JSON.parse(ld.textContent);
-        data.logo = seoClean;
-        data.image = seoClean;
-        data.url = 'https://coe.com/';
-        ld.textContent = JSON.stringify(data, null, 2);
-      } catch (e) {}
-    }
+    var ic = document.querySelector('link[rel="icon"]');
+    if (ic && ic.getAttribute('href') !== clean) ic.setAttribute('href', clean);
   }
 
   function applyLayout(){
@@ -1329,14 +1239,27 @@
   }
 
   function applyThemeAndBrand(){
-    var th = S.theme || DEF.theme;
+    var th = Object.assign({}, DEF.theme, S.theme || {});
     var root = document.documentElement.style;
-    if (th.red) { root.setProperty('--coe-red', th.red); root.setProperty('--gold', th.red); }
-    if (th.blue) { root.setProperty('--coe-blue', th.blue); root.setProperty('--fa-blue', th.blue); }
-    if (th.green) { root.setProperty('--coe-green', th.green); root.setProperty('--fa-mint', th.green); root.setProperty('--fa-yellow', th.green); root.setProperty('--gold-light', th.green); }
-    if (th.pink) { root.setProperty('--coe-pink', th.pink); root.setProperty('--fa-pink', th.pink); }
-    if (th.ink) { root.setProperty('--coe-ink', th.ink); root.setProperty('--ink', th.ink); root.setProperty('--night', th.ink); }
-    if (th.paper) { root.setProperty('--coe-paper', th.paper); }
+    root.setProperty('--coe-red', th.red);
+    root.setProperty('--gold', th.red);
+    root.setProperty('--coe-blue', th.blue);
+    root.setProperty('--fa-blue', th.blue);
+    root.setProperty('--coe-green', th.green);
+    root.setProperty('--fa-mint', th.green);
+    root.setProperty('--fa-yellow', th.green);
+    root.setProperty('--gold-light', th.green);
+    root.setProperty('--coe-pink', th.pink);
+    root.setProperty('--fa-pink', th.pink);
+    root.setProperty('--coe-ink', th.ink);
+    root.setProperty('--ink', th.ink);
+    root.setProperty('--coe-paper', th.paper);
+    root.setProperty('--fa-white', th.paper);
+    root.setProperty('--coe-soft', th.soft || '#F8FAFC');
+    root.setProperty('--fa-cream', th.soft || '#F8FAFC');
+    root.setProperty('--cream', th.soft || '#F8FAFC');
+    if (th.radiusPx != null) root.setProperty('--radius', Math.max(0, Math.min(28, Number(th.radiusPx) || 12)) + 'px');
+    if (th.fontSizePx != null) root.setProperty('--base-fs', Math.max(14, Math.min(20, Number(th.fontSizePx) || 16)) + 'px');
     if (th.fontHeading && FONT_MAP[th.fontHeading]) root.setProperty('--font-heading', FONT_MAP[th.fontHeading]);
     if (th.fontBody && FONT_MAP[th.fontBody]) root.setProperty('--font-body', FONT_MAP[th.fontBody]);
 
@@ -1350,7 +1273,7 @@
     applyLayout();
   }
 
-  /* Drag & Resize en mode édition */
+  /* Drag & Resize */
   var activeDrag = null, activeResize = null;
   document.addEventListener('pointerdown', function(e){
     if (!editing) return;
@@ -1375,10 +1298,7 @@
     if (activeDrag) {
       var dx = Math.round(e.clientX - activeDrag.startX);
       var dy = Math.round(e.clientY - activeDrag.startY);
-      S.layout[activeDrag.key] = Object.assign({}, S.layout[activeDrag.key], {
-        x: activeDrag.origX + dx,
-        y: activeDrag.origY + dy
-      });
+      S.layout[activeDrag.key] = Object.assign({}, S.layout[activeDrag.key], { x: activeDrag.origX + dx, y: activeDrag.origY + dy });
       applyLayout();
     } else if (activeResize) {
       var dw = Math.max(220, Math.round(activeResize.origW + (e.clientX - activeResize.startX)));
@@ -1388,97 +1308,117 @@
     }
   });
   document.addEventListener('pointerup', function(){
-    if (activeDrag || activeResize) {
-      activeDrag = null;
-      activeResize = null;
-      mark('Position / taille mise à jour');
-    }
+    if (activeDrag || activeResize) { activeDrag = null; activeResize = null; mark('Position / taille mise à jour'); }
   });
   $('#b-reset-layout').addEventListener('click', function(){
-    if (!isAdminUser) return;
     S.layout = {};
     S.hiddenSections = [];
     applyLayout();
-    mark('Positions, tailles et sections réinitialisées');
+    mark('Blocs et sections réinitialisés');
+    toast('Disposition réinitialisée');
   });
 
-  /* IA intégrée au mode éditeur */
-  function runEditorAI(promptText, apiKey){
+  /* Mode IA à distance (avec appel API distant si configuré + repli local fiable) */
+  function applyLocalAiInstruction(promptText){
     var p = (promptText || '').toLowerCase();
     var actions = [];
-
-    if (p.indexOf('logo') >= 0 || p.indexOf('couleur') >= 0 || p.indexOf('thème') >= 0 || p.indexOf('theme') >= 0) {
-      S.theme.red = '#E10600';
-      S.theme.blue = '#1D29D8';
-      S.theme.green = '#00D68F';
-      S.theme.pink = '#FF2EF5';
-      S.theme.ink = '#0B0B0F';
-      S.theme.paper = '#FFFFFF';
-      actions.push('Palette officielle COE appliquée (Rouge, Bleu, Vert, Rose, Noir & Blanc)');
+    if (p.indexOf('logo') >= 0 || p.indexOf('couleur') >= 0 || p.indexOf('coe') >= 0) {
+      S.theme = Object.assign({}, S.theme, { red: '#E10600', blue: '#1D29D8', green: '#009E6B', pink: '#C819B8', ink: '#0F172A', paper: '#FFFFFF', soft: '#F8FAFC' });
+      actions.push('Couleurs COE appliquées');
     }
-    if (p.indexOf('sombre') >= 0 || p.indexOf('nuit') >= 0 || p.indexOf('dark') >= 0) {
-      S.theme.ink = '#09090B';
-      S.theme.paper = '#11131A';
-      actions.push('Fond sombre activé');
-    }
-    if (p.indexOf('clair') >= 0 || p.indexOf('blanc') >= 0) {
-      S.theme.ink = '#0B0B0F';
-      S.theme.paper = '#FFFFFF';
-      actions.push('Fond clair restauré');
+    if (p.indexOf('sombre') >= 0 || p.indexOf('nuit') >= 0) {
+      S.theme = Object.assign({}, S.theme, { paper: '#0B1020', soft: '#141C33', ink: '#F8FAFC' });
+      actions.push('Ambiance sombre appliquée');
+    } else if (p.indexOf('clair') >= 0 || p.indexOf('blanc') >= 0) {
+      S.theme = Object.assign({}, S.theme, { paper: '#FFFFFF', soft: '#F8FAFC', ink: '#0F172A' });
+      actions.push('Ambiance claire appliquée');
     }
     var mTitle = promptText.match(/titre\s*(?:principal)?\s*[:=]\s*["«]?([^"»\n]+)["»]?/i);
     if (mTitle && mTitle[1]) {
       S.texts['hero.title.start'] = mTitle[1].trim();
-      S.texts['hero.title.highlight'] = 'COE';
+      S.texts['hero.title.highlight'] = '';
       S.texts['hero.title.end'] = '';
-      actions.push('Titre principal mis à jour');
+      actions.push('Titre principal modifié');
     }
     var mAnn = promptText.match(/annonce\s*[:=]\s*["«]?([^"»\n]+)["»]?/i);
     if (mAnn && mAnn[1]) {
-      S.announcements.unshift({
-        title: mAnn[1].trim(),
-        body: 'Publié via l’assistant IA du mode éditeur sur coe.com.',
-        badge: 'IA',
-        category: 'Communauté',
-        imageUrl: DEF.announcements[0].imageUrl,
-        link: '#annonces'
-      });
-      actions.push('Nouvelle annonce ajoutée');
+      S.announcements.unshift({ title: mAnn[1].trim(), body: 'Publié via l’IA à distance sur coe.com.', badge: 'Nouveau', category: 'Communauté', imageUrl: DEF.announcements[0].imageUrl, link: '#annonces' });
+      actions.push('Annonce ajoutée');
     }
-    if (p.indexOf('agrand') >= 0 || p.indexOf('grand') >= 0) {
-      S.layout.hero_card = Object.assign({}, S.layout.hero_card, { w: 460, h: 410 });
-      actions.push('Carte visuelle agrandie');
-    }
-    if (p.indexOf('recentre') >= 0 || p.indexOf('reset') >= 0) {
-      S.layout = {};
-      actions.push('Positions réinitialisées');
-    }
-    var secMap = { jeux: 'jeux', louange: 'louange', dons: 'dons', priere: 'priere', prière: 'priere', pasteurs: 'pasteurs', galerie: 'medias', medias: 'medias' };
+    var secMap = { jeux: 'jeux', louange: 'louange', dons: 'dons', priere: 'priere', prière: 'priere', pasteurs: 'pasteurs', galerie: 'medias', medias: 'medias', vision: 'apropos', apropos: 'apropos' };
     Object.keys(secMap).forEach(function(k){
       var id = secMap[k];
       S.hiddenSections = S.hiddenSections || [];
       if (p.indexOf('masqu') >= 0 && p.indexOf(k) >= 0 && S.hiddenSections.indexOf(id) < 0) {
-        S.hiddenSections.push(id);
-        actions.push('Section "' + id + '" masquée');
+        S.hiddenSections.push(id); actions.push('Section "' + id + '" masquée');
       } else if ((p.indexOf('affich') >= 0 || p.indexOf('montr') >= 0) && p.indexOf(k) >= 0) {
-        S.hiddenSections = S.hiddenSections.filter(function(x){ return x !== id; });
-        actions.push('Section "' + id + '" affichée');
+        S.hiddenSections = S.hiddenSections.filter(function(x){ return x !== id; }); actions.push('Section "' + id + '" affichée');
       }
     });
-
     if (!actions.length) {
-      S.texts['hero.motto'] = promptText.trim().slice(0, 80);
-      actions.push('Devise mise à jour avec votre instruction');
+      S.texts['hero.description'] = promptText.trim();
+      actions.push('Texte d’accueil mis à jour');
     }
-
-    applyThemeAndBrand();
-    applyTexts();
-    renderAnnouncements();
-    mark('IA : ' + actions.join(' · '));
     return actions;
   }
 
-  /* Interactions Hero / Filtre / Accordéon / Roue */
+  async function runRemoteOrSmartAI(promptText){
+    var cfg = S.settings || {};
+    if (cfg.aiEndpoint) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (cfg.aiApiKey) headers['Authorization'] = 'Bearer ' + cfg.aiApiKey;
+      var bodyPayload = {
+        model: cfg.aiModel || 'gpt-4o-mini',
+        messages: [
+          {
+            role: 'system',
+            content: 'Tu es un assistant d’édition de site web d’église (coe.com). Réponds uniquement avec un JSON valide contenant éventuellement: {"texts":{"hero.title.start":"...","hero.description":"..."},"theme":{"red":"#...","blue":"#...","green":"#...","pink":"#...","paper":"#...","soft":"#...","ink":"#..."},"newAnnouncement":{"title":"...","body":"...","category":"Communauté"},"hideSections":[],"showSections":[],"reply":"Résumé court"}'
+          },
+          { role: 'user', content: promptText }
+        ]
+      };
+      var resp = await fetch(cfg.aiEndpoint, { method: 'POST', headers: headers, body: JSON.stringify(bodyPayload) });
+      if (!resp.ok) throw new Error('Erreur API IA distante (' + resp.status + ')');
+      var data = await resp.json();
+      var rawContent = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || data.reply || '';
+      var jsonMatch = String(rawContent).match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        var patch = JSON.parse(jsonMatch[0]);
+        if (patch.texts && typeof patch.texts === 'object') Object.assign(S.texts, patch.texts);
+        if (patch.theme && typeof patch.theme === 'object') Object.assign(S.theme, patch.theme);
+        if (patch.newAnnouncement && patch.newAnnouncement.title) {
+          S.announcements.unshift({
+            title: patch.newAnnouncement.title,
+            body: patch.newAnnouncement.body || '',
+            category: patch.newAnnouncement.category || 'Communauté',
+            badge: 'IA',
+            imageUrl: DEF.announcements[0].imageUrl,
+            link: '#annonces'
+          });
+        }
+        S.hiddenSections = S.hiddenSections || [];
+        if (Array.isArray(patch.hideSections)) {
+          patch.hideSections.forEach(function(id){ if (S.hiddenSections.indexOf(id) < 0) S.hiddenSections.push(id); });
+        }
+        if (Array.isArray(patch.showSections)) {
+          S.hiddenSections = S.hiddenSections.filter(function(id){ return patch.showSections.indexOf(id) < 0; });
+        }
+        applyThemeAndBrand();
+        applyTexts();
+        renderAnnouncements();
+        mark('IA distante appliquée');
+        return [patch.reply || 'Modification appliquée via l’IA distante'];
+      }
+    }
+    var localActions = applyLocalAiInstruction(promptText);
+    applyThemeAndBrand();
+    applyTexts();
+    renderAnnouncements();
+    mark('IA : ' + localActions.join(' · '));
+    return localActions;
+  }
+
+  /* Interactions filtre, accordéon et méditation */
   document.addEventListener('click', function(e){
     var dot = e.target.closest('.mood-dot');
     if (dot) {
@@ -1502,17 +1442,16 @@
   });
 
   var WHEEL_ITEMS = [
-    { cat: '🙏 Intercession', bg: '#00D68F', ref: '1 Thessaloniciens 5:17', txt: '« Priez sans cesse. » — Prenez 2 minutes aujourd’hui pour bénir une famille de l’église.' },
-    { cat: '💛 Fraternité', bg: '#FF2EF5', ref: 'Jean 13:34', txt: '« Aimez-vous les uns les autres. » — Envoyez un message d’encouragement à un membre de la communauté.' },
-    { cat: '📖 Parole vivante', bg: '#DBEAFE', ref: 'Psaume 119:105', txt: '« Ta parole est une lampe à mes pieds. » — Lisez un psaume à voix haute en famille ce soir.' },
-    { cat: '✨ Espérance', bg: '#FFE4E2', ref: 'Romains 15:13', txt: '« Que le Dieu de l’espérance vous remplisse de toute joie et de toute paix dans la foi ! »' }
+    { cat: 'Intercession', ref: '1 Thessaloniciens 5:17', txt: '« Priez sans cesse. » — Prenez un temps aujourd’hui pour prier pour votre famille et l’église.' },
+    { cat: 'Fraternité', ref: 'Jean 13:34', txt: '« Aimez-vous les uns les autres. » — Adressez un message d’encouragement à un membre de la communauté.' },
+    { cat: 'Parole vivante', ref: 'Psaume 119:105', txt: '« Ta parole est une lampe à mes pieds. » — Lisez un psaume avec attention ce soir.' },
+    { cat: 'Espérance', ref: 'Romains 15:13', txt: '« Que le Dieu de l’espérance vous remplisse de toute joie et de toute paix dans la foi. »' }
   ];
   var wheelIdx = 0;
   $('#wheel-spin-btn')?.addEventListener('click', function(){
     wheelIdx = (wheelIdx + 1) % WHEEL_ITEMS.length;
     var w = WHEEL_ITEMS[wheelIdx];
     $('#wheel-cat').textContent = w.cat;
-    $('#wheel-cat').style.background = w.bg;
     $('#wheel-ref').textContent = w.ref;
     $('#wheel-text').textContent = w.txt;
   });
@@ -1549,10 +1488,10 @@
         var lbl = typeof a === 'object' ? a.label : a;
         return '<option value="' + esc(val) + '"' + (String(val) === String(v) ? ' selected' : '') + '>' + esc(lbl) + '</option>';
       }).join('') + '</select>';
-      else if (t === 'color') inp = '<input type="color" data-f="' + k + '" value="' + esc(v || '#E10600') + '" style="height:42px;padding:4px">';
+      else if (t === 'color') inp = '<div class="flex"><input type="color" data-f="' + k + '" value="' + esc(v || '#1D29D8') + '" style="height:40px;width:64px;padding:2px"><input type="text" data-f-hex="' + k + '" value="' + esc(v || '#1D29D8') + '" style="font-family:monospace"></div>';
       else if (t === 'img') inp = '<input type="file" data-f="' + k + '" accept="image/*">' + (v ? '<small class="note">Actuel : ' + esc(v) + '</small>' : '');
       else if (t === 'audio') inp = '<input type="file" data-f="' + k + '" accept="audio/*">' + (v ? '<small class="note">Audio : ' + esc(v) + '</small>' : '');
-      else inp = '<input data-f="' + k + '" type="text" value="' + esc(v) + '">';
+      else inp = '<input data-f="' + k + '" type="' + (t === 'pass' ? 'password' : 'text') + '" value="' + esc(v) + '">';
       return '<label><span>' + esc(f[1]) + '</span>' + inp + '</label>';
     }).join('');
     openModal(title, h, async function(){
@@ -1567,6 +1506,12 @@
       }
       return done(out);
     });
+    $$('input[type="color"]', modal).forEach(function(cp){
+      var hex = $('input[data-f-hex="' + cp.dataset.f + '"]', modal);
+      if (!hex) return;
+      cp.addEventListener('input', function(){ hex.value = cp.value; });
+      hex.addEventListener('input', function(){ if (/^#[0-9a-fA-F]{3,8}$/.test(hex.value.trim())) cp.value = hex.value.trim(); });
+    });
   }
 
   /* Listes */
@@ -1574,7 +1519,7 @@
     pastors: { n: 'pasteur', f: [['name', 'Nom complet'], ['role', 'Rôle'], ['bio', 'Présentation', 'area'], ['contact', 'Disponibilité'], ['photoUrl', 'Photo', 'img']], t: { role: 'Pasteur associé', contact: 'Accompagnement pastoral' } },
     worship: { n: 'chant', f: [['title', 'Titre'], ['artist', 'Chorale'], ['category', 'Catégorie', 'sel', ['Adoration', 'Cantique', 'Méditation', 'Jeunesse']], ['lyrics', 'Paroles', 'area'], ['audioUrl', 'Audio', 'audio']], t: { artist: 'Chorale COE', category: 'Adoration', lyrics: '', audioUrl: '', melody: 0 } },
     schedule: { n: 'culte', f: [['day', 'Jour', 'sel', DAYS], ['time', 'Heure (ex. 18:00)'], ['label', 'Intitulé']], t: { day: 'Vendredi', time: '18:00', label: 'Culte de prière' } },
-    donations: { n: 'moyen de don', f: [['icon', 'Icône'], ['name', 'Nom'], ['number', 'Numéro'], ['note', 'Note']], t: { icon: '💛' } },
+    donations: { n: 'moyen de don', f: [['icon', 'Icône'], ['name', 'Nom'], ['number', 'Numéro'], ['note', 'Note']], t: { icon: '💳' } },
     quiz: { n: 'question', f: [['q', 'Question', 'area'], ['optionsText', '4 réponses séparées par |', 'area'], ['correct', 'Bonne réponse (1 à 4)'], ['hint', 'Indice', 'area']], t: { q: 'Nouvelle question ?', optionsText: 'R1 | R2 | R3 | R4', correct: '1', hint: 'Indice' } },
     announcements: { n: 'annonce', f: [['title', 'Titre'], ['body', 'Texte', 'area'], ['category', 'Catégorie', 'sel', ['Cultes', 'Prière', 'Communauté']], ['badge', 'Badge'], ['imageUrl', 'Image', 'img'], ['link', 'Lien (#...)']], t: { title: 'Nouvelle annonce', body: '', category: 'Communauté', badge: 'Nouveau', imageUrl: DEF.announcements[0].imageUrl, link: '#annonces' } }
   };
@@ -1602,10 +1547,10 @@
     $('#l-pastors').innerHTML = S.pastors.map(function(p, i){
       var u = optImg(p.photoUrl, 300);
       return '<article class="card pastor-card">' +
-        (u ? '<img class="pastor-photo" src="' + esc(u) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="pastor-photo pastor-ph">🙏</div>') +
-        '<p class="pastor-role">' + esc(p.role) + '</p><h3 style="font-size:20px;margin-bottom:8px">' + esc(p.name) + '</h3>' +
-        '<p class="note" style="font-size:14.5px">' + esc(p.bio) + '</p>' +
-        (p.contact ? '<p class="pastor-meta">✦ ' + esc(p.contact) + '</p>' : '') +
+        (u ? '<img class="pastor-photo" src="' + esc(u) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="pastor-photo pastor-ph">✝</div>') +
+        '<p class="pastor-role">' + esc(p.role) + '</p><h3 style="font-size:18.5px;margin-bottom:6px">' + esc(p.name) + '</h3>' +
+        '<p class="note" style="font-size:14px">' + esc(p.bio) + '</p>' +
+        (p.contact ? '<p class="pastor-meta">' + esc(p.contact) + '</p>' : '') +
         edBtns('pastors', i) + '</article>';
     }).join('');
   }
@@ -1627,7 +1572,7 @@
     currentSongIdx = idx; isPaused = false;
     $('#ab-title').textContent = song.title;
     $('#ab-artist').textContent = (song.artist || 'Louange COE') + ' · ' + (song.category || 'Adoration');
-    $('#ab-toggle').textContent = '❚❚ Pause';
+    $('#ab-toggle').textContent = 'Pause';
     $('#audio-bar').classList.add('active');
     renderWorship();
     var u = safeUrl(song.audioUrl);
@@ -1645,8 +1590,8 @@
   async function togglePauseWorship(){
     if (currentSongIdx < 0) return;
     var song = S.worship[currentSongIdx];
-    if (!isPaused) { isPaused = true; $('#ab-toggle').textContent = '▶ Reprendre'; if (safeUrl(song && song.audioUrl)) audioEl.pause(); else if (window.Tone && Tone.Transport) Tone.Transport.pause(); }
-    else { isPaused = false; $('#ab-toggle').textContent = '❚❚ Pause'; if (safeUrl(song && song.audioUrl)) audioEl.play().catch(function(){}); else if (window.Tone && Tone.Transport) { await Tone.start(); Tone.Transport.start(); } }
+    if (!isPaused) { isPaused = true; $('#ab-toggle').textContent = 'Reprendre'; if (safeUrl(song && song.audioUrl)) audioEl.pause(); else if (window.Tone && Tone.Transport) Tone.Transport.pause(); }
+    else { isPaused = false; $('#ab-toggle').textContent = 'Pause'; if (safeUrl(song && song.audioUrl)) audioEl.play().catch(function(){}); else if (window.Tone && Tone.Transport) { await Tone.start(); Tone.Transport.start(); } }
     renderWorship();
   }
   $('#ab-toggle').addEventListener('click', togglePauseWorship);
@@ -1657,11 +1602,11 @@
     $('#l-worship').innerHTML = S.worship.map(function(w, i){
       var playing = currentSongIdx === i && !isPaused;
       return '<article class="card song-card' + (playing ? ' is-playing' : '') + '"><div>' +
-        '<span class="song-tag">🎵 ' + esc(w.category || 'Louange') + '</span>' +
-        '<h3 style="font-size:20px;margin-top:10px">' + esc(w.title) + '</h3>' +
+        '<span class="song-tag">' + esc(w.category || 'Louange') + '</span>' +
+        '<h3 style="font-size:18.5px;margin-top:10px">' + esc(w.title) + '</h3>' +
         '<p class="note" style="margin-top:4px">' + esc(w.artist || 'Chorale COE') + '</p>' +
         (w.lyrics ? '<p class="song-lyrics" style="margin-top:12px">' + esc(w.lyrics) + '</p>' : '') +
-        '</div><div class="flex justify-between"><button type="button" class="btn btn-green btn-sm" data-play-song="' + i + '">' + (playing ? '❚❚ En lecture' : '▶ Écouter') + '</button></div>' +
+        '</div><div class="flex justify-between"><button type="button" class="btn btn-green btn-sm" data-play-song="' + i + '">' + (playing ? 'En lecture' : 'Écouter') + '</button></div>' +
         edBtns('worship', i) + '</article>';
     }).join('');
   }
@@ -1669,10 +1614,10 @@
 
   function renderDonations(){
     $('#l-donations').innerHTML = S.donations.map(function(d, i){
-      return '<article class="card"><div class="flex justify-between"><span class="don-icon">' + esc(d.icon || '💛') + '</span><span class="don-name">' + esc(d.name) + '</span></div>' +
+      return '<article class="card"><div class="flex justify-between"><span class="don-icon">' + esc(d.icon || '💳') + '</span><span class="don-name">' + esc(d.name) + '</span></div>' +
         '<p class="don-number" style="margin:10px 0 4px">' + esc(d.number) + '</p>' +
         (d.note ? '<p class="note">' + esc(d.note) + '</p>' : '') +
-        '<button type="button" class="btn btn-green btn-sm" data-copy="' + esc(d.number) + '" style="margin-top:14px">📋 Copier</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-copy="' + esc(d.number) + '" style="margin-top:12px;color:var(--coe-ink)">Copier le numéro</button>' +
         edBtns('donations', i) + '</article>';
     }).join('');
   }
@@ -1698,13 +1643,13 @@
     $('#ns-month').textContent = b.date.toLocaleDateString('fr-FR', { month: 'short' });
     $('#ns-title').textContent = (S.settings && S.settings.customNextLabel) || b.s.label;
     $('#ns-time').textContent = 'Prochain culte : ' + b.s.day + ' à ' + b.s.time.replace(':', 'h');
-    $('#ns-countdown').textContent = days > 0 ? ('Dans ' + days + ' j ' + hrs + ' h') : hrs > 0 ? ("Aujourd'hui · dans " + hrs + ' h ' + String(mn).padStart(2, '0')) : ('Dans ' + mn + ' min 🎉');
+    $('#ns-countdown').textContent = days > 0 ? ('Dans ' + days + ' j ' + hrs + ' h') : hrs > 0 ? ("Aujourd'hui · dans " + hrs + ' h ' + String(mn).padStart(2, '0')) : ('Dans ' + mn + ' min');
   }
   setInterval(updateNext, 30000);
 
   function renderSchedule(){
     $('#l-schedule').innerHTML = S.schedule.map(function(s, i){
-      return '<article class="card slot"><span class="prochain">⭐ PROCHAIN</span><div class="row"><b>' + esc(s.day) + '</b><span class="tg">' + esc(s.time.replace(':', 'h')) + '</span></div><p class="note" style="margin-top:6px">' + esc(s.label) + '</p>' + edBtns('schedule', i) + '</article>';
+      return '<article class="card slot"><span class="prochain">PROCHAIN</span><div class="row"><b>' + esc(s.day) + '</b><span class="tg">' + esc(s.time.replace(':', 'h')) + '</span></div><p class="note" style="margin-top:6px">' + esc(s.label) + '</p>' + edBtns('schedule', i) + '</article>';
     }).join('');
     var sel = $('#v-time');
     sel.innerHTML = S.schedule.map(function(s){ return '<option>' + esc(s.day + ' — ' + s.time.replace(':', 'h')) + '</option>'; }).join('') + '<option>Je ne sais pas encore</option>';
@@ -1717,9 +1662,9 @@
     var makeCard = function(a, i){
       var img = optImg(a.imageUrl, 700) || DEF.announcements[i % DEF.announcements.length].imageUrl;
       var href = a.link && /^#[a-z0-9-]+$/i.test(a.link) ? a.link : '#annonces';
-      return '<article class="news-card"><div class="news-thumb"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" loading="lazy">' + (a.badge ? '<span class="badge-urgent">✦ ' + esc(a.badge) + '</span>' : '') + '</div>' +
-        '<div class="news-body"><div><h3 style="font-size:18px">' + esc(a.title) + '</h3>' + (a.body ? '<p class="note" style="margin-top:8px">' + esc(a.body) + '</p>' : '') + '</div>' +
-        '<a class="btn btn-outline btn-sm" style="width:fit-content" href="' + esc(href) + '">Découvrir →</a></div>' + edBtns('announcements', i) + '</article>';
+      return '<article class="news-card"><div class="news-thumb"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" loading="lazy">' + (a.badge ? '<span class="badge-urgent">' + esc(a.badge) + '</span>' : '') + '</div>' +
+        '<div class="news-body"><div><h3 style="font-size:17px">' + esc(a.title) + '</h3>' + (a.body ? '<p class="note" style="margin-top:6px">' + esc(a.body) + '</p>' : '') + '</div>' +
+        '<a class="btn btn-outline btn-sm" style="width:fit-content" href="' + esc(href) + '">Consulter →</a></div>' + edBtns('announcements', i) + '</article>';
     };
     if (box) box.innerHTML = S.announcements.map(makeCard).join('');
     if (homeBox) {
@@ -1753,7 +1698,7 @@
   });
   $('#mm-close').addEventListener('click', function(){ $('#media-modal').classList.remove('active'); $('#mm-content').innerHTML = ''; });
   $('#add-media-btn').addEventListener('click', async function(){
-    if (!editing) { toast('Activez le mode édition'); return; }
+    if (!editing) { toast('Activez le mode Éditeur'); return; }
     var f = await pickFile('image/*,video/*'); if (!f) return;
     var isV = f.type.indexOf('video') === 0;
     var url = await cloud(f, isV ? 'video' : 'image');
@@ -1761,7 +1706,7 @@
     renderMedias(); mark('Média ajouté');
   });
   $('#btn-change-about-img').addEventListener('click', async function(){
-    if (!editing) { toast('Activez le mode édition'); return; }
+    if (!editing) { toast('Activez le mode Éditeur'); return; }
     var f = await pickFile('image/*'); if (!f) return;
     S.theme.aboutImageUrl = await cloud(f, 'image');
     applyThemeAndBrand(); mark('Photo mise à jour');
@@ -1780,7 +1725,7 @@
       b.addEventListener('click', function(){
         if (answered) return; answered = true;
         $$('.opt').forEach(function(x){ x.disabled = true; });
-        if (i === q.a) { b.classList.add('correct'); score += 10 + streak * 2; streak++; $('#q-fb').textContent = '✅ Bravo !'; }
+        if (i === q.a) { b.classList.add('correct'); score += 10 + streak * 2; streak++; $('#q-fb').textContent = 'Bonne réponse.'; }
         else { b.classList.add('wrong'); $$('.opt')[q.a].classList.add('correct'); streak = 0; $('#q-fb').textContent = 'Réponse : ' + q.o[q.a]; }
         $('#q-score').textContent = score; $('#q-streak').textContent = streak;
       });
@@ -1792,12 +1737,12 @@
   $('#bo-50').addEventListener('click', function(){
     if (answered || boosters.fifty <= 0 || !S.quiz.length) return;
     var q = S.quiz[qIdx % S.quiz.length], rem = 0;
-    $$('.opt').forEach(function(b, i){ if (i !== q.a && rem < 2) { b.style.opacity = '.25'; b.disabled = true; rem++; } });
+    $$('.opt').forEach(function(b, i){ if (i !== q.a && rem < 2) { b.style.opacity = '.3'; b.disabled = true; rem++; } });
     boosters.fifty--; $('#n-50').textContent = boosters.fifty;
   });
   $('#bo-hint').addEventListener('click', function(){
     if (boosters.hint <= 0 || !S.quiz.length) return;
-    $('#q-hint').textContent = '💡 ' + S.quiz[qIdx % S.quiz.length].hint;
+    $('#q-hint').textContent = 'Indice : ' + S.quiz[qIdx % S.quiz.length].hint;
     $('#q-hint').style.display = 'block'; boosters.hint--; $('#n-hint').textContent = boosters.hint;
   });
 
@@ -1812,7 +1757,7 @@
 
   document.addEventListener('click', function(e){
     var c = e.target.closest('[data-copy]');
-    if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(function(){ toast('Numéro copié ✓'); });
+    if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(function(){ toast('Numéro copié'); });
     if (!editing) return;
     var a = e.target.closest('[data-ed],[data-del],[data-add]'); if (!a) return;
     if (a.dataset.add) editItem(a.dataset.add, -1);
@@ -1832,82 +1777,113 @@
     var name = $('#v-name').value.trim();
     if (!name) { toast("Merci d'indiquer votre nom."); return; }
     var n = (S.settings.visitWhatsapp || '').replace(/\D/g, '');
-    if (!n) { toast("Numéro WhatsApp non configuré dans Réglages."); return; }
+    if (!n) { toast("Numéro WhatsApp non configuré dans Cultes & IA."); return; }
     var txt = ['Bonjour, je souhaite planifier une visite au Centre Œuvre Évangélique (coe.com).', 'Nom : ' + name, 'Culte : ' + $('#v-time').value, 'Personnes : ' + ($('#v-nb').value || '1')];
     if ($('#v-msg').value.trim()) txt.push('Message : ' + $('#v-msg').value.trim());
     window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(txt.join('\n')), '_blank', 'noopener');
   });
 
   function setEdit(on){
-    if (on && !isAdminUser) { toast('Accès réservé à l’administrateur.'); return; }
     editing = !!on;
     document.body.classList.toggle('editing', editing);
     $$('[data-k]').forEach(function(el){ el.contentEditable = editing ? 'true' : 'false'; });
-    $('#b-edit').textContent = editing ? "Quitter l'édition" : 'Mode édition';
-    $('#st').textContent = editing ? 'Édition active (texte, déplacer, taille, IA)' : '';
+    $('#b-edit').textContent = editing ? 'Quitter Édition' : 'Activer Édition';
+    $('#top-editor-btn').textContent = editing ? 'Éditeur : Actif' : 'Éditeur';
+    $('#st').textContent = editing ? 'Édition active (texte, déplacer, taille, sections)' : 'Prêt';
   }
   $('#b-edit').addEventListener('click', function(){ setEdit(!editing); });
 
   $('#b-ai').addEventListener('click', function(){
-    if (!isAdminUser) return;
-    openModal('✨ Assistant IA du Mode Éditeur',
-      '<p class="note">Exemples : <i>« Applique les couleurs du logo »</i>, <i>« Annonce : Culte spécial dimanche »</i>, <i>« Masque la section jeux »</i>, <i>« Agrandis la carte hero »</i>.</p>' +
-      '<label><span>Votre instruction</span><textarea id="ai-prompt-input" rows="3" placeholder="Décrivez la modification souhaitée…"></textarea></label>',
-      function(){
+    var endpointInfo = S.settings && S.settings.aiEndpoint
+      ? ('Endpoint distant actif : ' + esc(S.settings.aiEndpoint))
+      : 'Aucun endpoint distant défini : mode IA local actif (vous pouvez configurer une URL d’API IA dans « Cultes & IA »).';
+    openModal('IA à distance — Édition du site',
+      '<p class="note">' + endpointInfo + '</p>' +
+      '<label><span>Instruction à envoyer à l’IA</span><textarea id="ai-prompt-input" rows="3" placeholder="Ex. : Applique les couleurs COE, ou Annonce : Conférence des familles dimanche, ou Masque la section jeux"></textarea></label>',
+      async function(){
         var pr = ($('#ai-prompt-input') && $('#ai-prompt-input').value) || '';
-        if (!pr.trim()) { $('#ms').textContent = 'Écrivez une instruction.'; return false; }
-        runEditorAI(pr.trim());
-        toast('Modification IA appliquée ✓');
-      }, 'Appliquer avec l’IA');
+        if (!pr.trim()) { $('#ms').textContent = 'Saisissez une instruction.'; return false; }
+        $('#ms').textContent = 'Traitement en cours…';
+        var res = await runRemoteOrSmartAI(pr.trim());
+        toast(res[0] || 'Action IA effectuée');
+      }, 'Exécuter');
   });
 
   $('#b-theme').addEventListener('click', function(){
-    if (!isAdminUser) return;
-    form('Couleurs du Logo & Polices', [
-      ['red', 'Rouge COE', 'color', S.theme.red],
-      ['blue', 'Bleu C', 'color', S.theme.blue],
-      ['green', 'Vert Émeraude o', 'color', S.theme.green],
-      ['pink', 'Rose Magenta e', 'color', S.theme.pink],
-      ['ink', 'Noir d’encre', 'color', S.theme.ink],
+    var allSecs = ['accueil', 'explorer', 'apropos', 'pasteurs', 'louange', 'visite', 'medias', 'jeux', 'annonces', 'priere', 'dons', 'membres'];
+    var secChecks = '<div class="sec-toggle-list">' + allSecs.map(function(id){
+      var checked = (S.hiddenSections || []).indexOf(id) < 0 ? 'checked' : '';
+      return '<label class="sec-toggle-item"><input type="checkbox" data-sec-toggle="' + id + '" ' + checked + '><span>' + esc(id) + '</span></label>';
+    }).join('') + '</div>';
+
+    form('Couleurs, Mise en page & Sections', [
+      ['red', 'Couleur principale (Rouge)', 'color', S.theme.red],
+      ['blue', 'Couleur secondaire (Bleu)', 'color', S.theme.blue],
+      ['green', 'Accent vert', 'color', S.theme.green],
+      ['pink', 'Accent rose', 'color', S.theme.pink],
+      ['ink', 'Couleur du texte', 'color', S.theme.ink],
       ['paper', 'Fond principal', 'color', S.theme.paper],
+      ['soft', 'Fond secondaire', 'color', S.theme.soft],
+      ['radiusPx', 'Arrondi des cartes (px, ex. 12)', 'text', S.theme.radiusPx],
+      ['fontSizePx', 'Taille de texte (px, ex. 16)', 'text', S.theme.fontSizePx],
       ['fontHeading', 'Police des titres', 'sel', Object.keys(FONT_MAP)],
       ['fontBody', 'Police du texte', 'sel', Object.keys(FONT_MAP)]
-    ], S.theme, function(o){ Object.assign(S.theme, o); applyThemeAndBrand(); mark('Thème mis à jour'); });
+    ], S.theme, function(o){
+      Object.assign(S.theme, o);
+      var hidden = [];
+      $$('[data-sec-toggle]', modal).forEach(function(cb){
+        if (!cb.checked) hidden.push(cb.dataset.secToggle);
+      });
+      S.hiddenSections = hidden;
+      applyThemeAndBrand();
+      mark('Style et sections mis à jour');
+      toast('Style et sections appliqués');
+    });
+
+    var extra = document.createElement('div');
+    extra.innerHTML = '<label style="margin-top:6px"><span>Sections visibles sur la page</span>' + secChecks + '</label>';
+    $('#mb').appendChild(extra);
   });
 
   $('#b-logo').addEventListener('click', function(){
-    if (!isAdminUser) return;
     form('Logo COE & Images', [
       ['logoUrl', 'Logo officiel (upload)', 'img', S.theme.logoUrl],
-      ['heroImageUrl', 'Image Hero (upload)', 'img', S.theme.heroImageUrl],
-      ['aboutImageUrl', 'Image À propos (upload)', 'img', S.theme.aboutImageUrl]
-    ], S.theme, function(o){ Object.assign(S.theme, o); applyThemeAndBrand(); mark('Images mises à jour'); });
+      ['heroImageUrl', 'Image Accueil (upload)', 'img', S.theme.heroImageUrl],
+      ['aboutImageUrl', 'Image Vision (upload)', 'img', S.theme.aboutImageUrl]
+    ], S.theme, function(o){ Object.assign(S.theme, o); applyThemeAndBrand(); mark('Images mises à jour'); toast('Images mises à jour'); });
   });
 
   $('#b-set').addEventListener('click', function(){
-    if (!isAdminUser) return;
-    form('Cultes & WhatsApp', [
+    form('Cultes, WhatsApp & IA à distance', [
       ['visitWhatsapp', 'Numéro WhatsApp (ex. 2250707070707)', 'text', S.settings.visitWhatsapp],
-      ['customNextLabel', 'Titre forcé du prochain culte (optionnel)', 'text', S.settings.customNextLabel || '']
-    ], S.settings, function(o){ Object.assign(S.settings, o); renderSchedule(); mark('Réglages mis à jour'); });
+      ['customNextLabel', 'Titre forcé du prochain culte (optionnel)', 'text', S.settings.customNextLabel || ''],
+      ['aiEndpoint', 'URL de l’API IA distante (optionnel)', 'text', S.settings.aiEndpoint || ''],
+      ['aiModel', 'Modèle IA distant (ex. gpt-4o-mini)', 'text', S.settings.aiModel || 'gpt-4o-mini'],
+      ['aiApiKey', 'Clé API IA distante (optionnel)', 'pass', S.settings.aiApiKey || '']
+    ], S.settings, function(o){ Object.assign(S.settings, o); renderSchedule(); mark('Réglages mis à jour'); toast('Réglages enregistrés en session'); });
   });
 
   $('#b-save').addEventListener('click', async function(){
-    if (!isAdminUser || !window.COE || !COE.save) return;
+    if (!window.COE || !COE.save) return;
     $('#st').textContent = 'Enregistrement…';
     try {
       var cfg = JSON.parse(JSON.stringify(S));
+      if (cfg.settings) delete cfg.settings.aiApiKey;
       await COE.save({ config: cfg, updatedAt: new Date().toISOString() });
       dirty = false;
       if (COE.cacheConfig) COE.cacheConfig(cfg);
-      $('#st').textContent = 'Tout est enregistré ✓';
-      toast('Modifications enregistrées ✓');
-    } catch (e) { $('#st').textContent = 'Erreur : ' + e.message; }
+      $('#st').textContent = 'Enregistré';
+      toast('Modifications enregistrées');
+    } catch (e) {
+      $('#st').textContent = 'Local uniquement';
+      toast('Enregistré en cache local (' + e.message + ')');
+    }
   });
-  $('#b-out').addEventListener('click', function(){ if (window.COE && COE.logout) COE.logout(); });
-
-  $('#burger').addEventListener('click', function(){ var o = $('#nav').classList.toggle('open'); this.setAttribute('aria-expanded', String(o)); });
-  $('#nav').addEventListener('click', function(e){ if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
+  $('#b-out').addEventListener('click', function(){
+    setEdit(false);
+    window.COE.setUser(null, false);
+    if (window.COE && COE.logout) COE.logout();
+  });
 
   function applyTexts(){
     $$('[data-k]').forEach(function(el){ var k = el.dataset.k; if (S.texts[k]) el.textContent = S.texts[k]; });
@@ -1937,10 +1913,10 @@
     isAdminUser = !!user && !!isAdm;
     document.getElementById('coebar').style.display = isAdminUser ? 'flex' : 'none';
     if (!isAdminUser && editing) setEdit(false);
-    if (isAdminUser) $('#st').textContent = 'Admin connecté';
+    if (isAdminUser) $('#st').textContent = 'Éditeur prêt';
   };
 
-  var CACHE_KEY = 'coe_cfg_v4', lastRaw = null;
+  var CACHE_KEY = 'coe_cfg_v5', lastRaw = null;
   function mergeConfig(c){
     ['texts', 'theme', 'settings', 'layout'].forEach(function(k){ if (c[k]) S[k] = Object.assign({}, S[k], c[k]); });
     if (Array.isArray(c.hiddenSections)) S.hiddenSections = c.hiddenSections;
@@ -2014,7 +1990,7 @@ async function ensureMemberRecord(user) {
 
 window.COE.logout = () => signOut(auth);
 window.COE.save = p => {
-  if (!isAdmin(auth.currentUser)) return Promise.reject(new Error('Accès refusé : compte admin requis.'));
+  if (!isAdmin(auth.currentUser)) return Promise.reject(new Error('Connexion admin requise pour enregistrer sur le serveur'));
   return setDoc(configRef, p, { merge: true });
 };
 
@@ -2040,7 +2016,7 @@ $('#lock-btn').addEventListener('click', () => { showTab(true); $('#auth-card').
 function activateAdminEditor(user){
   window.COE.setUser(user, true);
   window.COE.setEdit(true);
-  window.COE.toast('Mode éditeur activé : cliquez, déplacez, redimensionnez ou utilisez ✨ IA Éditeur.');
+  window.COE.toast('Mode Éditeur activé');
 }
 
 let openEditorAfterAuth = false;
@@ -2069,7 +2045,7 @@ $('#signup-form').addEventListener('submit', async e => {
     await updateProfile(cred.user, { displayName: name });
     await ensureMemberRecord(cred.user);
     await setDoc(doc(db, 'members', cred.user.uid), { name, email: normaliseEmail(email), phone, commune, role: 'Membre' }, { merge: true });
-    window.COE.toast('Bienvenue ' + name + ' !');
+    window.COE.toast('Bienvenue ' + name);
   } catch (err) { $('#s-err').textContent = err.message; }
 });
 
@@ -2104,7 +2080,7 @@ onAuthStateChanged(auth, async u => {
     myProfile = (ps && ps.exists()) ? ps.data() : { name: u.displayName || u.email, commune: '' };
     $('#p-avatar').textContent = (myProfile.name || '?').trim().charAt(0).toUpperCase();
     $('#p-name').textContent = myProfile.name || u.email;
-    $('#p-meta').textContent = (isAdmin(u) ? '👑 Admin · ' : '') + (myProfile.commune ? '📍 ' + myProfile.commune + ' · ' : '') + u.email;
+    $('#p-meta').textContent = (isAdmin(u) ? 'Admin · ' : '') + (myProfile.commune ? myProfile.commune + ' · ' : '') + u.email;
     const q = query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(100));
     chatUnsub = onSnapshot(q, snap => {
       const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() })); arr.reverse();
@@ -2121,7 +2097,7 @@ function renderChat(u){
     if (me) acts += '<button type="button" class="msg-act" data-msg-edit="' + esc(m.id) + '">✎</button>';
     if (me || adm) acts += '<button type="button" class="msg-act" data-msg-del="' + esc(m.id) + '">✕</button>';
     return '<div class="msg' + (me ? ' me' : '') + '"><div class="who">' + esc(me ? 'Vous' : (m.name || 'Membre')) + (acts ? '<span class="msg-actions">' + acts + '</span>' : '') + '</div><div class="txt">' + esc(m.text) + '</div></div>';
-  }).join('') || '<p class="chat-empty">Démarrez l’encouragement 🙏</p>';
+  }).join('') || '<p class="chat-empty">Aucun message pour le moment.</p>';
   box.scrollTop = box.scrollHeight;
 }
 
@@ -2176,25 +2152,24 @@ $('#btn-admins').addEventListener('click', async () => {
       const act = own ? 'Principal' : prom
         ? '<button type="button" class="btn btn-sm" data-rm-adm="' + esc(m.uid) + '">Retirer</button>'
         : '<button type="button" class="btn btn-green btn-sm" data-add-adm="' + esc(m.uid) + '">Nommer</button>';
-      return '<tr><td>' + esc(m.name || m.email) + '</td><td>' + (own || prom ? '👑 Admin' : 'Membre') + '</td><td>' + act + '</td></tr>';
+      return '<tr><td>' + esc(m.name || m.email) + '</td><td>' + (own || prom ? 'Admin' : 'Membre') + '</td><td>' + act + '</td></tr>';
     }).join('') + '</tbody></table>';
 });
 $('#admins-body').addEventListener('click', async e => {
   const a = e.target.closest('[data-add-adm]'), r = e.target.closest('[data-rm-adm]');
-  if (a) { await setDoc(doc(db, 'admins', a.dataset.addAdm), { grantedAt: serverTimestamp() }); $('#admins-status').textContent = 'Admin ajouté ✓'; }
-  if (r) { await deleteDoc(doc(db, 'admins', r.dataset.rmAdm)); $('#admins-status').textContent = 'Admin retiré ✓'; }
+  if (a) { await setDoc(doc(db, 'admins', a.dataset.addAdm), { grantedAt: serverTimestamp() }); $('#admins-status').textContent = 'Admin ajouté'; }
+  if (r) { await deleteDoc(doc(db, 'admins', r.dataset.rmAdm)); $('#admins-status').textContent = 'Admin retiré'; }
 });
 $('#admins-close').addEventListener('click', () => $('#admins-modal').classList.remove('active'));
 
 $('#btn-prayers').addEventListener('click', async () => {
   $('#prayers-modal').classList.add('active');
   const snap = await getDocs(query(collection(db, 'prayer_requests'), orderBy('createdAt', 'desc'), limit(100)));
-  const rows = []; snap.forEach(d => { const p = d.data(); rows.push('<tr><td>' + esc(p.name || 'Anonyme') + '</td><td>' + esc(p.message || '') + '</td><td>' + (p.private ? '🔒' : 'Non') + '</td></tr>'); });
-  $('#prayers-body').innerHTML = '<table class="tbl"><thead><tr><th>Nom</th><th>Intention</th><th>Privé</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  const rows = []; snap.forEach(d => { const p = d.data(); rows.push('<tr><td>' + esc(p.name || 'Anonyme') + '</td><td>' + esc(p.message || '') + '</td><td>' + (p.private ? 'Privé' : 'Public') + '</td></tr>'); });
+  $('#prayers-body').innerHTML = '<table class="tbl"><thead><tr><th>Nom</th><th>Intention</th><th>Statut</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
 });
 $('#prayers-close').addEventListener('click', () => $('#prayers-modal').classList.remove('active'));
 
-/* Vidéos communautaires, Prières & Jeux complémentaires */
 onAuthStateChanged(auth, u => {
   const btn = $('#community-video-submit');
   if (btn) { btn.disabled = !u; $('#community-video-status').textContent = u ? 'Connecté : publication autorisée.' : 'Connectez-vous pour publier une vidéo.'; }
@@ -2224,7 +2199,7 @@ $('#community-video-form')?.addEventListener('submit', async e => {
   const url = await getDownloadURL(sRef);
   await addDoc(collection(db, 'community_videos'), { uid: auth.currentUser.uid, name: auth.currentUser.displayName || auth.currentUser.email, title: $('#community-video-title').value.trim(), description: $('#community-video-description').value.trim(), url, createdAt: serverTimestamp() });
   e.target.reset();
-  $('#community-video-status').textContent = 'Vidéo publiée ✓';
+  $('#community-video-status').textContent = 'Vidéo publiée';
 });
 
 $('#prayer-form')?.addEventListener('submit', async e => {
@@ -2232,13 +2207,13 @@ $('#prayer-form')?.addEventListener('submit', async e => {
   const msg = $('#prayer-text').value.trim(); if (!msg) return;
   await addDoc(collection(db, 'prayer_requests'), { name: $('#prayer-name').value.trim() || 'Anonyme', message: msg, private: $('#prayer-private').checked, uid: auth.currentUser?.uid || null, createdAt: serverTimestamp() });
   e.target.reset();
-  $('#prayer-status').textContent = 'Intention transmise à l’équipe pastorale ✓';
+  $('#prayer-status').textContent = 'Intention transmise à l’équipe pastorale';
 });
 
 const tfItems = [['La Bible contient 66 livres.', true], ['Noé a construit une arche.', true], ['David a vaincu Goliath avec une épée.', false], ['Jésus est né à Bethléhem.', true]];
 let tfIdx = 0, tfScore = 0, tfDone = false;
 function showTf(){ $('#tf-question').textContent = tfItems[tfIdx % tfItems.length][0]; $('#tf-feedback').textContent = ''; tfDone = false; }
-function ansTf(v){ if (tfDone) return; tfDone = true; if (v === tfItems[tfIdx % tfItems.length][1]) { tfScore++; $('#tf-feedback').textContent = '✅ Bonne réponse !'; } else $('#tf-feedback').textContent = '❌ Réessayez à la prochaine.'; $('#tf-score').textContent = tfScore; }
+function ansTf(v){ if (tfDone) return; tfDone = true; if (v === tfItems[tfIdx % tfItems.length][1]) { tfScore++; $('#tf-feedback').textContent = 'Bonne réponse.'; } else $('#tf-feedback').textContent = 'Réessayez à la prochaine.'; $('#tf-score').textContent = tfScore; }
 $('#tf-true')?.addEventListener('click', () => ansTf(true));
 $('#tf-false')?.addEventListener('click', () => ansTf(false));
 $('#tf-next')?.addEventListener('click', () => { tfIdx++; showTf(); });
