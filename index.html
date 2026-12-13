@@ -120,59 +120,86 @@
     min-height: var(--hh);
     display: flex; align-items: center;
   }
+ /* Correctif bouton 3 traits et menu mobile */
   .hd-inner {
-    display: flex; justify-content: space-between; align-items: center;
-    width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px 20px; gap: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    gap: 10px;
     position: relative;
   }
-  .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-  .logo-box {
-    width: 42px; height: 42px; border-radius: 10px;
-    background: var(--coe-paper); border: 1px solid var(--coe-line);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; flex-shrink: 0;
+  .hd-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 700;
   }
-  .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-  .brand-title { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 14.5px; color: var(--coe-ink); }
-  .brand-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--coe-muted); }
-
-  .nav-desktop { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
-  .nav-desktop a:not(.btn) {
-    font-size: 13px; font-weight: 600; color: var(--coe-muted);
-    padding: 6px 9px; border-radius: 8px; transition: color .15s, background-color .15s;
-    white-space: nowrap;
-  }
-  .nav-desktop a:not(.btn):hover { color: var(--coe-ink); background: var(--coe-soft); }
-
   .burger {
     display: none;
-    align-items: center; justify-content: center;
-    width: 42px; height: 42px;
-    background: var(--coe-soft); border: 1px solid #CBD5E1;
-    border-radius: 9px; color: var(--coe-ink); font-size: 20px; font-weight: 700;
-    cursor: pointer; position: relative; z-index: 600; flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: var(--coe-soft);
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: var(--coe-ink);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    position: relative;
+    z-index: 800;
+    pointer-events: auto;
     touch-action: manipulation;
   }
-  .burger:hover { background: #E2E8F0; }
-  .burger[aria-expanded="true"] { background: var(--coe-blue); color: #FFFFFF; border-color: var(--coe-blue); }
-
-  @media (max-width: 1160px) {
-    .nav-desktop {
-      display: none;
-      position: fixed; top: var(--hh); left: 0; right: 0;
-      background: var(--coe-paper);
-      flex-direction: column; align-items: stretch; gap: 4px;
-      padding: 14px 20px 22px;
-      border-bottom: 1px solid var(--coe-line);
-      box-shadow: var(--shadow-md);
-      max-height: calc(100vh - var(--hh)); overflow-y: auto;
-      z-index: 550;
-    }
-    .nav-desktop.open { display: flex; }
-    .nav-desktop a:not(.btn) { padding: 11px 14px; font-size: 15px; border-radius: 8px; }
-    .burger { display: inline-flex; }
+  .burger:active {
+    transform: scale(0.97);
+  }
+  .burger[aria-expanded="true"] {
+    background: var(--coe-blue);
+    color: #FFFFFF;
+    border-color: var(--coe-blue);
   }
 
+  @media (max-width: 1160px) {
+    .burger {
+      display: inline-flex;
+    }
+    .nav-desktop {
+      display: none;
+      position: fixed;
+      top: var(--hh);
+      left: 0;
+      right: 0;
+      background: var(--coe-paper);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 14px 20px 24px;
+      border-bottom: 1px solid var(--coe-line);
+      box-shadow: var(--shadow-md);
+      max-height: calc(100vh - var(--hh));
+      overflow-y: auto;
+      z-index: 650;
+    }
+    .nav-desktop.open,
+    .nav-desktop.is-open {
+      display: flex !important;
+    }
+    .nav-desktop a:not(.btn) {
+      padding: 12px 14px;
+      font-size: 15px;
+      border-radius: 8px;
+    }
+  }
   /* Boutons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -492,14 +519,13 @@
       <a href="#membres">Membres</a>
     </nav>
 
-    <div class="flex" style="gap:8px;flex-shrink:0">
+    <div class="hd-actions">
       <button type="button" class="btn btn-outline btn-sm" id="top-editor-btn" title="Ouvrir ou basculer le mode Éditeur">Éditeur</button>
       <a href="#visite" class="btn btn-red btn-sm" data-k="header.cta">Ma visite</a>
       <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu de navigation" aria-controls="nav" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
-
 <main id="main">
   <!-- ACCUEIL -->
   <section class="hero" id="accueil" data-sec-id="accueil">
@@ -2240,6 +2266,53 @@ function setupMem(){
 }
 $('#memory-reset')?.addEventListener('click', setupMem);
 setupMem();
+  (function(){
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (!burger || !nav) return;
+
+  function applyMenuState(forceOpen) {
+    var nextOpen = typeof forceOpen === 'boolean'
+      ? forceOpen
+      : !(nav.classList.contains('open') || nav.classList.contains('is-open'));
+
+    nav.classList.toggle('open', nextOpen);
+    nav.classList.toggle('is-open', nextOpen);
+    nav.style.display = nextOpen ? 'flex' : '';
+    burger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    burger.textContent = nextOpen ? '✕' : '☰';
+  }
+
+  burger.onclick = function(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    applyMenuState();
+  };
+
+  nav.addEventListener('click', function(ev) {
+    if (ev.target && ev.target.closest('a')) {
+      applyMenuState(false);
+    }
+  });
+
+  document.addEventListener('click', function(ev) {
+    var isOpen = nav.classList.contains('open') || nav.classList.contains('is-open');
+    if (isOpen && !ev.target.closest('#nav') && !ev.target.closest('#burger')) {
+      applyMenuState(false);
+    }
+  });
+
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 1160) {
+      nav.classList.remove('open', 'is-open');
+      nav.style.display = '';
+      burger.setAttribute('aria-expanded', 'false');
+      burger.textContent = '☰';
+    }
+  });
+})();
 </script>
 </body>
 </html>
