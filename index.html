@@ -79,7 +79,7 @@
    --font-heading:'Syne','Space Grotesk',sans-serif;
  }
  *{box-sizing:border-box}
- html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 32px)}
+ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 20px)}
  body{
    margin:0;
    background:var(--cream);
@@ -116,7 +116,7 @@
 
  /* Helpers */
  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
- .sec{padding:72px 0;border-bottom:var(--border)}
+ .sec{padding:76px 0;border-bottom:var(--border)}
  .grid{display:grid;gap:24px}
  .grid-2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
  .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
@@ -151,7 +151,7 @@
  .fa-marquee:hover .fa-marquee-track{animation-play-state:paused}
  @keyframes faScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
- /* Header Pill Floating / Brutalist Pop */
+ /* Header Web Éditorial Fine Acts */
  .hd{
    position:sticky;top:0;z-index:100;
    background:var(--fa-white);
@@ -189,11 +189,9 @@
    padding:7px 13px;border-radius:99px;border:2px solid transparent;
    white-space:nowrap;transition:all .15s;
  }
- .nav-desktop a:not(.btn):hover{
+ .nav-desktop a:not(.btn):hover,
+ .nav-desktop a.active-sec{
    background:var(--fa-yellow);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);
- }
- .nav-desktop a[aria-current="page"]{
-   background:var(--fa-mint);color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);
  }
  .hd-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
  .btn-cta-nav{
@@ -245,7 +243,7 @@
  .btn-sm{padding:8px 16px;font-size:13px}
  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 
- /* HERO COLOR-CHANGING (Signature élément #1 de Fine Acts sur Awwwards) */
+ /* HERO COLOR-CHANGING */
  .hero{
    background:var(--hero-mood, var(--fa-yellow));
    color:var(--ink);
@@ -377,7 +375,7 @@
  }
  .card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
 
- /* Filter System (Élément #2 Fine Acts) */
+ /* Filter System */
  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
  .filter-pill{
    background:var(--fa-white);color:var(--ink);
@@ -405,7 +403,7 @@
  }
  .news-body{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 
- /* Roue combinatoire / Générateur de défi & parole (Élément #5 Fine Acts) */
+ /* Roue combinatoire */
  .wheel-box{
    background:var(--fa-white);border:var(--border);box-shadow:var(--shadow-lg);
    border-radius:26px;padding:28px;margin-top:42px;
@@ -417,7 +415,7 @@
    padding:6px 14px;border-radius:99px;border:var(--border);font-weight:800;font-size:13px;
  }
 
- /* Accordéon interactif (Élément #3 Fine Acts) */
+ /* Accordéon interactif */
  .fa-accordion{display:flex;flex-direction:column;gap:12px;margin-top:24px}
  .acc-item{
    background:var(--fa-white);border:var(--border);box-shadow:var(--shadow-sm);
@@ -640,7 +638,7 @@
  }
  .tbl td{padding:9px 10px;border-bottom:1.5px solid #e4e4e7;color:var(--ink)}
 
- /* Admin Controls (Mode Éditeur conservé intact) */
+ /* Admin Controls */
  .ed{display:none;position:absolute;top:10px;right:10px;z-index:10;gap:6px}
  .ed button{
    background:var(--fa-yellow);color:var(--ink);border:var(--border);
@@ -666,7 +664,7 @@
  #toast.show{opacity:1}
 
  /* Extra Sections */
- .extra-section{padding:72px 0;border-bottom:var(--border)}
+ .extra-section{padding:76px 0;border-bottom:var(--border)}
  .extra-card{background:var(--fa-white);border:var(--border);box-shadow:var(--shadow);border-radius:22px;padding:24px;color:var(--ink)}
  .extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
  .video-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:22px}
@@ -690,6 +688,15 @@
  .memory-card.open,.memory-card.done{background:var(--fa-yellow)}
  .prayer-success{color:#15803d!important;font-weight:800;min-height:22px}
 
+ /* Bouton retour en haut discret */
+ #back-top{
+   position:fixed;bottom:20px;left:20px;z-index:850;
+   background:var(--fa-white);color:var(--ink);border:var(--border);box-shadow:var(--shadow-sm);
+   width:44px;height:44px;border-radius:50%;font-weight:800;font-size:18px;
+   display:none;align-items:center;justify-content:center;cursor:pointer;
+ }
+ #back-top.show{display:flex}
+
  /* Footer */
  .foot{background:var(--ink);padding:60px 0 36px;font-size:14.5px;color:#e4e4e7}
  .foot h3,.foot h4{color:var(--fa-yellow);margin-bottom:14px}
@@ -697,12 +704,6 @@
 
  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
  @media(max-width:600px){.extra-section,.sec{padding:52px 0}.extra-card,.card{padding:18px}.memory-card{min-height:56px}}
-
- /* ===== ESPACES (une page par bouton) ===== */
- html.spa [data-space]:not(.space-on){display:none!important}
- main#main{min-height:calc(100vh - var(--hh) - 220px)}
- @keyframes spaceIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
- html.spa [data-space].space-on{animation:spaceIn .35s ease both}
 </style>
 </head>
 <body>
@@ -726,7 +727,7 @@
   </div>
 </div>
 
-<!-- EN-TÊTE STRUCTURÉ STYLE FINE ACTS -->
+<!-- EN-TÊTE WEB ÉDITORIAL (Défilement fluide sur la page) -->
 <header class="hd">
   <div class="hd-inner">
     <a href="#accueil" class="brand">
@@ -738,17 +739,17 @@
     </a>
 
     <nav class="nav-desktop" id="nav" aria-label="Navigation principale">
-      <a href="#accueil" data-go="accueil">Accueil</a>
-      <a href="#apropos" data-go="apropos">À propos</a>
-      <a href="#louange" data-go="louange">Louange</a>
-      <a href="#visite" data-go="visite">Cultes</a>
-      <a href="#medias" data-go="medias">Médias</a>
-      <a href="#jeux" data-go="jeux">Jeux</a>
-      <a href="#annonces" data-go="annonces">Annonces</a>
-      <a href="#priere" data-go="priere">Prière</a>
-      <a href="#dons" data-go="dons">Dons</a>
-      <a href="#membres" data-go="membres">Membres</a>
-      <a href="#contact" data-go="contact">Contact</a>
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">Vision</a>
+      <a href="#pasteurs">Pasteurs</a>
+      <a href="#louange">Louange</a>
+      <a href="#visite">Cultes</a>
+      <a href="#medias">Galerie</a>
+      <a href="#jeux">Jeux</a>
+      <a href="#annonces">Annonces</a>
+      <a href="#priere">Prière</a>
+      <a href="#dons">Dons</a>
+      <a href="#membres">Membres</a>
     </nav>
 
     <div class="hd-actions">
@@ -759,8 +760,8 @@
 </header>
 
 <main id="main">
-  <!-- ACCUEIL : COLOR-CHANGING HERO (Élément phare de Fine Acts) -->
-  <section class="hero" id="accueil" data-space="accueil">
+  <!-- ACCUEIL : COLOR-CHANGING HERO -->
+  <section class="hero" id="accueil">
     <div class="wrap">
       <div class="hero-top-bar">
         <span class="eyebrow" style="margin-bottom:0" data-k="hero.eyebrow">✦ Vous êtes chez vous à Abidjan</span>
@@ -819,8 +820,8 @@
     </div>
   </section>
 
-  <!-- ACCUEIL : ACTUALITÉS FILTRABLES + ROUE DE PAROLE INSPIRÉE DE FINE ACTS -->
-  <section class="sec sec-cream" id="explorer" data-space="accueil">
+  <!-- ACTUALITÉS FILTRABLES + ROUE DE PAROLE -->
+  <section class="sec sec-cream" id="explorer">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -830,11 +831,10 @@
         </div>
         <div class="flex">
           <span class="edbar"><button type="button" class="btn btn-gold btn-sm" data-add="announcements">+ Ajouter une carte</button></span>
-          <a href="#annonces" class="btn btn-outline btn-sm">Toutes les annonces →</a>
+          <a href="#annonces" class="btn btn-outline btn-sm">Toutes les annonces ↓</a>
         </div>
       </div>
 
-      <!-- Système de filtres (Élément #2 Fine Acts) -->
       <div class="filter-bar" id="home-filters">
         <button type="button" class="filter-pill active" data-filter="all">Tout voir</button>
         <button type="button" class="filter-pill" data-filter="Cultes">📅 Cultes</button>
@@ -844,7 +844,6 @@
 
       <div class="grid grid-3" id="home-news-grid"></div>
 
-      <!-- Roue combinatoire spirituelle (Élément #5 Fine Acts : Category combination wheel) -->
       <div class="wheel-box">
         <div>
           <span class="eyebrow" style="background:var(--fa-pink)">🎲 Roue Foi & Action du jour</span>
@@ -862,8 +861,8 @@
     </div>
   </section>
 
-  <!-- À PROPOS + ACCORDÉON INTERACTIF (Élément #3 Fine Acts) -->
-  <section class="sec sec-mint" id="apropos" data-space="apropos">
+  <!-- À PROPOS + ACCORDÉON INTERACTIF -->
+  <section class="sec sec-mint" id="apropos">
     <div class="wrap grid grid-2" style="align-items:center">
       <div style="position:relative">
         <div class="card" style="padding:12px;transform:rotate(-1deg)">
@@ -878,7 +877,6 @@
           Nous sommes une communauté passionnée par Jésus et par les gens. Notre mission est simple : aimer Dieu, aimer les autres et servir notre ville. Que vous soyez croyant depuis longtemps ou simplement curieux, il y a une place pour vous ici.
         </p>
 
-        <!-- Accordéon interactif -->
         <div class="fa-accordion" id="vision-accordion">
           <div class="acc-item open">
             <button type="button" class="acc-btn"><span>01. Une parole vivante & accessible</span><span class="acc-ico">+</span></button>
@@ -903,8 +901,8 @@
     </div>
   </section>
 
-  <!-- ÉQUIPE PASTORALE (Team section style Fine Acts) -->
-  <section class="sec sec-white" id="pasteurs" data-space="apropos">
+  <!-- ÉQUIPE PASTORALE -->
+  <section class="sec sec-white" id="pasteurs">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -919,7 +917,7 @@
   </section>
 
   <!-- LOUANGE & CHANTS -->
-  <section class="sec sec-blue" id="louange" data-space="louange">
+  <section class="sec sec-blue" id="louange">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -934,7 +932,7 @@
   </section>
 
   <!-- CULTES & VISITE -->
-  <section class="sec sec-yellow" id="visite" data-space="visite">
+  <section class="sec sec-yellow" id="visite">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -967,7 +965,7 @@
   </section>
 
   <!-- MÉDIAS -->
-  <section class="sec sec-cream" id="medias" data-space="medias">
+  <section class="sec sec-cream" id="medias">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -982,8 +980,45 @@
     </div>
   </section>
 
+  <!-- PUBLICATIONS VIDÉO COMMUNAUTAIRES -->
+  <section class="extra-section sec-yellow" id="publications-video">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow">La communauté en image</span>
+          <h2 style="font-size:clamp(1.9rem,3.5vw,2.7rem)">Partagez vos vidéos</h2>
+          <p class="lead">Les membres connectés peuvent publier une vidéo de témoignage, de louange ou d'un événement de l'église.</p>
+        </div>
+      </div>
+      <div class="extra-grid">
+        <div class="extra-card">
+          <h3>＋ Publier une vidéo</h3>
+          <p style="font-size:13.5px;margin:8px 0 16px">Connectez-vous à l'espace membres avant de publier. Taille maximale : 100 Mo.</p>
+          <form id="community-video-form" class="form-stack">
+            <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
+            <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="3" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
+            <label><span>Fichier vidéo</span><input id="community-video-file" type="file" accept="video/*" required></label>
+            <button class="btn btn-mint" id="community-video-submit" type="submit">Publier la vidéo</button>
+            <p class="note" id="community-video-status" aria-live="polite">La publication est réservée aux membres connectés.</p>
+          </form>
+        </div>
+        <div class="extra-card" style="background:var(--fa-cream)">
+          <h3>Règles de publication</h3>
+          <ul style="padding-left:20px;margin-top:12px;display:flex;flex-direction:column;gap:8px;font-weight:500">
+            <li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li>
+            <li>Demandez l'autorisation des personnes visibles dans la vidéo.</li>
+            <li>Ne publiez aucune information personnelle ou confidentielle.</li>
+            <li>L'équipe de l'église peut retirer un contenu inapproprié.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="margin-top:36px;font-size:22px">Vidéos partagées par la communauté</h3>
+      <div id="community-video-feed" class="video-feed"><p>Chargement des publications…</p></div>
+    </div>
+  </section>
+
   <!-- JEUX -->
-  <section class="sec sec-pink" id="jeux" data-space="jeux">
+  <section class="sec sec-pink" id="jeux">
     <div class="wrap">
       <div style="text-align:center;margin-bottom:36px">
         <span class="eyebrow" data-k="quiz.eyebrow">Espace ludique</span>
@@ -1008,11 +1043,33 @@
           <button type="button" class="btn btn-dark btn-sm" id="q-next">Question suivante →</button>
         </div>
       </div>
+
+      <!-- Autres jeux bibliques -->
+      <div class="extra-grid" style="margin-top:32px">
+        <div class="game-panel">
+          <h3>⚖️ Vrai ou faux biblique</h3>
+          <p id="tf-question" style="font-weight:800;font-size:17px;margin-top:14px">La Bible contient 66 livres.</p>
+          <div class="game-actions">
+            <button class="game-btn" style="background:var(--fa-mint)" id="tf-true" type="button">Vrai</button>
+            <button class="game-btn" style="background:var(--fa-pink)" id="tf-false" type="button">Faux</button>
+            <button class="game-btn" id="tf-next" type="button">Question suivante</button>
+          </div>
+          <p id="tf-feedback" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
+          <p style="margin-top:8px">Score : <b id="tf-score">0</b></p>
+        </div>
+        <div class="game-panel">
+          <h3>🧠 Jeu de mémoire</h3>
+          <p style="margin-top:8px">Retrouvez les paires de symboles identiques.</p>
+          <div id="memory-grid" class="memory-grid"></div>
+          <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
+          <p id="memory-status" aria-live="polite" style="margin-top:10px;font-weight:700">Paires trouvées : 0/8</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ANNONCES MODIFIABLES PAR L'ADMINISTRATEUR -->
-  <section class="sec sec-cream" id="annonces" data-space="annonces">
+  <section class="sec sec-cream" id="annonces">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -1027,8 +1084,32 @@
     </div>
   </section>
 
+  <!-- DEMANDE DE PRIÈRE -->
+  <section class="extra-section sec-blue" id="priere">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="eyebrow">Nous sommes à votre écoute</span>
+          <h2 style="font-size:clamp(1.9rem,3.5vw,2.7rem)">Besoin de prière ?</h2>
+          <p class="lead">Vous pouvez transmettre une intention de prière à l'équipe pastorale.</p>
+        </div>
+      </div>
+      <div class="extra-card" style="max-width:740px">
+        <form id="prayer-form" class="form-stack">
+          <label><span>Votre nom (facultatif)</span><input id="prayer-name" maxlength="80" placeholder="Votre nom"></label>
+          <label><span>Votre intention de prière</span><textarea id="prayer-text" rows="4" maxlength="1200" required placeholder="Écrivez votre demande de prière…"></textarea></label>
+          <label style="display:flex;flex-direction:row;align-items:center;gap:9px">
+            <input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle
+          </label>
+          <button type="submit" class="btn btn-yellow" style="background:var(--fa-yellow)" id="prayer-submit">🙏 Envoyer mon intention</button>
+          <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- DONS -->
-  <section class="sec sec-mint" id="dons" data-space="dons">
+  <section class="sec sec-mint" id="dons">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -1044,7 +1125,7 @@
   </section>
 
   <!-- ESPACE MEMBRES -->
-  <section class="sec sec-cream" id="membres" data-space="membres">
+  <section class="sec sec-cream" id="membres">
     <div class="wrap">
       <div class="sh">
         <div>
@@ -1124,100 +1205,6 @@
       </div>
     </div>
   </section>
-
-  <!-- PUBLICATIONS VIDÉO COMMUNAUTAIRES -->
-  <section class="extra-section sec-yellow" id="publications-video" data-space="medias">
-    <div class="wrap">
-      <div class="sh">
-        <div>
-          <span class="eyebrow">La communauté en image</span>
-          <h2 style="font-size:clamp(1.9rem,3.5vw,2.7rem)">Partagez vos vidéos</h2>
-          <p class="lead">Les membres connectés peuvent publier une vidéo de témoignage, de louange ou d'un événement de l'église.</p>
-        </div>
-      </div>
-      <div class="extra-grid">
-        <div class="extra-card">
-          <h3>＋ Publier une vidéo</h3>
-          <p style="font-size:13.5px;margin:8px 0 16px">Connectez-vous à l'espace membres avant de publier. Taille maximale : 100 Mo.</p>
-          <form id="community-video-form" class="form-stack">
-            <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
-            <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="3" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
-            <label><span>Fichier vidéo</span><input id="community-video-file" type="file" accept="video/*" required></label>
-            <button class="btn btn-mint" id="community-video-submit" type="submit">Publier la vidéo</button>
-            <p class="note" id="community-video-status" aria-live="polite">La publication est réservée aux membres connectés.</p>
-          </form>
-        </div>
-        <div class="extra-card" style="background:var(--fa-cream)">
-          <h3>Règles de publication</h3>
-          <ul style="padding-left:20px;margin-top:12px;display:flex;flex-direction:column;gap:8px;font-weight:500">
-            <li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li>
-            <li>Demandez l'autorisation des personnes visibles dans la vidéo.</li>
-            <li>Ne publiez aucune information personnelle ou confidentielle.</li>
-            <li>L'équipe de l'église peut retirer un contenu inapproprié.</li>
-          </ul>
-        </div>
-      </div>
-      <h3 style="margin-top:36px;font-size:22px">Vidéos partagées par la communauté</h3>
-      <div id="community-video-feed" class="video-feed"><p>Chargement des publications…</p></div>
-    </div>
-  </section>
-
-  <!-- JEUX BIBLIQUES COMPLÉMENTAIRES -->
-  <section class="extra-section sec-cream" id="jeux-plus" data-space="jeux">
-    <div class="wrap">
-      <div class="sh">
-        <div>
-          <span class="eyebrow" style="background:var(--fa-blue)">Apprendre en s'amusant</span>
-          <h2 style="font-size:clamp(1.9rem,3.5vw,2.7rem)">Autres jeux bibliques</h2>
-          <p class="lead">En complément du quiz biblique, découvrez le vrai ou faux et le jeu de mémoire.</p>
-        </div>
-      </div>
-      <div class="extra-grid">
-        <div class="game-panel">
-          <h3>⚖️ Vrai ou faux biblique</h3>
-          <p id="tf-question" style="font-weight:800;font-size:17px;margin-top:14px">La Bible contient 66 livres.</p>
-          <div class="game-actions">
-            <button class="game-btn" style="background:var(--fa-mint)" id="tf-true" type="button">Vrai</button>
-            <button class="game-btn" style="background:var(--fa-pink)" id="tf-false" type="button">Faux</button>
-            <button class="game-btn" id="tf-next" type="button">Question suivante</button>
-          </div>
-          <p id="tf-feedback" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
-          <p style="margin-top:8px">Score : <b id="tf-score">0</b></p>
-        </div>
-        <div class="game-panel">
-          <h3>🧠 Jeu de mémoire</h3>
-          <p style="margin-top:8px">Retrouvez les paires de symboles identiques.</p>
-          <div id="memory-grid" class="memory-grid"></div>
-          <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
-          <p id="memory-status" aria-live="polite" style="margin-top:10px;font-weight:700">Paires trouvées : 0/8</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEMANDE DE PRIÈRE -->
-  <section class="extra-section sec-blue" id="priere" data-space="priere">
-    <div class="wrap">
-      <div class="sh">
-        <div>
-          <span class="eyebrow">Nous sommes à votre écoute</span>
-          <h2 style="font-size:clamp(1.9rem,3.5vw,2.7rem)">Besoin de prière ?</h2>
-          <p class="lead">Vous pouvez transmettre une intention de prière à l'équipe pastorale.</p>
-        </div>
-      </div>
-      <div class="extra-card" style="max-width:740px">
-        <form id="prayer-form" class="form-stack">
-          <label><span>Votre nom (facultatif)</span><input id="prayer-name" maxlength="80" placeholder="Votre nom"></label>
-          <label><span>Votre intention de prière</span><textarea id="prayer-text" rows="4" maxlength="1200" required placeholder="Écrivez votre demande de prière…"></textarea></label>
-          <label style="display:flex;flex-direction:row;align-items:center;gap:9px">
-            <input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle
-          </label>
-          <button type="submit" class="btn btn-yellow" style="background:var(--fa-yellow)" id="prayer-submit">🙏 Envoyer mon intention</button>
-          <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- CONTACT / FOOTER -->
@@ -1251,6 +1238,8 @@
     <a href="#membres" id="admin-link" style="margin-left:12px;color:var(--fa-yellow);font-size:12.5px;text-decoration:underline;font-weight:700">Administration</a>
   </div>
 </footer>
+
+<button type="button" id="back-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
 
 <!-- LECTEUR AUDIO DE LOUANGE PERSISTANT -->
 <div id="audio-bar" role="region" aria-label="Lecteur de louange">
@@ -1324,45 +1313,31 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ================= NAVIGATION PAR ESPACES ================= */
+/* ================= DÉFILEMENT WEB FLUIDE & SURBRILLANCE SECTION ================= */
 (function(){
-  var SPACES=['accueil','apropos','louange','visite','medias','jeux','annonces','priere','dons','membres'];
-  var ALIAS={pasteurs:'apropos','publications-video':'medias','jeux-plus':'jeux'};
-  var LABEL={accueil:'',apropos:'À propos',louange:'Louange & chants',visite:'Cultes & visite',medias:'Photos & vidéos',jeux:'Jeux bibliques',annonces:'Annonces',priere:'Demande de prière',dons:'Dons',membres:'Espace membres'};
-  var BASE=document.title,current=null;
-  document.documentElement.classList.add('spa');
-  function resolve(h){
-    h=decodeURIComponent((h||'').replace(/^#/,''));
-    if(!h)return{space:'accueil'};
-    if(h==='contact')return{space:null,target:'contact'};
-    var sp=ALIAS[h]||h;
-    if(SPACES.indexOf(sp)<0)return{space:'accueil'};
-    return{space:sp,target:sp!==h&&document.getElementById(h)?h:null};
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+  var sections=navLinks.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+  var backTop=document.getElementById('back-top');
+
+  function updateScrollUI(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(backTop)backTop.classList.toggle('show',y>500);
+    var pos=y+160,activeId='';
+    sections.forEach(function(sec){
+      if(sec.offsetTop<=pos)activeId=sec.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active-sec',a.getAttribute('href')==='#'+activeId);
+    });
   }
-  function show(h){
-    var r=resolve(h),changed=false;
-    if(r.space&&r.space!==current){
-      current=r.space;changed=true;
-      Array.prototype.forEach.call(document.querySelectorAll('[data-space]'),function(s){s.classList.toggle('space-on',s.getAttribute('data-space')===current)});
-      Array.prototype.forEach.call(document.querySelectorAll('#nav a[data-go]'),function(a){
-        if(a.getAttribute('data-go')===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-      });
-      document.title=LABEL[current]?LABEL[current]+' — Centre Œuvre Évangélique':BASE;
-    }
-    var t=r.target?document.getElementById(r.target):null;
-    if(t){requestAnimationFrame(function(){t.scrollIntoView({behavior:'smooth',block:'start'})});}
-    else if(changed){window.scrollTo({top:0,behavior:'instant'});}
-  }
-  window.COENav={
-    go:function(id){
-      if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id)}catch(e){location.hash='#'+id;return}}
-      show(id);
-    },
-    current:function(){return current}
+  window.addEventListener('scroll',updateScrollUI,{passive:true});
+  updateScrollUI();
+  if(backTop)backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  window.COEScrollTo=function(id){
+    var el=document.getElementById(id);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  window.addEventListener('hashchange',function(){show(location.hash)});
-  window.addEventListener('popstate',function(){show(location.hash)});
-  show(location.hash);
 })();
 </script>
 
@@ -1566,7 +1541,7 @@ function applyThemeAndBrand(){
   if(aboutImg&&aboutUrl&&aboutImg.getAttribute('src')!==aboutUrl)aboutImg.src=aboutUrl;
 }
 
-/* ---- Interactions Fine Acts : Color-changing Hero, Filter System, Accordion, Combination Wheel ---- */
+/* ---- Interactions Fine Acts ---- */
 document.addEventListener('click',function(e){
   var dot=e.target.closest('.mood-dot');
   if(dot){
@@ -2373,14 +2348,14 @@ function showTab(login){
 }
 $('#tab-login').addEventListener('click', () => showTab(true));
 $('#tab-signup').addEventListener('click', () => showTab(false));
-const goAuth = (block) => { window.COENav.go('membres'); setTimeout(() => $('#auth-card').scrollIntoView({behavior:'smooth', block: block || 'start'}), 80); };
+const goAuth = (block) => { $('#auth-card').scrollIntoView({behavior:'smooth', block: block || 'center'}); };
 $('#lock-btn').addEventListener('click', () => { showTab(true); goAuth('center'); });
 
 function activateAdminEditor(user) {
   window.COE.setUser(user, true);
   window.COE.setEdit(true);
   window.COE.toast('Mode éditeur activé. Cliquez sur les textes ou utilisez les boutons +, ✎ et ✕.');
-  window.COENav.go('accueil');
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 let openEditorAfterAuth = false;
