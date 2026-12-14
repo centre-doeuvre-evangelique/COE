@@ -6,7 +6,10 @@
 <title>Centre Œuvre Évangélique — COE</title>
 <meta name="description" content="Centre Œuvre Évangélique (COE) : cultes, louange, équipe pastorale, prière, annonces et espace membres.">
 <link rel="canonical" href="https://coe.com/">
-<link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
+<link id="coe-favicon" rel="icon" type="image/jpeg" sizes="96x96" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
+<link id="coe-shortcut-icon" rel="shortcut icon" type="image/jpeg" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_96/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
+<link id="coe-apple-icon" rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/wmgnstoi/image/upload/f_auto,q_auto,w_180/WhatsApp Image 2026-12-06 at 00.04.42.jpeg">
+<meta name="theme-color" content="#0f172a">
 
 <script>
   document.documentElement.classList.add('coe-hydrating');
@@ -19,480 +22,489 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
 
 <style>
   :root {
-    --coe-red: #E10600;
-    --coe-blue: #1D29D8;
-    --coe-green: #009E6B;
-    --coe-pink: #C819B8;
-    --coe-ink: #0F172A;
-    --coe-paper: #FFFFFF;
-    --coe-soft: #F8FAFC;
-    --coe-line: #E2E8F0;
-    --coe-muted: #475569;
+    --night: #0f172a;
+    --night2: #1e293b;
+    --cream: #fdfbf7;
+    --soft: #f8fafc;
+    --ink: #334155;
+    --muted: #64748b;
+    --gold: #d97706;
+    --gold-light: #fbbf24;
+    --line: #e2e8f0;
 
-    --fa-yellow: var(--coe-green);
-    --fa-mint: var(--coe-green);
-    --fa-blue: var(--coe-blue);
-    --fa-pink: var(--coe-pink);
-    --fa-cream: var(--coe-soft);
-    --fa-white: var(--coe-paper);
-    --ink: var(--coe-ink);
-    --muted: var(--coe-muted);
-    --gold: var(--coe-red);
-    --gold-light: var(--coe-green);
-    --night: #0B1020;
-    --night2: #141C33;
-    --cream: var(--coe-soft);
+    /* Aliases de compatibilité avec le premier code */
+    --coe-red: var(--gold);
+    --coe-blue: var(--gold);
+    --coe-green: #10b981;
+    --coe-pink: var(--gold-light);
+    --coe-ink: #0f172a;
+    --coe-paper: #ffffff;
+    --coe-soft: var(--cream);
+    --coe-line: var(--line);
+    --coe-muted: var(--muted);
 
-    --radius: 12px;
-    --radius-sm: 8px;
-    --sec-pad: 72px;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --sec-pad: 80px;
     --base-fs: 16px;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.09);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.14);
     --hh: 72px;
-    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Playfair Display', Georgia, serif;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 16px); }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 14px); }
   body {
     margin: 0;
-    background: var(--coe-paper);
-    color: var(--coe-ink);
+    background: var(--night);
+    color: #f8fafc;
     font-family: var(--font-body);
     font-size: var(--base-fs);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     padding-bottom: 84px;
     overflow-x: hidden;
+    transition: opacity .25s ease, background-color .25s ease, color .25s ease;
   }
   h1, h2, h3, h4, p { margin: 0; }
-  h1, h2, h3 { font-family: var(--font-heading); line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; }
+  h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; font-weight: 600; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
   button { font-family: inherit; }
-  :focus-visible { outline: 2px solid var(--coe-blue); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
 
+  /* Loader */
   html.coe-hydrating body { opacity: 0; }
   #coe-loader {
     position: fixed; inset: 0; z-index: 9999;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    background: var(--coe-paper); color: var(--coe-ink); transition: opacity .2s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background: var(--night); color: #fff; transition: opacity .3s ease;
   }
   #coe-loader.hide { opacity: 0; pointer-events: none; }
   html:not(.coe-hydrating) #coe-loader { display: none; }
   .spin {
-    width: 34px; height: 34px;
-    border: 3px solid var(--coe-line); border-top-color: var(--coe-red);
-    border-radius: 50%; animation: spin .75s linear infinite;
+    width: 42px; height: 42px;
+    border: 3px solid rgba(251, 191, 36, .25); border-top-color: var(--gold-light);
+    border-radius: 50%; animation: spin 1s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* Structure */
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  .sec { padding: var(--sec-pad) 0; border-bottom: 1px solid var(--coe-line); position: relative; }
-  .sec-white { background: var(--coe-paper); }
-  .sec-soft { background: var(--coe-soft); }
-  .sec-dark { background: var(--night); color: #F8FAFC; border-bottom-color: rgba(255,255,255,.08); }
-  .sec-dark .lead { color: #CBD5E1; }
-  .sec-dark .note { color: #94A3B8; }
-  .grid { display: grid; gap: 22px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .sec { padding: var(--sec-pad) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); position: relative; }
+  .sec-white { background: var(--cream); color: var(--ink); border-bottom-color: var(--line); }
+  .sec-soft { background: var(--soft); color: var(--ink); border-bottom-color: var(--line); }
+  .sec-dark { background: var(--night); color: #f8fafc; border-bottom-color: rgba(255, 255, 255, 0.07); }
+  .sec-white h2, .sec-white h3, .sec-soft h2, .sec-soft h3 { color: #0f172a; }
+  .sec-dark .lead { color: #cbd5e1; }
+  .sec-dark .note { color: #94a3b8; }
+  .grid { display: grid; gap: 24px; }
   .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); }
-  .flex { display: flex; align-items: center; gap: 10px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .flex { display: flex; align-items: center; gap: 12px; }
   .justify-between { justify-content: space-between; }
   .wrap-flex { flex-wrap: wrap; }
   .hidden-sec { display: none !important; }
-  .sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
 
-  /* Header & Menu Burger fiable */
+  /* Header & Menu Burger */
   .hd {
     position: sticky; top: 0; z-index: 500;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--coe-line);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     min-height: var(--hh);
     display: flex; align-items: center;
   }
- /* Correctif bouton 3 traits et menu mobile */
   .hd-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 10px 18px;
-    gap: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px 20px; gap: 12px;
     position: relative;
   }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 16px; color: #fff; flex-shrink: 0; }
+  .brand-title { display: block; font-weight: 700; color: #fff; line-height: 1.2; }
+  .brand-sub { display: block; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); margin-top: 2px; }
+  .logo-box {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    color: #0f172a; font-weight: 800; font-size: 20px; flex-shrink: 0; overflow: hidden;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+  .nav-desktop { display: flex; gap: 2px; align-items: center; flex-wrap: nowrap; }
+  .nav-desktop a {
+    font-size: 13px; font-weight: 500; color: #cbd5e1;
+    padding: 7px 10px; border-radius: 99px; white-space: nowrap; transition: all .15s;
+  }
+  .nav-desktop a:hover { color: var(--gold-light); background: rgba(251, 191, 36, 0.12); }
+
   .hd-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 700;
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; z-index: 700;
   }
   .burger {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    background: var(--coe-soft);
-    border: 1px solid #CBD5E1;
-    border-radius: 10px;
-    color: var(--coe-ink);
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    position: relative;
-    z-index: 800;
-    pointer-events: auto;
-    touch-action: manipulation;
+    display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px; color: #fff;
+    font-size: 21px; font-weight: 700; line-height: 1;
+    cursor: pointer; position: relative; z-index: 800;
+    pointer-events: auto; touch-action: manipulation;
   }
-  .burger:active {
-    transform: scale(0.97);
-  }
+  .burger:active { transform: scale(0.97); }
   .burger[aria-expanded="true"] {
-    background: var(--coe-blue);
-    color: #FFFFFF;
-    border-color: var(--coe-blue);
+    background: var(--gold); color: #fff; border-color: var(--gold);
   }
 
   @media (max-width: 1160px) {
-    .burger {
-      display: inline-flex;
-    }
+    .burger { display: inline-flex; }
     .nav-desktop {
-      display: none;
-      position: fixed;
-      top: var(--hh);
-      left: 0;
-      right: 0;
-      background: var(--coe-paper);
-      flex-direction: column;
-      align-items: stretch;
-      gap: 4px;
-      padding: 14px 20px 24px;
-      border-bottom: 1px solid var(--coe-line);
+      display: none; position: fixed; top: var(--hh); left: 0; right: 0;
+      background: var(--night);
+      flex-direction: column; align-items: stretch; gap: 4px;
+      padding: 16px 24px 28px;
+      border-bottom: 1px solid #334155;
       box-shadow: var(--shadow-md);
-      max-height: calc(100vh - var(--hh));
-      overflow-y: auto;
-      z-index: 650;
+      max-height: calc(100vh - var(--hh)); overflow-y: auto; z-index: 650;
     }
     .nav-desktop.open,
-    .nav-desktop.is-open {
-      display: flex !important;
-    }
-    .nav-desktop a:not(.btn) {
-      padding: 12px 14px;
-      font-size: 15px;
-      border-radius: 8px;
-    }
+    .nav-desktop.is-open { display: flex !important; }
+    .nav-desktop a:not(.btn) { padding: 12px 14px; font-size: 15px; border-radius: 10px; }
   }
-  /* Boutons */
+
+  /* Boutons style pilule (Design 2) */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13.5px;
-    cursor: pointer; transition: opacity .15s, transform .15s, background-color .15s;
-    border: 1px solid transparent; background: var(--coe-paper); color: var(--coe-ink);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 99px; font-weight: 600; font-size: 13.5px;
+    cursor: pointer; transition: all .2s; border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.08); color: #fff;
     touch-action: manipulation;
   }
-  .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: .96; }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
-  .btn-red { background: var(--coe-red); color: #FFFFFF; }
-  .btn-blue { background: var(--coe-blue); color: #FFFFFF; }
-  .btn-green { background: var(--coe-green); color: #FFFFFF; }
-  .btn-pink { background: var(--coe-pink); color: #FFFFFF; }
-  .btn-gold { background: var(--coe-red); color: #FFFFFF; }
-  .btn-mint { background: var(--coe-green); color: #FFFFFF; }
-  .btn-dark { background: var(--coe-ink); color: #FFFFFF; }
-  .btn-outline { background: var(--coe-paper); color: var(--coe-ink); border-color: #CBD5E1; }
-  .btn-outline:hover:not(:disabled) { background: var(--coe-soft); }
-  .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+  .btn-red, .btn-gold { background: var(--gold); color: #fff; }
+  .btn-red:hover:not(:disabled), .btn-gold:hover:not(:disabled) {
+    background: var(--gold-light); color: #0f172a; box-shadow: 0 4px 14px rgba(217, 119, 6, .4);
+  }
+  .btn-blue { background: var(--night2); color: var(--gold-light); border-color: rgba(251, 191, 36, .35); }
+  .btn-blue:hover:not(:disabled) { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .btn-green, .btn-mint { background: #10b981; color: #0f172a; font-weight: 700; }
+  .btn-green:hover:not(:disabled), .btn-mint:hover:not(:disabled) { background: #34d399; }
+  .btn-pink { background: var(--gold-light); color: #0f172a; }
+  .btn-dark { background: #020617; color: #fff; border-color: #334155; }
+  .btn-outline { background: transparent; border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
+  .btn-outline:hover:not(:disabled) { border-color: var(--gold-light); color: var(--gold-light); background: rgba(255, 255, 255, .05); }
+  .sec-white .btn-outline, .sec-soft .btn-outline { border-color: #cbd5e1; color: var(--ink); background: #fff; }
+  .sec-white .btn-outline:hover:not(:disabled), .sec-soft .btn-outline:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: #fffbeb; }
+  .sec-white .btn-blue, .sec-soft .btn-blue { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .sec-white .btn-blue:hover:not(:disabled), .sec-soft .btn-blue:hover:not(:disabled) { background: var(--gold-light); color: #0f172a; }
+  .btn-sm { padding: 8px 15px; font-size: 12.5px; }
 
   /* Hero */
   .hero {
-    background: linear-gradient(180deg, var(--coe-soft) 0%, var(--coe-paper) 100%);
-    border-bottom: 1px solid var(--coe-line);
-    padding: 52px 0 60px;
+    min-height: 78vh; display: flex; align-items: center; position: relative; overflow: hidden;
+    background: radial-gradient(circle at top right, var(--night2), var(--night));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 64px 0 68px;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -12%; right: -10%; width: 52vw; height: 52vw;
+    background: radial-gradient(circle, rgba(217, 119, 6, .18), transparent 70%);
+    border-radius: 50%; pointer-events: none;
   }
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-    color: var(--coe-blue); background: rgba(29, 41, 216, 0.08); border: 1px solid rgba(29, 41, 216, 0.18);
-    padding: 4px 10px; border-radius: 99px; margin-bottom: 12px;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 12px;
   }
-  .sec-dark .eyebrow { background: rgba(255,255,255,.08); color: #93C5FD; border-color: rgba(255,255,255,.14); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr); gap: 32px; align-items: center; }
+  .sec-white .eyebrow, .sec-soft .eyebrow { color: var(--gold); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr); gap: 36px; align-items: center; position: relative; z-index: 2; }
   @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
-  .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); color: var(--coe-ink); margin-bottom: 14px; }
-  .hero h1 span.accent { color: var(--coe-red); }
-  .lead { font-size: 16px; color: var(--coe-muted); max-width: 640px; }
+  .hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.8rem); color: #fff; margin-bottom: 18px; }
+  .hero h1 span.accent { color: var(--gold-light); font-style: normal; }
+  .lead { font-size: 16.5px; color: #cbd5e1; max-width: 640px; }
+  .sec-white .lead, .sec-soft .lead { color: var(--muted); }
   .verse-pill {
-    margin-top: 18px; background: var(--coe-paper); border: 1px solid var(--coe-line);
-    border-left: 4px solid var(--coe-blue); border-radius: var(--radius-sm);
-    padding: 13px 16px; font-size: 14px; color: var(--coe-ink); max-width: 620px;
+    margin-top: 22px; padding: 14px 18px; border-radius: 14px;
+    background: rgba(255, 255, 255, .04); border-left: 3px solid var(--gold-light);
+    font-style: italic; color: #e2e8f0; font-size: 14.5px; max-width: 640px;
   }
-  .verse-pill b { color: var(--coe-red); margin-left: 6px; font-weight: 700; }
+  .verse-pill b { font-style: normal; color: var(--gold-light); margin-left: 6px; font-weight: 700; }
   .hero-card {
-    background: var(--coe-paper); border: 1px solid var(--coe-line); border-radius: var(--radius);
-    padding: 10px; box-shadow: var(--shadow-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px; padding: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
   }
-  .hero-card img { width: 100%; height: 290px; object-fit: cover; border-radius: var(--radius-sm); }
-  .hero-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 4px 2px; font-size: 13px; font-weight: 600; }
-  .badge-pill { background: var(--coe-soft); border: 1px solid var(--coe-line); border-radius: 99px; padding: 3px 10px; font-size: 11.5px; color: var(--coe-ink); }
+  .hero-card img { width: 100%; height: 300px; object-fit: cover; border-radius: 14px; }
+  .hero-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 6px 4px; font-size: 13px; font-weight: 600; color: #e2e8f0; }
+  .badge-pill { background: rgba(251, 191, 36, .15); border: 1px solid rgba(251, 191, 36, .35); border-radius: 99px; padding: 4px 12px; font-size: 11.5px; color: var(--gold-light); }
 
   /* Prochain culte */
   .next-service-widget {
-    background: var(--coe-paper); border: 1px solid var(--coe-line); box-shadow: var(--shadow);
-    border-radius: var(--radius); padding: 16px 20px; margin-top: 32px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+    position: relative; z-index: 2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+    border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px;
+    padding: 22px 26px; margin-top: 38px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 22px;
+    backdrop-filter: blur(10px);
   }
   .ns-date {
-    text-align: center; min-width: 72px;
-    background: var(--coe-soft); border: 1px solid var(--coe-line);
-    border-radius: var(--radius-sm); padding: 9px 12px;
+    text-align: center; min-width: 84px;
+    background: rgba(0, 0, 0, .3); border: 1px solid rgba(251, 191, 36, .25);
+    border-radius: 14px; padding: 11px 14px;
   }
-  .ns-day { font-family: var(--font-heading); font-size: 24px; font-weight: 800; color: var(--coe-red); line-height: 1; }
-  .ns-month { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--coe-muted); margin-top: 3px; }
-  .ns-info h3 { font-size: 17.5px; margin-bottom: 2px; }
+  .ns-day { font-size: 30px; font-weight: 800; color: var(--gold-light); line-height: 1; }
+  .ns-month { font-size: 11.5px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: #cbd5e1; margin-top: 4px; }
+  .ns-info h3 { font-size: 20px; margin-bottom: 4px; color: #fff; }
   .ns-timer {
     margin-left: auto; font-family: ui-monospace, monospace;
-    background: var(--coe-ink); color: #FFFFFF;
-    padding: 8px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+    background: rgba(0, 0, 0, .38); border: 1px solid rgba(251, 191, 36, .28);
+    padding: 10px 16px; border-radius: 12px; color: var(--gold-light);
+    font-size: 13.5px; font-weight: 700;
   }
-  @media (max-width: 720px) { .ns-timer { margin-left: 0; } }
+  @media (max-width: 720px) { .ns-timer { margin-left: 0; width: 100%; text-align: center; } }
 
   /* Cartes & Édition */
   .card {
-    background: var(--coe-paper); color: var(--coe-ink);
-    border-radius: var(--radius); padding: 20px;
-    border: 1px solid var(--coe-line); box-shadow: var(--shadow);
+    background: #fff; color: var(--ink);
+    border-radius: var(--radius); padding: 24px;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
     position: relative;
   }
-  .sec-dark .card { background: var(--night2); color: #F8FAFC; border-color: rgba(255,255,255,.12); }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0, 0, 0, .09); }
+  .sec-dark .card { background: var(--night2); color: #f8fafc; border-color: rgba(255, 255, 255, .1); }
 
   body.editing [data-editable-box] {
-    outline: 2px dashed var(--coe-blue);
+    outline: 2px dashed rgba(251, 191, 36, .85);
     outline-offset: 4px;
     position: relative;
   }
   body.editing .coe-box-tools { display: inline-flex !important; }
   body.editing .coe-resize-handle { display: block !important; }
 
-  .coe-box-tools {
-    display: none; position: absolute; top: 8px; left: 8px; z-index: 25; gap: 6px;
-  }
+  .coe-box-tools { display: none; position: absolute; top: 8px; left: 8px; z-index: 25; gap: 6px; }
   .coe-drag-btn {
-    background: var(--coe-blue); color: #fff; border: none;
-    border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+    background: var(--gold); color: #fff; border: none;
+    border-radius: 8px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;
     cursor: grab; box-shadow: var(--shadow);
   }
   .coe-drag-btn:active { cursor: grabbing; }
   .coe-resize-handle {
     display: none; position: absolute; right: 4px; bottom: 4px; width: 16px; height: 16px;
-    background: var(--coe-red); border: 2px solid #fff; border-radius: 4px;
+    background: var(--gold-light); border: 2px solid #0f172a; border-radius: 4px;
     cursor: nwse-resize; z-index: 30;
   }
 
   /* Filtres, actualités, méditation, accordéon */
-  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
   .filter-pill {
-    background: var(--coe-paper); color: var(--coe-muted);
-    border: 1px solid var(--coe-line); padding: 6px 14px;
-    border-radius: 99px; font-weight: 600; font-size: 13px; cursor: pointer;
+    background: #fff; color: var(--muted);
+    border: 1px solid var(--line); padding: 7px 16px;
+    border-radius: 99px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all .15s;
   }
-  .filter-pill.active, .filter-pill:hover { background: var(--coe-blue); color: #fff; border-color: var(--coe-blue); }
+  .filter-pill.active, .filter-pill:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
   .news-card {
-    background: var(--coe-paper); border-radius: var(--radius); overflow: hidden;
-    border: 1px solid var(--coe-line); box-shadow: var(--shadow);
-    display: flex; flex-direction: column; position: relative;
+    background: #fff; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; position: relative; transition: transform .2s, box-shadow .2s;
   }
-  .news-thumb { position: relative; height: 170px; background: var(--coe-soft); overflow: hidden; }
+  .news-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0, 0, 0, .09); }
+  .news-thumb { position: relative; height: 180px; background: var(--night2); overflow: hidden; }
   .news-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .badge-urgent {
     position: absolute; top: 10px; right: 10px;
-    background: var(--coe-red); color: #fff;
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    background: var(--gold); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 99px;
   }
-  .news-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .news-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; color: var(--ink); }
 
   .wheel-box {
-    background: var(--coe-soft); border: 1px solid var(--coe-line);
-    border-radius: var(--radius); padding: 22px; margin-top: 28px;
+    background: var(--night); color: #f8fafc; border: 1px solid rgba(251, 191, 36, .25);
+    border-radius: 20px; padding: 24px 28px; margin-top: 32px;
     display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, .12);
   }
-  .wheel-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
-  .wheel-tag { padding: 3px 10px; border-radius: 99px; background: var(--coe-paper); border: 1px solid var(--coe-line); font-weight: 700; font-size: 12px; color: var(--coe-blue); }
+  .wheel-box h3 { color: #fff !important; }
+  .wheel-box #wheel-text { color: #e2e8f0 !important; font-style: italic; }
+  .wheel-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .wheel-tag { padding: 4px 12px; border-radius: 99px; background: rgba(251, 191, 36, .14); border: 1px solid rgba(251, 191, 36, .3); font-weight: 700; font-size: 12px; color: var(--gold-light) !important; }
 
-  .coe-accordion { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-  .acc-item { background: var(--coe-paper); border: 1px solid var(--coe-line); border-radius: var(--radius-sm); overflow: hidden; }
+  .coe-accordion { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .acc-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .acc-btn {
-    width: 100%; text-align: left; background: none; border: none; padding: 12px 16px;
-    font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; color: var(--coe-ink);
+    width: 100%; text-align: left; background: none; border: none; padding: 13px 16px;
+    font-family: var(--font-heading); font-weight: 600; font-size: 15.5px; color: #0f172a;
     display: flex; justify-content: space-between; align-items: center; cursor: pointer;
   }
-  .acc-btn:hover { background: var(--coe-soft); }
-  .acc-panel { padding: 10px 16px 14px; font-size: 14px; color: var(--coe-muted); display: none; border-top: 1px solid var(--coe-line); }
+  .acc-btn:hover { background: #fffbeb; }
+  .acc-panel { padding: 10px 16px 15px; font-size: 14px; color: var(--muted); display: none; border-top: 1px solid var(--line); }
   .acc-item.open .acc-panel { display: block; }
-  .acc-item.open .acc-ico { transform: rotate(45deg); }
+  .acc-item.open .acc-ico { transform: rotate(45deg); color: var(--gold); }
   .acc-ico { font-size: 18px; font-weight: 700; transition: transform .2s; }
 
   /* Pastors & Louange */
   .pastor-card { display: flex; flex-direction: column; height: 100%; }
-  .pastor-photo { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; margin-bottom: 12px; border: 1px solid var(--coe-line); }
-  .pastor-ph { display: flex; align-items: center; justify-content: center; font-size: 26px; background: var(--coe-soft); }
-  .pastor-role { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--coe-blue); margin-bottom: 4px; }
-  .pastor-meta { margin-top: auto; padding-top: 10px; font-size: 12.5px; color: var(--coe-muted); font-weight: 600; }
+  .pastor-photo { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; margin-bottom: 14px; border: 2px solid rgba(217, 119, 6, .35); }
+  .pastor-ph { display: flex; align-items: center; justify-content: center; font-size: 32px; background: #fef3c7; }
+  .pastor-role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); margin-bottom: 6px; }
+  .pastor-meta { margin-top: auto; padding-top: 12px; font-size: 12.5px; color: var(--gold); font-weight: 600; }
 
   .song-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .song-card.is-playing { border-color: var(--coe-green); box-shadow: 0 0 0 2px rgba(0, 158, 107, .25); }
-  .song-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.1); color: #93C5FD; width: fit-content; }
-  .song-lyrics { font-size: 13.5px; color: #E2E8F0; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-sm); padding: 12px; white-space: pre-line; }
+  .song-card.is-playing { border-color: var(--gold-light); box-shadow: 0 0 0 2px rgba(251, 191, 36, .35); }
+  .song-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 4px 11px; border-radius: 99px; background: rgba(251, 191, 36, .14); color: var(--gold-light); width: fit-content; }
+  .song-lyrics { font-size: 13.5px; color: #e2e8f0; background: rgba(15, 23, 42, .65); border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; padding: 12px 14px; white-space: pre-line; }
 
   #audio-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 860;
-    background: var(--night); color: #fff; border-top: 1px solid rgba(255,255,255,.14);
+    background: rgba(15, 23, 42, .96); backdrop-filter: blur(12px); color: #fff;
+    border-top: 1px solid rgba(251, 191, 36, .35);
     padding: 10px 20px; display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, .35);
   }
   #audio-bar.active { display: flex; }
+  #ab-title { color: var(--gold-light) !important; }
 
   /* Schedule & Forms */
-  .slot .row { display: flex; justify-content: space-between; gap: 10px; font-size: 16.5px; }
-  .slot .tg { background: var(--coe-soft); border: 1px solid var(--coe-line); color: var(--coe-red); padding: 2px 10px; border-radius: 99px; font-weight: 700; font-size: 13px; }
-  .slot .prochain { display: none; position: absolute; top: -10px; right: 14px; background: var(--coe-green); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; }
+  .slot .row { display: flex; justify-content: space-between; gap: 10px; font-size: 17px; }
+  .slot .tg { background: rgba(217, 119, 6, .14); border: 1px solid rgba(217, 119, 6, .3); color: var(--gold); padding: 2px 11px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+  .slot .prochain { display: none; position: absolute; top: -10px; right: 14px; background: var(--gold-light); color: #0f172a; font-size: 11px; font-weight: 800; padding: 3px 11px; border-radius: 99px; }
   .slot.next .prochain { display: block; }
-  label { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; }
   input, select, textarea {
-    font: inherit; background: var(--coe-paper); color: var(--coe-ink);
-    border: 1px solid #CBD5E1; border-radius: var(--radius-sm); padding: 9px 12px; width: 100%;
+    font: inherit; background: #fff; color: #0f172a;
+    border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 13px; width: 100%;
   }
-  .sec-dark input, .sec-dark select, .sec-dark textarea { background: var(--night); color: #fff; border-color: rgba(255,255,255,.2); }
+  .sec-dark input, .sec-dark select, .sec-dark textarea,
+  .modal-box input, .modal-box select, .modal-box textarea {
+    background: var(--night); color: #fff; border-color: #475569;
+  }
   .f2 { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
   @media (max-width: 520px) { .f2 { grid-template-columns: 1fr; } }
-  .form-stack { display: flex; flex-direction: column; gap: 13px; }
-  .err { color: var(--coe-red); font-size: 13px; font-weight: 600; min-height: 18px; }
-  .note { font-size: 12.5px; color: var(--coe-muted); }
+  .form-stack { display: flex; flex-direction: column; gap: 14px; }
+  .err { color: #f87171; font-size: 13px; font-weight: 600; min-height: 18px; }
+  .note { font-size: 12.5px; color: var(--muted); }
 
   /* Gallery & Games */
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-  .gallery-item { aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; background: var(--coe-soft); border: 1px solid var(--coe-line); }
-  .gallery-item img, .gallery-item video { width: 100%; height: 100%; object-fit: cover; }
-  .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35); color: #fff; font-size: 34px; pointer-events: none; }
-  .del-btn { position: absolute; top: 8px; right: 8px; background: var(--coe-red); color: #fff; border: none; border-radius: 50%; width: 26px; height: 26px; font-weight: 700; cursor: pointer; display: none; z-index: 15; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .gallery-item { aspect-ratio: 1; border-radius: 14px; overflow: hidden; position: relative; cursor: pointer; background: var(--night); border: 1px solid var(--line); }
+  .gallery-item img, .gallery-item video { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.05); }
+  .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .35); color: #fff; font-size: 38px; pointer-events: none; }
+  .del-btn { position: absolute; top: 8px; right: 8px; background: #dc2626; color: #fff; border: none; border-radius: 50%; width: 26px; height: 26px; font-weight: 700; cursor: pointer; display: none; z-index: 15; }
   body.editing .del-btn { display: block; }
 
-  .quiz-container { background: var(--coe-paper); border-radius: var(--radius); padding: 24px; max-width: 820px; margin: 0 auto; box-shadow: var(--shadow); border: 1px solid var(--coe-line); color: var(--coe-ink); }
-  .opt { text-align: left; padding: 12px 14px; border: 1px solid var(--coe-line); border-radius: var(--radius-sm); background: var(--coe-soft); font-weight: 600; font-size: 14px; cursor: pointer; color: var(--coe-ink); }
-  .opt:hover:not(:disabled) { border-color: var(--coe-blue); background: #EFF6FF; }
-  .opt.correct { background: #DCFCE7; border-color: var(--coe-green); }
-  .opt.wrong { background: #FEE2E2; border-color: var(--coe-red); }
-  .chip { padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: var(--coe-soft); border: 1px solid var(--coe-line); }
-  .q-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-container { background: #fff; border-radius: 20px; padding: 28px; max-width: 820px; margin: 0 auto; box-shadow: 0 20px 40px rgba(0, 0, 0, .08); border: 1px solid var(--line); color: var(--ink); }
+  .opt { text-align: left; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 12px; background: #fff; font-weight: 600; font-size: 14.5px; cursor: pointer; color: var(--ink); transition: all .15s; }
+  .opt:hover:not(:disabled) { border-color: var(--gold); background: #fffbeb; }
+  .opt.correct { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+  .opt.wrong { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+  .chip { padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: #f1f5f9; color: #475569; }
+  .q-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 600px) { .q-opts-grid { grid-template-columns: 1fr; } }
 
-  .game-panel { background: var(--coe-paper); color: var(--coe-ink); border: 1px solid var(--coe-line); box-shadow: var(--shadow); border-radius: var(--radius); padding: 20px; }
-  .game-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .game-btn { border: 1px solid #CBD5E1; background: var(--coe-soft); color: var(--coe-ink); padding: 8px 13px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; }
-  .game-btn:hover { background: #E2E8F0; }
-  .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(48px, 1fr)); gap: 8px; max-width: 380px; margin-top: 12px; }
-  .memory-card { min-height: 56px; border-radius: var(--radius-sm); border: 1px solid #CBD5E1; background: var(--coe-soft); color: var(--coe-ink); font-size: 20px; font-weight: 700; cursor: pointer; }
-  .memory-card.open, .memory-card.done { background: #EFF6FF; border-color: var(--coe-blue); }
+  .game-panel { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 18px; padding: 22px; }
+  .game-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .game-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink); padding: 10px 15px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  .game-btn:hover { border-color: var(--gold); background: #fffbeb; }
+  .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(50px, 1fr)); gap: 9px; max-width: 400px; margin-top: 14px; }
+  .memory-card { min-height: 62px; border-radius: 10px; border: 0; background: var(--night2); color: #fff; font-size: 22px; font-weight: 700; cursor: pointer; transition: transform .15s, background-color .2s; }
+  .memory-card.open, .memory-card.done { background: #fef3c7; color: #78350f; }
   .video-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
-  .video-post { background: var(--coe-paper); color: var(--coe-ink); border: 1px solid var(--coe-line); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  .video-post { background: #0b1120; color: #f8fafc; border: 1px solid #334155; box-shadow: var(--shadow); border-radius: 14px; overflow: hidden; }
   .video-post video { display: block; width: 100%; max-height: 280px; background: #000; }
   .video-post-body { padding: 14px; }
 
   /* Donations & Members */
-  .don-icon { font-size: 22px; }
-  .don-name { background: rgba(255,255,255,.08); color: #93C5FD; padding: 3px 10px; border-radius: 99px; font-weight: 700; font-size: 12px; }
-  .don-number { font-size: 17.5px; font-weight: 700; font-family: ui-monospace, monospace; }
-  .verse { background: var(--night2); color: #F8FAFC; border-left: 4px solid var(--coe-green); border-radius: var(--radius-sm); padding: 14px 18px; font-size: 14px; max-width: 680px; margin-top: 24px; }
-  .verse b { color: #34D399; }
-  .stat-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--coe-soft); border: 1px solid var(--coe-line); color: var(--coe-ink); padding: 7px 14px; border-radius: 99px; font-weight: 700; font-size: 13px; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 16px; background: var(--coe-soft); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--coe-line); }
-  .tab { flex: 1; padding: 8px; border-radius: 6px; background: transparent; border: none; color: var(--coe-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
-  .tab.active { background: var(--coe-paper); color: var(--coe-ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .avatar-circle { width: 52px; height: 52px; border-radius: 50%; background: var(--coe-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0; }
-  .chat-box { display: flex; flex-direction: column; height: 420px; }
-  .chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--coe-soft); border-radius: var(--radius-sm); border: 1px solid var(--coe-line); margin-bottom: 10px; color: var(--coe-ink); }
-  .msg { max-width: 82%; padding: 9px 13px; border-radius: var(--radius); background: #fff; border: 1px solid var(--coe-line); font-size: 14px; align-self: flex-start; }
-  .msg.me { align-self: flex-end; background: #EFF6FF; border-color: #BFDBFE; }
-  .msg .who { font-size: 11px; font-weight: 700; color: var(--coe-muted); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+  .don-icon { font-size: 28px; }
+  .don-name { background: rgba(251, 191, 36, .14); color: var(--gold-light); padding: 4px 11px; border-radius: 99px; font-weight: 700; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .don-number { font-size: 19px; font-weight: 800; font-family: ui-monospace, monospace; }
+  .verse { background: var(--night2); color: #e2e8f0; border-left: 4px solid var(--gold-light); border-radius: 12px; padding: 16px 20px; font-size: 14.5px; font-style: italic; max-width: 680px; margin-top: 28px; }
+  .verse b { color: var(--gold-light); font-style: normal; }
+  .stat-chip { display: inline-flex; align-items: center; gap: 8px; background: rgba(217, 119, 6, .12); border: 1px solid rgba(217, 119, 6, .35); color: var(--gold); padding: 9px 18px; border-radius: 99px; font-weight: 700; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tab { flex: 1; padding: 10px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--ink); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .tab.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .avatar-circle { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; flex-shrink: 0; }
+  .chat-box { display: flex; flex-direction: column; height: 440px; }
+  .chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #0b1120; border-radius: 12px; border: 1px solid #334155; margin-bottom: 12px; color: #f8fafc; }
+  .msg { max-width: 82%; padding: 9px 14px; border-radius: 14px; background: var(--night2); border: 1px solid #334155; font-size: 14px; align-self: flex-start; color: #f8fafc; }
+  .msg.me { align-self: flex-end; background: var(--gold); border-color: var(--gold); color: #fff; }
+  .msg .who { font-size: 11px; font-weight: 700; color: var(--gold-light); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+  .msg.me .who { color: rgba(255, 255, 255, .9); }
   .msg .txt { word-break: break-word; white-space: pre-wrap; }
   .msg-actions { margin-left: auto; display: inline-flex; gap: 4px; }
-  .msg-act { background: var(--coe-soft); color: var(--coe-ink); border: 1px solid var(--coe-line); border-radius: 4px; width: 20px; height: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
-  .chat-empty { color: var(--coe-muted); font-size: 13px; text-align: center; margin: auto; }
+  .msg-act { background: rgba(0, 0, 0, .25); color: #fff; border: none; border-radius: 6px; width: 22px; height: 22px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chat-empty { color: #64748b; font-size: 13.5px; text-align: center; margin: auto; }
   .chat-input-row { display: flex; gap: 8px; }
-  .chat-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: var(--coe-soft); color: var(--coe-ink); border-radius: var(--radius-sm); border: 1px dashed #CBD5E1; padding: 24px; }
-  #chat-status { font-size: 12px; color: var(--coe-red); min-height: 16px; margin-top: 4px; }
+  .chat-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: #0b1120; color: #94a3b8; border-radius: 12px; border: 1px dashed #334155; padding: 26px; }
+  #chat-status { font-size: 12px; color: #f87171; min-height: 16px; margin-top: 4px; }
 
   /* Modals & Barre Éditeur */
-  .modal-backdrop { position: fixed; inset: 0; z-index: 1500; background: rgba(15, 23, 42, .6); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 1500; background: rgba(2, 6, 23, .85); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-backdrop.active { display: flex; }
-  .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow: auto; background: var(--coe-paper); color: var(--coe-ink); border: 1px solid var(--coe-line); box-shadow: var(--shadow-md); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow: auto; background: var(--night); color: #f8fafc; border: 1px solid #334155; box-shadow: var(--shadow-md); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
   .modal-box.wide { max-width: 820px; }
-  .mh { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-weight: 800; font-size: 17px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-weight: 700; font-size: 18px; color: var(--gold-light); }
   .mf { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-  .b1 { background: var(--coe-blue); color: #fff; border: none; border-radius: var(--radius-sm); padding: 8px 16px; font-weight: 600; cursor: pointer; }
-  .b2 { background: var(--coe-soft); color: var(--coe-ink); border: 1px solid #CBD5E1; border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 600; cursor: pointer; }
-  #ms { font-size: 12.5px; color: var(--coe-blue); min-height: 16px; }
-  #media-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .b1 { background: #10b981; color: #0f172a; border: none; border-radius: 99px; padding: 9px 18px; font-weight: 700; cursor: pointer; }
+  .b2 { background: #334155; color: #fff; border: none; border-radius: 99px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+  #ms { font-size: 12.5px; color: #38bdf8; min-height: 16px; }
+  #media-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, .94); display: none; align-items: center; justify-content: center; padding: 20px; }
   #media-modal.active { display: flex; }
-  #mm-content img, #mm-content video { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-sm); }
-  .mm-close { position: fixed; top: 18px; right: 18px; color: #fff; background: rgba(255,255,255,.15); font-size: 18px; cursor: pointer; border: none; border-radius: 50%; width: 38px; height: 38px; font-weight: 700; z-index: 2001; }
+  #mm-content img, #mm-content video { max-width: 90vw; max-height: 85vh; border-radius: 10px; }
+  .mm-close { position: fixed; top: 20px; right: 20px; color: #0f172a; background: #fff; font-size: 18px; cursor: pointer; border: none; border-radius: 50%; width: 40px; height: 40px; font-weight: 800; z-index: 2001; }
   .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .tbl th { text-align: left; background: var(--coe-soft); padding: 8px 10px; border-bottom: 1px solid var(--coe-line); font-size: 12px; }
-  .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--coe-line); }
+  .tbl th { text-align: left; color: var(--gold-light); padding: 8px 10px; border-bottom: 1px solid #334155; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .tbl td { padding: 8px 10px; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
 
-  .ed { display: none; position: absolute; top: 8px; right: 8px; z-index: 25; gap: 4px; }
-  .ed button { background: var(--coe-ink); color: #fff; border: none; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  .ed { display: none; position: absolute; top: 10px; right: 10px; z-index: 25; gap: 5px; }
+  .ed button { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 9px; cursor: pointer; font-size: 12px; font-weight: 700; }
   body.editing .ed { display: flex; }
   .edbar { display: none; }
   body.editing .edbar { display: inline-flex; }
-  body.editing [data-k] { outline: 1.5px dashed var(--coe-blue); outline-offset: 2px; cursor: text; background: rgba(29, 41, 216, 0.05); border-radius: 4px; }
+  body.editing [data-k] { outline: 2px dashed rgba(251, 191, 36, .8); outline-offset: 3px; cursor: text; border-radius: 4px; }
 
   #coebar {
-    position: fixed; bottom: 16px; right: 16px; z-index: 900;
-    background: var(--night); color: #fff; padding: 9px 12px; border-radius: 12px;
-    display: none; gap: 6px; align-items: center; flex-wrap: wrap; max-width: 96vw;
-    box-shadow: var(--shadow-md); border: 1px solid rgba(255,255,255,.16); font-size: 12px;
+    position: fixed; bottom: 68px; right: 18px; z-index: 900;
+    background: var(--night); color: #fff; padding: 10px 14px; border-radius: 14px;
+    display: none; gap: 7px; align-items: center; flex-wrap: wrap; max-width: 96vw;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .55); border: 1px solid #334155; font-size: 12.5px;
   }
-  #st { color: #34D399; font-weight: 600; }
+  #st { color: var(--gold-light); font-weight: 600; }
   #toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-    background: var(--coe-ink); color: #fff;
-    padding: 10px 18px; border-radius: 99px; z-index: 3000; opacity: 0;
-    pointer-events: none; transition: opacity .2s; max-width: 92vw; text-align: center; font-size: 13px; font-weight: 600;
+    position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%);
+    background: var(--night); color: #fff; border: 1px solid #334155;
+    padding: 10px 20px; border-radius: 99px; z-index: 3000; opacity: 0;
+    pointer-events: none; transition: opacity .2s; max-width: 92vw; text-align: center; font-size: 13.5px; font-weight: 600;
     box-shadow: var(--shadow-md);
   }
   #toast.show { opacity: 1; }
 
   .sec-toggle-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
-  .sec-toggle-item { display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--coe-line); border-radius: 8px; font-size: 12.5px; background: var(--coe-soft); cursor: pointer; }
+  .sec-toggle-item { display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #334155; border-radius: 8px; font-size: 12.5px; background: var(--night2); color: #f8fafc; cursor: pointer; }
   .sec-toggle-item input { width: auto; }
 
-  .foot { background: var(--night); padding: 48px 0 30px; font-size: 14px; color: #CBD5E1; }
-  .foot h3, .foot h4 { color: #FFFFFF; margin-bottom: 12px; font-size: 15.5px; }
-  .foot a:hover { color: #FFFFFF; text-decoration: underline; }
+  .foot { background: #020617; padding: 56px 0 32px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 14px; color: #94a3b8; }
+  .foot h3, .foot h4 { color: #ffffff; margin-bottom: 14px; font-size: 16px; }
+  .foot a:hover { color: var(--gold-light); }
 </style>
 </head>
 <body>
 <div id="coe-loader" aria-label="Chargement">
-  <div class="logo-box" style="width:46px;height:46px"></div>
+  <div class="logo-box" style="width:52px;height:52px;font-size:26px">✝</div>
   <div class="spin" aria-hidden="true"></div>
-  <p style="font-size:13.5px;font-weight:600;color:var(--coe-muted)">Chargement de coe.com…</p>
+  <p style="font-size:14px;opacity:.8">Chargement du Centre Œuvre Évangélique…</p>
 </div>
 
 <header class="hd">
@@ -526,6 +538,7 @@
     </div>
   </div>
 </header>
+
 <main id="main">
   <!-- ACCUEIL -->
   <section class="hero" id="accueil" data-sec-id="accueil">
@@ -545,10 +558,10 @@
             <span data-k="hero.verse">« Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance. »</span>
             <b data-k="hero.verse.ref">Jérémie 29:11</b>
           </div>
-          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-            <a href="#visite" class="btn btn-red">Planifier ma visite</a>
-            <a href="#louange" class="btn btn-blue">Louange & chants</a>
-            <a href="#membres" class="btn btn-outline">Espace membres</a>
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="#visite" class="btn btn-red">📅 Planifier ma visite</a>
+            <a href="#louange" class="btn btn-outline">🎵 Louange & chants</a>
+            <a href="#membres" class="btn btn-outline">👥 Espace membres</a>
           </div>
           <div class="coe-resize-handle" data-resize-key="hero_left" title="Redimensionner"></div>
         </div>
@@ -569,9 +582,9 @@
           <div class="ns-month" id="ns-month">--</div>
         </div>
         <div class="ns-info">
-          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--coe-blue)">PROCHAIN CULTE</span>
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-light)">PROCHAIN CULTE</span>
           <h3 id="ns-title">Chargement…</h3>
-          <p id="ns-time" style="font-size:13.5px;color:var(--coe-muted)">--</p>
+          <p id="ns-time" style="font-size:14px;color:#cbd5e1">--</p>
         </div>
         <div class="ns-timer" id="ns-countdown">…</div>
         <div class="coe-resize-handle" data-resize-key="next_service" title="Redimensionner"></div>
@@ -585,7 +598,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow">Vie de la communauté</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)">À la une</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">À la une</h2>
           <p class="lead">Filtrez nos actualités et retrouvez un verset d’encouragement.</p>
         </div>
         <div class="flex">
@@ -605,16 +618,16 @@
 
       <div class="wheel-box" data-editable-box="wheel_box">
         <div>
-          <span class="eyebrow" style="margin-bottom:6px">Parole du jour</span>
-          <h3 style="font-size:18.5px;margin-bottom:6px">Méditation & encouragement</h3>
+          <span class="eyebrow" style="margin-bottom:6px;color:var(--gold-light)">Parole du jour</span>
+          <h3 style="font-size:20px;margin-bottom:6px">Méditation & encouragement</h3>
           <div class="wheel-tags">
             <span class="wheel-tag" id="wheel-cat">Intercession</span>
-            <span class="wheel-tag" id="wheel-ref" style="color:var(--coe-red)">1 Thessaloniciens 5:17</span>
+            <span class="wheel-tag" id="wheel-ref">1 Thessaloniciens 5:17</span>
           </div>
-          <p id="wheel-text" style="font-size:14.5px;color:var(--coe-ink)">« Priez sans cesse. » — Prenez un temps aujourd’hui pour prier pour votre famille et l’église.</p>
+          <p id="wheel-text" style="font-size:14.5px">« Priez sans cesse. » — Prenez un temps aujourd’hui pour prier pour votre famille et l’église.</p>
         </div>
         <div>
-          <button type="button" class="btn btn-blue" id="wheel-spin-btn">Nouveau verset</button>
+          <button type="button" class="btn btn-gold" id="wheel-spin-btn">Nouveau verset</button>
         </div>
         <div class="coe-resize-handle" data-resize-key="wheel_box" title="Redimensionner"></div>
       </div>
@@ -625,16 +638,16 @@
   <section class="sec sec-soft" id="apropos" data-sec-id="apropos">
     <div class="wrap grid grid-2" style="align-items:center">
       <div style="position:relative" data-editable-box="about_img_box">
-        <div class="card" style="padding:10px">
-          <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" style="border-radius:var(--radius-sm)" loading="lazy">
+        <div class="card" style="padding:12px">
+          <img id="about-img" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70" alt="Moment de communion" style="border-radius:14px" loading="lazy">
         </div>
         <div class="ed"><button type="button" id="btn-change-about-img">✎ Photo</button></div>
         <div class="coe-resize-handle" data-resize-key="about_img_box" title="Redimensionner"></div>
       </div>
       <div data-editable-box="about_text_box">
         <span class="eyebrow" data-k="about.eyebrow">Notre vision</span>
-        <h2 style="font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:12px" data-k="about.title">Une communauté ancrée dans la Parole.</h2>
-        <p style="font-size:15px;color:var(--coe-muted)" data-k="about.text">
+        <h2 style="font-size:clamp(1.75rem,3vw,2.4rem);margin-bottom:14px" data-k="about.title">Une communauté ancrée dans la Parole.</h2>
+        <p style="font-size:15.5px;color:var(--muted)" data-k="about.text">
           Notre mission est d’aimer Dieu, de bâtir des foyers solides et de servir notre entourage avec bienveillance. Chacun est accueilli avec respect et attention.
         </p>
 
@@ -653,10 +666,10 @@
           </div>
         </div>
 
-        <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
-          <div class="card" style="padding:12px 16px"><b style="font-size:20px;color:var(--coe-blue)" class="member-count">—</b><br><small class="note">Membres inscrits</small></div>
-          <div class="card" style="padding:12px 16px"><b style="font-size:20px;color:var(--coe-red)" id="s-count">—</b><br><small class="note">Cultes / semaine</small></div>
-          <div class="card" style="padding:12px 16px"><b style="font-size:20px;color:var(--coe-green)" id="w-count">—</b><br><small class="note">Chants disponibles</small></div>
+        <div style="display:flex;gap:14px;margin-top:22px;flex-wrap:wrap">
+          <div class="card" style="padding:14px 18px"><b style="font-size:22px;color:var(--gold)" class="member-count">—</b><br><small class="note">Membres inscrits</small></div>
+          <div class="card" style="padding:14px 18px"><b style="font-size:22px;color:var(--gold)" id="s-count">—</b><br><small class="note">Cultes / semaine</small></div>
+          <div class="card" style="padding:14px 18px"><b style="font-size:22px;color:var(--gold)" id="w-count">—</b><br><small class="note">Chants disponibles</small></div>
         </div>
         <div class="coe-resize-handle" data-resize-key="about_text_box" title="Redimensionner"></div>
       </div>
@@ -669,7 +682,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="pastors.eyebrow">Équipe pastorale</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="pastors.title">Des serviteurs à votre écoute</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="pastors.title">Des serviteurs à votre écoute</h2>
           <p class="lead" data-k="pastors.description">Une équipe engagée dans l’enseignement, l’écoute et la prière.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="pastors">+ Ajouter un pasteur</button></span>
@@ -684,7 +697,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="worship.eyebrow">Adoration & louange</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="worship.title">Chants, cantiques & méditation musicale</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="worship.title">Chants, cantiques & méditation musicale</h2>
           <p class="lead" data-k="worship.description">Écoutez les chants de la communauté et suivez les paroles clés.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="worship">+ Ajouter un chant</button></span>
@@ -699,18 +712,18 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="schedule.eyebrow">Cultes & visite</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="schedule.title">Planifiez votre visite</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="schedule.title">Planifiez votre visite</h2>
           <p class="lead" data-k="schedule.description">Indiquez quand vous souhaitez venir afin que l’équipe d’accueil vous reçoive.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="schedule">+ Ajouter un culte</button></span>
       </div>
       <div class="grid grid-2">
         <div>
-          <h3 style="margin-bottom:14px;font-size:19px">Horaires des cultes</h3>
-          <div style="display:grid;gap:12px" id="l-schedule"></div>
+          <h3 style="margin-bottom:16px;font-size:20px">Horaires des cultes</h3>
+          <div style="display:grid;gap:14px" id="l-schedule"></div>
         </div>
         <form class="card form-stack" id="visit-form" novalidate>
-          <h3 style="font-size:19px">Je prépare ma venue</h3>
+          <h3 style="font-size:20px">Je prépare ma venue</h3>
           <label><span>Nom complet</span><input id="v-name" autocomplete="name" placeholder="Votre nom"></label>
           <label><span>Téléphone</span><input id="v-phone" type="tel" autocomplete="tel" placeholder="+225 …"></label>
           <div class="f2">
@@ -719,7 +732,7 @@
           </div>
           <label><span>Nombre de personnes</span><input id="v-nb" type="number" min="1" value="1"></label>
           <label><span>Message (facultatif)</span><textarea id="v-msg" rows="2" placeholder="Une question, un besoin de prière…"></textarea></label>
-          <button type="submit" class="btn btn-green">Envoyer par WhatsApp</button>
+          <button type="submit" class="btn btn-gold">💬 Envoyer par WhatsApp</button>
           <p class="note">Votre demande est transmise directement à l'équipe d'accueil.</p>
         </form>
       </div>
@@ -732,7 +745,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="media.eyebrow">Galerie</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="media.title">Photos & vidéos</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="media.title">Photos & vidéos</h2>
           <p class="lead" data-k="media.description">Moments de culte, de louange et de vie fraternelle.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" id="add-media-btn">+ Ajouter photo / vidéo</button></span>
@@ -740,28 +753,28 @@
       <div class="gallery-grid" id="l-medias"></div>
       <p id="medias-empty" class="note" style="text-align:center;padding:32px">Aucun média pour le moment. L'administrateur peut en ajouter depuis l'Éditeur.</p>
 
-      <div id="publications-video" style="margin-top:46px;padding-top:32px;border-top:1px solid var(--coe-line)">
+      <div id="publications-video" style="margin-top:46px;padding-top:34px;border-top:1px solid var(--line)">
         <div class="sh">
           <div>
             <span class="eyebrow">La communauté en image</span>
-            <h3 style="font-size:21px">Partagez vos vidéos</h3>
+            <h3 style="font-size:22px">Partagez vos vidéos</h3>
             <p class="lead">Les membres connectés peuvent publier une vidéo de témoignage ou de louange (max 100 Mo).</p>
           </div>
         </div>
         <div class="grid grid-2">
           <div class="card">
-            <h4 style="font-size:17px;margin-bottom:10px">Publier une vidéo</h4>
+            <h4 style="font-size:17px;margin-bottom:12px">Publier une vidéo</h4>
             <form id="community-video-form" class="form-stack">
               <label><span>Titre de la vidéo</span><input id="community-video-title" maxlength="90" required placeholder="Ex. Temps de louange du dimanche"></label>
               <label><span>Description (facultatif)</span><textarea id="community-video-description" rows="2" maxlength="500" placeholder="Présentez brièvement cette vidéo"></textarea></label>
               <label><span>Fichier vidéo</span><input id="community-video-file" type="file" accept="video/*" required></label>
-              <button class="btn btn-blue" id="community-video-submit" type="submit">Publier la vidéo</button>
+              <button class="btn btn-gold" id="community-video-submit" type="submit">Publier la vidéo</button>
               <p class="note" id="community-video-status" aria-live="polite">La publication est réservée aux membres connectés.</p>
             </form>
           </div>
-          <div class="card" style="background:var(--coe-soft)">
-            <h4 style="font-size:17px;margin-bottom:10px">Règles de publication</h4>
-            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--coe-muted)">
+          <div class="card" style="background:var(--soft)">
+            <h4 style="font-size:17px;margin-bottom:12px">Règles de publication</h4>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)">
               <li>Publiez uniquement des vidéos en rapport avec la vie de l'église.</li>
               <li>Demandez l'autorisation des personnes visibles dans la vidéo.</li>
               <li>Ne publiez aucune information personnelle ou confidentielle.</li>
@@ -769,7 +782,7 @@
             </ul>
           </div>
         </div>
-        <h4 style="margin-top:24px;font-size:18px">Vidéos partagées par la communauté</h4>
+        <h4 style="margin-top:26px;font-size:18px">Vidéos partagées par la communauté</h4>
         <div id="community-video-feed" class="video-feed"><p class="note">Chargement des publications…</p></div>
       </div>
     </div>
@@ -778,46 +791,46 @@
   <!-- JEUX -->
   <section class="sec sec-soft" id="jeux" data-sec-id="jeux">
     <div class="wrap">
-      <div style="text-align:center;margin-bottom:28px">
+      <div style="text-align:center;margin-bottom:32px">
         <span class="eyebrow" data-k="quiz.eyebrow">Espace ludique</span>
-        <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="quiz.title">Quiz & jeux bibliques</h2>
+        <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="quiz.title">Quiz & jeux bibliques</h2>
         <p class="lead" style="margin:8px auto 0" data-k="quiz.description">Testez vos connaissances seul ou en famille.</p>
-        <span class="edbar" style="justify-content:center;margin-top:10px"><button type="button" class="btn btn-green btn-sm" data-add="quiz">+ Ajouter une question</button></span>
+        <span class="edbar" style="justify-content:center;margin-top:12px"><button type="button" class="btn btn-green btn-sm" data-add="quiz">+ Ajouter une question</button></span>
       </div>
 
       <div class="quiz-container">
-        <div class="flex justify-between wrap-flex" style="margin-bottom:16px">
+        <div class="flex justify-between wrap-flex" style="margin-bottom:18px">
           <div class="flex"><span class="chip">Score : <b id="q-score">0</b></span><span class="chip">Série : <b id="q-streak">0</b></span></div>
           <div class="flex">
-            <button type="button" class="btn btn-outline btn-sm" id="bo-50">50/50 (<span id="n-50">2</span>)</button>
-            <button type="button" class="btn btn-outline btn-sm" id="bo-hint">Indice (<span id="n-hint">2</span>)</button>
+            <button type="button" class="btn btn-sm" id="bo-50" style="background:#e0e7ff;color:#1e1b4b">🎯 50/50 (<span id="n-50">2</span>)</button>
+            <button type="button" class="btn btn-sm" id="bo-hint" style="background:#fef3c7;color:#92400e">💡 Indice (<span id="n-hint">2</span>)</button>
           </div>
         </div>
-        <h3 id="q-text" style="font-size:18.5px;margin-bottom:16px">…</h3>
-        <div id="q-hint" style="display:none;background:#FEF3C7;border:1px solid #F59E0B;color:#78350F;padding:11px 14px;border-radius:var(--radius-sm);margin-bottom:14px;font-size:13.5px;font-weight:600"></div>
+        <h3 id="q-text" style="font-size:19.5px;margin-bottom:18px">…</h3>
+        <div id="q-hint" style="display:none;background:#fef3c7;color:#92400e;padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:14px;font-weight:600"></div>
         <div id="q-opts" class="q-opts-grid"></div>
-        <div id="q-fb" style="margin-top:14px;font-weight:700;text-align:center;min-height:22px;font-size:14px"></div>
-        <div class="flex justify-between" style="margin-top:18px">
-          <button type="button" class="btn btn-outline btn-sm" id="q-reset">Nouvelle partie</button>
-          <button type="button" class="btn btn-blue btn-sm" id="q-next">Question suivante →</button>
+        <div id="q-fb" style="margin-top:16px;font-weight:700;text-align:center;min-height:24px;font-size:14px"></div>
+        <div class="flex justify-between" style="margin-top:20px">
+          <button type="button" class="btn btn-sm" id="q-reset" style="background:#f1f5f9;color:#334155">Nouvelle partie</button>
+          <button type="button" class="btn btn-gold btn-sm" id="q-next">Question suivante →</button>
         </div>
       </div>
 
-      <div class="grid grid-2" style="margin-top:24px">
+      <div class="grid grid-2" style="margin-top:26px">
         <div class="game-panel">
-          <h3 style="font-size:17.5px">Vrai ou faux biblique</h3>
-          <p id="tf-question" style="font-weight:700;font-size:15.5px;margin-top:10px">La Bible contient 66 livres.</p>
+          <h3 style="font-size:18px">⚖️ Vrai ou faux biblique</h3>
+          <p id="tf-question" style="font-weight:700;font-size:15.5px;margin-top:12px">La Bible contient 66 livres.</p>
           <div class="game-actions">
             <button class="game-btn" id="tf-true" type="button">Vrai</button>
             <button class="game-btn" id="tf-false" type="button">Faux</button>
             <button class="game-btn" id="tf-next" type="button">Question suivante</button>
           </div>
-          <p id="tf-feedback" aria-live="polite" style="margin-top:10px;font-weight:600;font-size:14px"></p>
+          <p id="tf-feedback" aria-live="polite" style="margin-top:12px;font-weight:600;font-size:14px"></p>
           <p style="margin-top:6px;font-size:14px">Score : <b id="tf-score">0</b></p>
         </div>
         <div class="game-panel">
-          <h3 style="font-size:17.5px">Jeu de mémoire</h3>
-          <p style="margin-top:6px;font-size:14px;color:var(--coe-muted)">Retrouvez les paires de symboles identiques.</p>
+          <h3 style="font-size:18px">🧠 Jeu de mémoire</h3>
+          <p style="margin-top:6px;font-size:14px;color:var(--muted)">Retrouvez les paires de symboles identiques.</p>
           <div id="memory-grid" class="memory-grid"></div>
           <div class="game-actions"><button class="game-btn" id="memory-reset" type="button">Recommencer</button></div>
           <p id="memory-status" aria-live="polite" style="margin-top:10px;font-weight:600;font-size:14px">Paires trouvées : 0/8</p>
@@ -832,7 +845,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="announcements.eyebrow">Vie de l'église</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="announcements.title">Actualités et annonces</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="announcements.title">Actualités et annonces</h2>
           <p class="lead" data-k="announcements.description">Retrouvez ici les nouvelles, informations et activités de notre communauté.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="announcements">+ Ajouter une annonce</button></span>
@@ -848,7 +861,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow">Écoute & soutien</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)">Besoin de prière ?</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Besoin de prière ?</h2>
           <p class="lead">Confiez votre intention de prière à l'équipe pastorale.</p>
         </div>
       </div>
@@ -859,7 +872,7 @@
           <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500">
             <input id="prayer-private" type="checkbox" style="width:auto"> Je souhaite que cette demande reste confidentielle
           </label>
-          <button type="submit" class="btn btn-red" id="prayer-submit">Envoyer mon intention</button>
+          <button type="submit" class="btn btn-gold" id="prayer-submit">Envoyer mon intention</button>
           <p id="prayer-status" class="note" aria-live="polite">Votre demande sera transmise à l'équipe pastorale.</p>
         </form>
       </div>
@@ -872,7 +885,7 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="donations.eyebrow">Offrandes & dîmes</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="donations.title">Soutenir l'œuvre de Dieu</h2>
           <p class="lead" data-k="donations.description">Vos dîmes, offrandes et dons soutiennent l'évangélisation, l'action sociale et l'entretien du lieu de culte.</p>
         </div>
         <span class="edbar"><button type="button" class="btn btn-green btn-sm" data-add="donations">+ Moyen de don</button></span>
@@ -888,10 +901,10 @@
       <div class="sh">
         <div>
           <span class="eyebrow" data-k="members.eyebrow">Communauté</span>
-          <h2 style="font-size:clamp(1.55rem,3vw,2.15rem)" data-k="members.title">Espace membres</h2>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)" data-k="members.title">Espace membres</h2>
           <p class="lead" data-k="members.description">Inscrivez-vous pour être recensé parmi les fidèles et rejoindre la discussion.</p>
         </div>
-        <span class="stat-chip"><span class="member-count">—</span> fidèles recensés</span>
+        <span class="stat-chip">👥 <span class="member-count">—</span> fidèles recensés</span>
       </div>
 
       <div class="grid grid-2" style="align-items:start">
@@ -904,7 +917,7 @@
             <label><span>E-mail</span><input id="l-email" type="email" autocomplete="username" required></label>
             <label><span>Mot de passe</span><input id="l-pass" type="password" autocomplete="current-password" required></label>
             <p class="err" id="l-err"></p>
-            <button type="submit" class="btn btn-blue">Se connecter</button>
+            <button type="submit" class="btn btn-gold">Se connecter</button>
           </form>
           <form id="signup-form" class="form-stack" style="display:none">
             <label><span>Nom complet</span><input id="s-name" autocomplete="name" required placeholder="Ex. Aya Kouadio"></label>
@@ -920,7 +933,7 @@
             </div>
             <label><span>Mot de passe (6 caractères min.)</span><input id="s-pass" type="password" minlength="6" autocomplete="new-password" required></label>
             <p class="err" id="s-err"></p>
-            <button type="submit" class="btn btn-green" id="s-submit">Rejoindre la communauté</button>
+            <button type="submit" class="btn btn-green" id="s-submit">✨ Rejoindre la communauté</button>
             <p class="note">Votre inscription vous ajoute au recensement du Centre Œuvre Évangélique.</p>
           </form>
         </div>
@@ -929,31 +942,32 @@
           <div class="flex" style="gap:14px">
             <div class="avatar-circle" id="p-avatar">?</div>
             <div>
-              <h3 id="p-name" style="font-size:19px">—</h3>
+              <h3 id="p-name" style="font-size:20px">—</h3>
               <p id="p-meta" class="note">—</p>
             </div>
           </div>
-          <p style="font-size:14.5px">Bienvenue dans la communauté. Vous faites partie des <b class="member-count">—</b> fidèles recensés.</p>
+          <p style="font-size:14.5px">Bienvenue dans la communauté. Vous faites partie des <b class="member-count" style="color:var(--gold)">—</b> fidèles recensés.</p>
           <div class="flex wrap-flex">
             <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Se déconnecter</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-census" style="display:none">Recensement</button>
-            <button type="button" class="btn btn-blue btn-sm" id="btn-admins" style="display:none">Admins</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-prayers" style="display:none">Prières</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-census" style="display:none">📋 Recensement</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-admins" style="display:none">👑 Admins</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-prayers" style="display:none">🙏 Prières</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:12px;font-size:19px">Discussion des membres</h3>
+          <h3 style="margin-bottom:14px;font-size:19px">💬 Discussion des membres</h3>
           <div class="chat-box">
             <div class="chat-lock" id="chat-lock">
+              <span style="font-size:36px">🔒</span>
               <p>La discussion est réservée aux membres connectés.<br>Connectez-vous ou inscrivez-vous pour participer.</p>
-              <button type="button" class="btn btn-blue btn-sm" id="lock-btn">Se connecter</button>
+              <button type="button" class="btn btn-gold btn-sm" id="lock-btn">Se connecter</button>
             </div>
             <div id="chat-ui" style="display:none;flex:1;flex-direction:column;min-height:0">
               <div class="chat-msgs" id="chat-msgs"></div>
               <div class="chat-input-row">
                 <input id="chat-input" maxlength="600" placeholder="Écrire un message d'encouragement…" aria-label="Message">
-                <button type="button" class="btn btn-blue btn-sm" id="chat-send">Envoyer</button>
+                <button type="button" class="btn btn-gold btn-sm" id="chat-send">Envoyer</button>
               </div>
               <p id="chat-status"></p>
             </div>
@@ -989,22 +1003,23 @@
       </p>
     </div>
   </div>
-  <div style="text-align:center;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)">
+  <div style="text-align:center;margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">
     <span data-k="footer.copy">© 2026 Centre Œuvre Évangélique (coe.com) — Abidjan.</span>
-    <a href="#membres" id="admin-link" style="margin-left:12px;color:#93C5FD;font-size:12.5px;text-decoration:underline;font-weight:600">Administration</a>
+    <a href="#membres" id="admin-link" style="margin-left:12px;color:var(--gold-light);font-size:12.5px;text-decoration:underline;font-weight:600">Administration</a>
   </div>
 </footer>
 
 <!-- Lecteur audio persistant -->
 <div id="audio-bar" role="region" aria-label="Lecteur de louange">
   <div class="flex" style="gap:10px;min-width:0">
+    <span style="font-size:20px">🎵</span>
     <div style="min-width:0">
-      <div id="ab-title" style="font-weight:700;font-size:13.5px;color:#34D399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aucun chant sélectionné</div>
-      <div id="ab-artist" style="font-size:12px;color:#CBD5E1">Louange — Centre Œuvre Évangélique</div>
+      <div id="ab-title" style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aucun chant sélectionné</div>
+      <div id="ab-artist" style="font-size:12px;color:#94a3b8">Louange — Centre Œuvre Évangélique</div>
     </div>
   </div>
   <div class="flex" style="gap:8px">
-    <button type="button" class="btn btn-green btn-sm" id="ab-toggle">Pause</button>
+    <button type="button" class="btn btn-gold btn-sm" id="ab-toggle">Pause</button>
     <button type="button" class="btn btn-outline btn-sm" id="ab-stop">Stop</button>
   </div>
 </div>
@@ -1026,24 +1041,24 @@
 
 <div class="modal-backdrop" id="census-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true">
-    <div class="mh"><b>Recensement des fidèles — <span id="census-total">0</span> inscrits</b><button type="button" id="census-close" class="b2">✕</button></div>
+    <div class="mh"><b>📋 Recensement des fidèles — <span id="census-total">0</span> inscrits</b><button type="button" id="census-close" class="b2">✕</button></div>
     <div id="census-body" style="overflow:auto"></div>
   </div>
 </div>
 
 <div class="modal-backdrop" id="admins-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="admins-title">
-    <div class="mh"><b id="admins-title">Gestion des administrateurs</b><button type="button" id="admins-close" class="b2" aria-label="Fermer">✕</button></div>
+    <div class="mh"><b id="admins-title">👑 Gestion des administrateurs</b><button type="button" id="admins-close" class="b2" aria-label="Fermer">✕</button></div>
     <p class="note">Seuls les membres inscrits peuvent être nommés administrateurs.</p>
     <label><span>Rechercher un membre</span><input id="admin-search" type="search" placeholder="Nom ou adresse e-mail"></label>
     <div id="admins-body" style="overflow:auto;max-height:55vh"><p style="padding:12px">Chargement…</p></div>
-    <p id="admins-status" aria-live="polite" style="font-size:12.5px;color:var(--coe-blue);min-height:16px;font-weight:600"></p>
+    <p id="admins-status" aria-live="polite" style="font-size:12.5px;color:#38bdf8;min-height:16px;font-weight:600"></p>
   </div>
 </div>
 
 <div class="modal-backdrop" id="prayers-modal">
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="prayers-title">
-    <div class="mh"><b id="prayers-title">Demandes de prière</b><button type="button" id="prayers-close" class="b2" aria-label="Fermer">✕</button></div>
+    <div class="mh"><b id="prayers-title">🙏 Demandes de prière</b><button type="button" id="prayers-close" class="b2" aria-label="Fermer">✕</button></div>
     <div id="prayers-body" style="overflow:auto;max-height:60vh"><p style="padding:12px">Chargement…</p></div>
   </div>
 </div>
@@ -1094,10 +1109,10 @@
   }
 
   var FONT_MAP = {
+    "Playfair Display": "'Playfair Display',Georgia,serif",
+    "DM Sans": "'DM Sans',system-ui,sans-serif",
     "Plus Jakarta Sans": "'Plus Jakarta Sans','Inter',system-ui,sans-serif",
     "Inter": "'Inter',system-ui,-apple-system,sans-serif",
-    "DM Sans": "'DM Sans',system-ui,sans-serif",
-    "Playfair Display": "'Playfair Display',serif",
     "Montserrat": "'Montserrat',system-ui,sans-serif",
     "Poppins": "'Poppins',system-ui,sans-serif"
   };
@@ -1107,17 +1122,17 @@
     hiddenSections: [],
     layout: {},
     theme: {
-      red: '#E10600',
-      blue: '#1D29D8',
-      green: '#009E6B',
-      pink: '#C819B8',
-      ink: '#0F172A',
-      paper: '#FFFFFF',
-      soft: '#F8FAFC',
-      radiusPx: '12',
+      red: '#d97706',
+      blue: '#1e293b',
+      green: '#10b981',
+      pink: '#fbbf24',
+      ink: '#334155',
+      paper: '#fdfbf7',
+      soft: '#f8fafc',
+      radiusPx: '16',
       fontSizePx: '16',
-      fontHeading: 'Plus Jakarta Sans',
-      fontBody: 'Inter',
+      fontHeading: 'Playfair Display',
+      fontBody: 'DM Sans',
       logoUrl: LOGO_MAIN,
       heroImageUrl: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=900&q=80',
       aboutImageUrl: 'https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=70'
@@ -1235,11 +1250,13 @@
   function syncLogoEverywhere(url){
     var clean = optImg(url, 120) || LOGO_MAIN;
     $$('.logo-box').forEach(function(box){
-      var html = '<img src="' + esc(clean) + '" alt="Logo Centre Œuvre Évangélique" width="42" height="42">';
+      var html = '<img src="' + esc(clean) + '" alt="Logo Centre Œuvre Évangélique" width="46" height="46">';
       if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
     });
-    var ic = document.querySelector('link[rel="icon"]');
-    if (ic && ic.getAttribute('href') !== clean) ic.setAttribute('href', clean);
+    ['coe-favicon', 'coe-shortcut-icon', 'coe-apple-icon'].forEach(function(id){
+      var ic = document.getElementById(id);
+      if (ic && ic.getAttribute('href') !== clean) ic.setAttribute('href', clean);
+    });
   }
 
   function applyLayout(){
@@ -1267,24 +1284,19 @@
   function applyThemeAndBrand(){
     var th = Object.assign({}, DEF.theme, S.theme || {});
     var root = document.documentElement.style;
-    root.setProperty('--coe-red', th.red);
     root.setProperty('--gold', th.red);
+    root.setProperty('--coe-red', th.red);
     root.setProperty('--coe-blue', th.blue);
-    root.setProperty('--fa-blue', th.blue);
     root.setProperty('--coe-green', th.green);
-    root.setProperty('--fa-mint', th.green);
-    root.setProperty('--fa-yellow', th.green);
-    root.setProperty('--gold-light', th.green);
+    root.setProperty('--gold-light', th.pink);
     root.setProperty('--coe-pink', th.pink);
-    root.setProperty('--fa-pink', th.pink);
-    root.setProperty('--coe-ink', th.ink);
     root.setProperty('--ink', th.ink);
+    root.setProperty('--coe-ink', th.ink);
+    root.setProperty('--cream', th.paper);
     root.setProperty('--coe-paper', th.paper);
-    root.setProperty('--fa-white', th.paper);
-    root.setProperty('--coe-soft', th.soft || '#F8FAFC');
-    root.setProperty('--fa-cream', th.soft || '#F8FAFC');
-    root.setProperty('--cream', th.soft || '#F8FAFC');
-    if (th.radiusPx != null) root.setProperty('--radius', Math.max(0, Math.min(28, Number(th.radiusPx) || 12)) + 'px');
+    root.setProperty('--soft', th.soft || '#f8fafc');
+    root.setProperty('--coe-soft', th.soft || '#f8fafc');
+    if (th.radiusPx != null) root.setProperty('--radius', Math.max(0, Math.min(28, Number(th.radiusPx) || 16)) + 'px');
     if (th.fontSizePx != null) root.setProperty('--base-fs', Math.max(14, Math.min(20, Number(th.fontSizePx) || 16)) + 'px');
     if (th.fontHeading && FONT_MAP[th.fontHeading]) root.setProperty('--font-heading', FONT_MAP[th.fontHeading]);
     if (th.fontBody && FONT_MAP[th.fontBody]) root.setProperty('--font-body', FONT_MAP[th.fontBody]);
@@ -1344,19 +1356,19 @@
     toast('Disposition réinitialisée');
   });
 
-  /* Mode IA à distance (avec appel API distant si configuré + repli local fiable) */
+  /* Mode IA à distance */
   function applyLocalAiInstruction(promptText){
     var p = (promptText || '').toLowerCase();
     var actions = [];
     if (p.indexOf('logo') >= 0 || p.indexOf('couleur') >= 0 || p.indexOf('coe') >= 0) {
-      S.theme = Object.assign({}, S.theme, { red: '#E10600', blue: '#1D29D8', green: '#009E6B', pink: '#C819B8', ink: '#0F172A', paper: '#FFFFFF', soft: '#F8FAFC' });
-      actions.push('Couleurs COE appliquées');
+      S.theme = Object.assign({}, S.theme, { red: '#d97706', blue: '#1e293b', green: '#10b981', pink: '#fbbf24', ink: '#334155', paper: '#fdfbf7', soft: '#f8fafc' });
+      actions.push('Thème Or & Nuit appliqué');
     }
     if (p.indexOf('sombre') >= 0 || p.indexOf('nuit') >= 0) {
-      S.theme = Object.assign({}, S.theme, { paper: '#0B1020', soft: '#141C33', ink: '#F8FAFC' });
+      S.theme = Object.assign({}, S.theme, { paper: '#0f172a', soft: '#1e293b', ink: '#f8fafc' });
       actions.push('Ambiance sombre appliquée');
     } else if (p.indexOf('clair') >= 0 || p.indexOf('blanc') >= 0) {
-      S.theme = Object.assign({}, S.theme, { paper: '#FFFFFF', soft: '#F8FAFC', ink: '#0F172A' });
+      S.theme = Object.assign({}, S.theme, { paper: '#fdfbf7', soft: '#f8fafc', ink: '#334155' });
       actions.push('Ambiance claire appliquée');
     }
     var mTitle = promptText.match(/titre\s*(?:principal)?\s*[:=]\s*["«]?([^"»\n]+)["»]?/i);
@@ -1446,13 +1458,6 @@
 
   /* Interactions filtre, accordéon et méditation */
   document.addEventListener('click', function(e){
-    var dot = e.target.closest('.mood-dot');
-    if (dot) {
-      $$('.mood-dot').forEach(function(d){ d.classList.remove('active'); });
-      dot.classList.add('active');
-      var hero = $('#accueil');
-      if (hero) hero.style.setProperty('--hero-mood', dot.dataset.mood);
-    }
     var fp = e.target.closest('.filter-pill');
     if (fp) {
       $$('.filter-pill').forEach(function(b){ b.classList.remove('active'); });
@@ -1514,7 +1519,7 @@
         var lbl = typeof a === 'object' ? a.label : a;
         return '<option value="' + esc(val) + '"' + (String(val) === String(v) ? ' selected' : '') + '>' + esc(lbl) + '</option>';
       }).join('') + '</select>';
-      else if (t === 'color') inp = '<div class="flex"><input type="color" data-f="' + k + '" value="' + esc(v || '#1D29D8') + '" style="height:40px;width:64px;padding:2px"><input type="text" data-f-hex="' + k + '" value="' + esc(v || '#1D29D8') + '" style="font-family:monospace"></div>';
+      else if (t === 'color') inp = '<div class="flex"><input type="color" data-f="' + k + '" value="' + esc(v || '#d97706') + '" style="height:40px;width:64px;padding:2px"><input type="text" data-f-hex="' + k + '" value="' + esc(v || '#d97706') + '" style="font-family:monospace"></div>';
       else if (t === 'img') inp = '<input type="file" data-f="' + k + '" accept="image/*">' + (v ? '<small class="note">Actuel : ' + esc(v) + '</small>' : '');
       else if (t === 'audio') inp = '<input type="file" data-f="' + k + '" accept="audio/*">' + (v ? '<small class="note">Audio : ' + esc(v) + '</small>' : '');
       else inp = '<input data-f="' + k + '" type="' + (t === 'pass' ? 'password' : 'text') + '" value="' + esc(v) + '">';
@@ -1545,7 +1550,7 @@
     pastors: { n: 'pasteur', f: [['name', 'Nom complet'], ['role', 'Rôle'], ['bio', 'Présentation', 'area'], ['contact', 'Disponibilité'], ['photoUrl', 'Photo', 'img']], t: { role: 'Pasteur associé', contact: 'Accompagnement pastoral' } },
     worship: { n: 'chant', f: [['title', 'Titre'], ['artist', 'Chorale'], ['category', 'Catégorie', 'sel', ['Adoration', 'Cantique', 'Méditation', 'Jeunesse']], ['lyrics', 'Paroles', 'area'], ['audioUrl', 'Audio', 'audio']], t: { artist: 'Chorale COE', category: 'Adoration', lyrics: '', audioUrl: '', melody: 0 } },
     schedule: { n: 'culte', f: [['day', 'Jour', 'sel', DAYS], ['time', 'Heure (ex. 18:00)'], ['label', 'Intitulé']], t: { day: 'Vendredi', time: '18:00', label: 'Culte de prière' } },
-    donations: { n: 'moyen de don', f: [['icon', 'Icône'], ['name', 'Nom'], ['number', 'Numéro'], ['note', 'Note']], t: { icon: '💳' } },
+    donations: { n: 'moyen de don', f: [['icon', 'Icône'], ['name', 'Nom'], ['number', 'Numéro'], ['note', 'Note']], t: { icon: '💛' } },
     quiz: { n: 'question', f: [['q', 'Question', 'area'], ['optionsText', '4 réponses séparées par |', 'area'], ['correct', 'Bonne réponse (1 à 4)'], ['hint', 'Indice', 'area']], t: { q: 'Nouvelle question ?', optionsText: 'R1 | R2 | R3 | R4', correct: '1', hint: 'Indice' } },
     announcements: { n: 'annonce', f: [['title', 'Titre'], ['body', 'Texte', 'area'], ['category', 'Catégorie', 'sel', ['Cultes', 'Prière', 'Communauté']], ['badge', 'Badge'], ['imageUrl', 'Image', 'img'], ['link', 'Lien (#...)']], t: { title: 'Nouvelle annonce', body: '', category: 'Communauté', badge: 'Nouveau', imageUrl: DEF.announcements[0].imageUrl, link: '#annonces' } }
   };
@@ -1573,10 +1578,10 @@
     $('#l-pastors').innerHTML = S.pastors.map(function(p, i){
       var u = optImg(p.photoUrl, 300);
       return '<article class="card pastor-card">' +
-        (u ? '<img class="pastor-photo" src="' + esc(u) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="pastor-photo pastor-ph">✝</div>') +
-        '<p class="pastor-role">' + esc(p.role) + '</p><h3 style="font-size:18.5px;margin-bottom:6px">' + esc(p.name) + '</h3>' +
+        (u ? '<img class="pastor-photo" src="' + esc(u) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="pastor-photo pastor-ph">🙏</div>') +
+        '<p class="pastor-role">' + esc(p.role) + '</p><h3 style="font-size:19.5px;margin-bottom:6px">' + esc(p.name) + '</h3>' +
         '<p class="note" style="font-size:14px">' + esc(p.bio) + '</p>' +
-        (p.contact ? '<p class="pastor-meta">' + esc(p.contact) + '</p>' : '') +
+        (p.contact ? '<p class="pastor-meta">✦ ' + esc(p.contact) + '</p>' : '') +
         edBtns('pastors', i) + '</article>';
     }).join('');
   }
@@ -1598,7 +1603,7 @@
     currentSongIdx = idx; isPaused = false;
     $('#ab-title').textContent = song.title;
     $('#ab-artist').textContent = (song.artist || 'Louange COE') + ' · ' + (song.category || 'Adoration');
-    $('#ab-toggle').textContent = 'Pause';
+    $('#ab-toggle').textContent = '❚❚ Pause';
     $('#audio-bar').classList.add('active');
     renderWorship();
     var u = safeUrl(song.audioUrl);
@@ -1616,8 +1621,8 @@
   async function togglePauseWorship(){
     if (currentSongIdx < 0) return;
     var song = S.worship[currentSongIdx];
-    if (!isPaused) { isPaused = true; $('#ab-toggle').textContent = 'Reprendre'; if (safeUrl(song && song.audioUrl)) audioEl.pause(); else if (window.Tone && Tone.Transport) Tone.Transport.pause(); }
-    else { isPaused = false; $('#ab-toggle').textContent = 'Pause'; if (safeUrl(song && song.audioUrl)) audioEl.play().catch(function(){}); else if (window.Tone && Tone.Transport) { await Tone.start(); Tone.Transport.start(); } }
+    if (!isPaused) { isPaused = true; $('#ab-toggle').textContent = '▶ Reprendre'; if (safeUrl(song && song.audioUrl)) audioEl.pause(); else if (window.Tone && Tone.Transport) Tone.Transport.pause(); }
+    else { isPaused = false; $('#ab-toggle').textContent = '❚❚ Pause'; if (safeUrl(song && song.audioUrl)) audioEl.play().catch(function(){}); else if (window.Tone && Tone.Transport) { await Tone.start(); Tone.Transport.start(); } }
     renderWorship();
   }
   $('#ab-toggle').addEventListener('click', togglePauseWorship);
@@ -1628,11 +1633,11 @@
     $('#l-worship').innerHTML = S.worship.map(function(w, i){
       var playing = currentSongIdx === i && !isPaused;
       return '<article class="card song-card' + (playing ? ' is-playing' : '') + '"><div>' +
-        '<span class="song-tag">' + esc(w.category || 'Louange') + '</span>' +
-        '<h3 style="font-size:18.5px;margin-top:10px">' + esc(w.title) + '</h3>' +
+        '<span class="song-tag">🎵 ' + esc(w.category || 'Louange') + '</span>' +
+        '<h3 style="font-size:19.5px;margin-top:10px">' + esc(w.title) + '</h3>' +
         '<p class="note" style="margin-top:4px">' + esc(w.artist || 'Chorale COE') + '</p>' +
         (w.lyrics ? '<p class="song-lyrics" style="margin-top:12px">' + esc(w.lyrics) + '</p>' : '') +
-        '</div><div class="flex justify-between"><button type="button" class="btn btn-green btn-sm" data-play-song="' + i + '">' + (playing ? 'En lecture' : 'Écouter') + '</button></div>' +
+        '</div><div class="flex justify-between"><button type="button" class="btn btn-gold btn-sm" data-play-song="' + i + '">' + (playing ? '❚❚ En lecture' : '▶ Écouter') + '</button></div>' +
         edBtns('worship', i) + '</article>';
     }).join('');
   }
@@ -1640,10 +1645,10 @@
 
   function renderDonations(){
     $('#l-donations').innerHTML = S.donations.map(function(d, i){
-      return '<article class="card"><div class="flex justify-between"><span class="don-icon">' + esc(d.icon || '💳') + '</span><span class="don-name">' + esc(d.name) + '</span></div>' +
-        '<p class="don-number" style="margin:10px 0 4px">' + esc(d.number) + '</p>' +
+      return '<article class="card"><div class="flex justify-between"><span class="don-icon">' + esc(d.icon || '💛') + '</span><span class="don-name">' + esc(d.name) + '</span></div>' +
+        '<p class="don-number" style="margin:12px 0 4px">' + esc(d.number) + '</p>' +
         (d.note ? '<p class="note">' + esc(d.note) + '</p>' : '') +
-        '<button type="button" class="btn btn-outline btn-sm" data-copy="' + esc(d.number) + '" style="margin-top:12px;color:var(--coe-ink)">Copier le numéro</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-copy="' + esc(d.number) + '" style="margin-top:14px">📋 Copier le numéro</button>' +
         edBtns('donations', i) + '</article>';
     }).join('');
   }
@@ -1669,13 +1674,13 @@
     $('#ns-month').textContent = b.date.toLocaleDateString('fr-FR', { month: 'short' });
     $('#ns-title').textContent = (S.settings && S.settings.customNextLabel) || b.s.label;
     $('#ns-time').textContent = 'Prochain culte : ' + b.s.day + ' à ' + b.s.time.replace(':', 'h');
-    $('#ns-countdown').textContent = days > 0 ? ('Dans ' + days + ' j ' + hrs + ' h') : hrs > 0 ? ("Aujourd'hui · dans " + hrs + ' h ' + String(mn).padStart(2, '0')) : ('Dans ' + mn + ' min');
+    $('#ns-countdown').textContent = days > 0 ? ('Dans ' + days + ' j ' + hrs + ' h') : hrs > 0 ? ("Aujourd'hui · dans " + hrs + ' h ' + String(mn).padStart(2, '0')) : ('Dans ' + mn + ' min 🎉');
   }
   setInterval(updateNext, 30000);
 
   function renderSchedule(){
     $('#l-schedule').innerHTML = S.schedule.map(function(s, i){
-      return '<article class="card slot"><span class="prochain">PROCHAIN</span><div class="row"><b>' + esc(s.day) + '</b><span class="tg">' + esc(s.time.replace(':', 'h')) + '</span></div><p class="note" style="margin-top:6px">' + esc(s.label) + '</p>' + edBtns('schedule', i) + '</article>';
+      return '<article class="card slot"><span class="prochain">⭐ PROCHAIN</span><div class="row"><b>' + esc(s.day) + '</b><span class="tg">' + esc(s.time.replace(':', 'h')) + '</span></div><p class="note" style="margin-top:6px">' + esc(s.label) + '</p>' + edBtns('schedule', i) + '</article>';
     }).join('');
     var sel = $('#v-time');
     sel.innerHTML = S.schedule.map(function(s){ return '<option>' + esc(s.day + ' — ' + s.time.replace(':', 'h')) + '</option>'; }).join('') + '<option>Je ne sais pas encore</option>';
@@ -1689,7 +1694,7 @@
       var img = optImg(a.imageUrl, 700) || DEF.announcements[i % DEF.announcements.length].imageUrl;
       var href = a.link && /^#[a-z0-9-]+$/i.test(a.link) ? a.link : '#annonces';
       return '<article class="news-card"><div class="news-thumb"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" loading="lazy">' + (a.badge ? '<span class="badge-urgent">' + esc(a.badge) + '</span>' : '') + '</div>' +
-        '<div class="news-body"><div><h3 style="font-size:17px">' + esc(a.title) + '</h3>' + (a.body ? '<p class="note" style="margin-top:6px">' + esc(a.body) + '</p>' : '') + '</div>' +
+        '<div class="news-body"><div><h3 style="font-size:18px;color:#0f172a">' + esc(a.title) + '</h3>' + (a.body ? '<p class="note" style="margin-top:6px">' + esc(a.body) + '</p>' : '') + '</div>' +
         '<a class="btn btn-outline btn-sm" style="width:fit-content" href="' + esc(href) + '">Consulter →</a></div>' + edBtns('announcements', i) + '</article>';
     };
     if (box) box.innerHTML = S.announcements.map(makeCard).join('');
@@ -1751,8 +1756,8 @@
       b.addEventListener('click', function(){
         if (answered) return; answered = true;
         $$('.opt').forEach(function(x){ x.disabled = true; });
-        if (i === q.a) { b.classList.add('correct'); score += 10 + streak * 2; streak++; $('#q-fb').textContent = 'Bonne réponse.'; }
-        else { b.classList.add('wrong'); $$('.opt')[q.a].classList.add('correct'); streak = 0; $('#q-fb').textContent = 'Réponse : ' + q.o[q.a]; }
+        if (i === q.a) { b.classList.add('correct'); score += 10 + streak * 2; streak++; $('#q-fb').textContent = '✅ Bonne réponse !'; $('#q-fb').style.color = '#15803d'; }
+        else { b.classList.add('wrong'); $$('.opt')[q.a].classList.add('correct'); streak = 0; $('#q-fb').textContent = 'Réponse : ' + q.o[q.a]; $('#q-fb').style.color = '#b91c1c'; }
         $('#q-score').textContent = score; $('#q-streak').textContent = streak;
       });
       box.appendChild(b);
@@ -1763,12 +1768,12 @@
   $('#bo-50').addEventListener('click', function(){
     if (answered || boosters.fifty <= 0 || !S.quiz.length) return;
     var q = S.quiz[qIdx % S.quiz.length], rem = 0;
-    $$('.opt').forEach(function(b, i){ if (i !== q.a && rem < 2) { b.style.opacity = '.3'; b.disabled = true; rem++; } });
+    $$('.opt').forEach(function(b, i){ if (i !== q.a && rem < 2) { b.style.opacity = '.25'; b.disabled = true; rem++; } });
     boosters.fifty--; $('#n-50').textContent = boosters.fifty;
   });
   $('#bo-hint').addEventListener('click', function(){
     if (boosters.hint <= 0 || !S.quiz.length) return;
-    $('#q-hint').textContent = 'Indice : ' + S.quiz[qIdx % S.quiz.length].hint;
+    $('#q-hint').textContent = '💡 Indice : ' + S.quiz[qIdx % S.quiz.length].hint;
     $('#q-hint').style.display = 'block'; boosters.hint--; $('#n-hint').textContent = boosters.hint;
   });
 
@@ -1783,7 +1788,7 @@
 
   document.addEventListener('click', function(e){
     var c = e.target.closest('[data-copy]');
-    if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(function(){ toast('Numéro copié'); });
+    if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(function(){ toast('Numéro copié ✓'); });
     if (!editing) return;
     var a = e.target.closest('[data-ed],[data-del],[data-add]'); if (!a) return;
     if (a.dataset.add) editItem(a.dataset.add, -1);
@@ -1821,498 +1826,4 @@
 
   $('#b-ai').addEventListener('click', function(){
     var endpointInfo = S.settings && S.settings.aiEndpoint
-      ? ('Endpoint distant actif : ' + esc(S.settings.aiEndpoint))
-      : 'Aucun endpoint distant défini : mode IA local actif (vous pouvez configurer une URL d’API IA dans « Cultes & IA »).';
-    openModal('IA à distance — Édition du site',
-      '<p class="note">' + endpointInfo + '</p>' +
-      '<label><span>Instruction à envoyer à l’IA</span><textarea id="ai-prompt-input" rows="3" placeholder="Ex. : Applique les couleurs COE, ou Annonce : Conférence des familles dimanche, ou Masque la section jeux"></textarea></label>',
-      async function(){
-        var pr = ($('#ai-prompt-input') && $('#ai-prompt-input').value) || '';
-        if (!pr.trim()) { $('#ms').textContent = 'Saisissez une instruction.'; return false; }
-        $('#ms').textContent = 'Traitement en cours…';
-        var res = await runRemoteOrSmartAI(pr.trim());
-        toast(res[0] || 'Action IA effectuée');
-      }, 'Exécuter');
-  });
-
-  $('#b-theme').addEventListener('click', function(){
-    var allSecs = ['accueil', 'explorer', 'apropos', 'pasteurs', 'louange', 'visite', 'medias', 'jeux', 'annonces', 'priere', 'dons', 'membres'];
-    var secChecks = '<div class="sec-toggle-list">' + allSecs.map(function(id){
-      var checked = (S.hiddenSections || []).indexOf(id) < 0 ? 'checked' : '';
-      return '<label class="sec-toggle-item"><input type="checkbox" data-sec-toggle="' + id + '" ' + checked + '><span>' + esc(id) + '</span></label>';
-    }).join('') + '</div>';
-
-    form('Couleurs, Mise en page & Sections', [
-      ['red', 'Couleur principale (Rouge)', 'color', S.theme.red],
-      ['blue', 'Couleur secondaire (Bleu)', 'color', S.theme.blue],
-      ['green', 'Accent vert', 'color', S.theme.green],
-      ['pink', 'Accent rose', 'color', S.theme.pink],
-      ['ink', 'Couleur du texte', 'color', S.theme.ink],
-      ['paper', 'Fond principal', 'color', S.theme.paper],
-      ['soft', 'Fond secondaire', 'color', S.theme.soft],
-      ['radiusPx', 'Arrondi des cartes (px, ex. 12)', 'text', S.theme.radiusPx],
-      ['fontSizePx', 'Taille de texte (px, ex. 16)', 'text', S.theme.fontSizePx],
-      ['fontHeading', 'Police des titres', 'sel', Object.keys(FONT_MAP)],
-      ['fontBody', 'Police du texte', 'sel', Object.keys(FONT_MAP)]
-    ], S.theme, function(o){
-      Object.assign(S.theme, o);
-      var hidden = [];
-      $$('[data-sec-toggle]', modal).forEach(function(cb){
-        if (!cb.checked) hidden.push(cb.dataset.secToggle);
-      });
-      S.hiddenSections = hidden;
-      applyThemeAndBrand();
-      mark('Style et sections mis à jour');
-      toast('Style et sections appliqués');
-    });
-
-    var extra = document.createElement('div');
-    extra.innerHTML = '<label style="margin-top:6px"><span>Sections visibles sur la page</span>' + secChecks + '</label>';
-    $('#mb').appendChild(extra);
-  });
-
-  $('#b-logo').addEventListener('click', function(){
-    form('Logo COE & Images', [
-      ['logoUrl', 'Logo officiel (upload)', 'img', S.theme.logoUrl],
-      ['heroImageUrl', 'Image Accueil (upload)', 'img', S.theme.heroImageUrl],
-      ['aboutImageUrl', 'Image Vision (upload)', 'img', S.theme.aboutImageUrl]
-    ], S.theme, function(o){ Object.assign(S.theme, o); applyThemeAndBrand(); mark('Images mises à jour'); toast('Images mises à jour'); });
-  });
-
-  $('#b-set').addEventListener('click', function(){
-    form('Cultes, WhatsApp & IA à distance', [
-      ['visitWhatsapp', 'Numéro WhatsApp (ex. 2250707070707)', 'text', S.settings.visitWhatsapp],
-      ['customNextLabel', 'Titre forcé du prochain culte (optionnel)', 'text', S.settings.customNextLabel || ''],
-      ['aiEndpoint', 'URL de l’API IA distante (optionnel)', 'text', S.settings.aiEndpoint || ''],
-      ['aiModel', 'Modèle IA distant (ex. gpt-4o-mini)', 'text', S.settings.aiModel || 'gpt-4o-mini'],
-      ['aiApiKey', 'Clé API IA distante (optionnel)', 'pass', S.settings.aiApiKey || '']
-    ], S.settings, function(o){ Object.assign(S.settings, o); renderSchedule(); mark('Réglages mis à jour'); toast('Réglages enregistrés en session'); });
-  });
-
-  $('#b-save').addEventListener('click', async function(){
-    if (!window.COE || !COE.save) return;
-    $('#st').textContent = 'Enregistrement…';
-    try {
-      var cfg = JSON.parse(JSON.stringify(S));
-      if (cfg.settings) delete cfg.settings.aiApiKey;
-      await COE.save({ config: cfg, updatedAt: new Date().toISOString() });
-      dirty = false;
-      if (COE.cacheConfig) COE.cacheConfig(cfg);
-      $('#st').textContent = 'Enregistré';
-      toast('Modifications enregistrées');
-    } catch (e) {
-      $('#st').textContent = 'Local uniquement';
-      toast('Enregistré en cache local (' + e.message + ')');
-    }
-  });
-  $('#b-out').addEventListener('click', function(){
-    setEdit(false);
-    window.COE.setUser(null, false);
-    if (window.COE && COE.logout) COE.logout();
-  });
-
-  function applyTexts(){
-    $$('[data-k]').forEach(function(el){ var k = el.dataset.k; if (S.texts[k]) el.textContent = S.texts[k]; });
-  }
-  function renderAll(){
-    applyThemeAndBrand();
-    renderPastors();
-    renderWorship();
-    renderDonations();
-    renderSchedule();
-    renderMedias();
-    renderQuiz();
-    renderAnnouncements();
-    applyTexts();
-  }
-
-  window.COE = window.COE || {};
-  COE.toast = toast;
-  COE.setEdit = function(on){ setEdit(!!on); };
-  COE.isEditing = function(){ return editing; };
-  COE.reveal = function(){
-    if (window.__coeHydrateTimer) { clearTimeout(window.__coeHydrateTimer); window.__coeHydrateTimer = null; }
-    var l = document.getElementById('coe-loader'); if (l) l.classList.add('hide');
-    document.documentElement.classList.remove('coe-hydrating');
-  };
-  COE.setUser = function(user, isAdm){
-    isAdminUser = !!user && !!isAdm;
-    document.getElementById('coebar').style.display = isAdminUser ? 'flex' : 'none';
-    if (!isAdminUser && editing) setEdit(false);
-    if (isAdminUser) $('#st').textContent = 'Éditeur prêt';
-  };
-
-  var CACHE_KEY = 'coe_cfg_v5', lastRaw = null;
-  function mergeConfig(c){
-    ['texts', 'theme', 'settings', 'layout'].forEach(function(k){ if (c[k]) S[k] = Object.assign({}, S[k], c[k]); });
-    if (Array.isArray(c.hiddenSections)) S.hiddenSections = c.hiddenSections;
-    ['pastors', 'worship', 'schedule', 'donations', 'medias', 'quiz', 'announcements'].forEach(function(k){ if (Array.isArray(c[k])) S[k] = c[k]; });
-  }
-  COE.cacheConfig = function(c){ try { var raw = JSON.stringify(c); lastRaw = raw; localStorage.setItem(CACHE_KEY, raw); } catch (e) {} };
-  COE.applyRemote = function(d){
-    var c = (d && d.config) || {}, raw;
-    try { raw = JSON.stringify(c); } catch (e) { raw = null; }
-    if (raw && raw === lastRaw) return;
-    mergeConfig(c);
-    renderAll();
-    if (raw) { lastRaw = raw; try { localStorage.setItem(CACHE_KEY, raw); } catch (e) {} }
-  };
-
-  var hadCache = false;
-  try {
-    var cached = localStorage.getItem(CACHE_KEY);
-    if (cached) { mergeConfig(JSON.parse(cached)); lastRaw = cached; hadCache = true; }
-  } catch (e) {}
-  renderAll();
-  if (hadCache) COE.reveal();
-})();
-</script>
-
-<script type="module">
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, getDocs, deleteDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, runTransaction, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBdkrlShsZldwJ95T02b4T9ybfwUshkVd8",
-  authDomain: "centre-oeuvre-evangelique.firebaseapp.com",
-  projectId: "centre-oeuvre-evangelique",
-  storageBucket: "centre-oeuvre-evangelique.firebasestorage.app",
-  messagingSenderId: "364452640963",
-  appId: "1:364452640963:web:a08009bcf82e80b2e3ca76"
-};
-
-const ADMIN_EMAILS = ['maxou1832@gmail.com'];
-const normaliseEmail = email => String(email || '').trim().toLowerCase();
-const isOwner = u => !!u && ADMIN_EMAILS.map(normaliseEmail).includes(normaliseEmail(u.email));
-const adminIds = new Set();
-const isAdmin = u => !!u && (isOwner(u) || adminIds.has(u.uid));
-
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&', '<':'<', '>':'>', '"':'"', "'":''' }[c]));
-const configRef = doc(db, 'coe_site', 'main_content');
-
-async function ensureMemberRecord(user) {
-  if (!user) return;
-  const memberRef = doc(db, 'members', user.uid);
-  const statsRef = doc(db, 'stats', 'members');
-  const fallbackName = user.displayName || (isOwner(user) ? 'Administrateur principal' : (user.email ? user.email.split('@')[0] : 'Membre'));
-  await runTransaction(db, async transaction => {
-    const memberSnap = await transaction.get(memberRef);
-    const statsSnap = await transaction.get(statsRef);
-    if (!memberSnap.exists()) {
-      const currentCount = statsSnap.exists() ? Number(statsSnap.data().count || 0) : 0;
-      transaction.set(memberRef, {
-        name: fallbackName, email: normaliseEmail(user.email), phone: '', commune: '',
-        role: isOwner(user) ? 'Administrateur principal' : 'Membre', createdAt: serverTimestamp()
-      });
-      transaction.set(statsRef, { count: currentCount + 1 }, { merge: true });
-    }
-  });
-}
-
-window.COE.logout = () => signOut(auth);
-window.COE.save = p => {
-  if (!isAdmin(auth.currentUser)) return Promise.reject(new Error('Connexion admin requise pour enregistrer sur le serveur'));
-  return setDoc(configRef, p, { merge: true });
-};
-
-getDoc(configRef)
-  .then(s => { if (s.exists()) window.COE.applyRemote(s.data()); window.COE.reveal(); })
-  .catch(() => { window.COE.reveal(); });
-
-onSnapshot(doc(db, 'stats', 'members'), s => {
-  const n = s.exists() ? (s.data().count || 0) : 0;
-  document.querySelectorAll('.member-count').forEach(el => el.textContent = n);
-}, () => {});
-
-function showTab(login){
-  $('#tab-login').classList.toggle('active', login);
-  $('#tab-signup').classList.toggle('active', !login);
-  $('#login-form').style.display = login ? 'flex' : 'none';
-  $('#signup-form').style.display = login ? 'none' : 'flex';
-}
-$('#tab-login').addEventListener('click', () => showTab(true));
-$('#tab-signup').addEventListener('click', () => showTab(false));
-$('#lock-btn').addEventListener('click', () => { showTab(true); $('#auth-card').scrollIntoView({ behavior: 'smooth' }); });
-
-function activateAdminEditor(user){
-  window.COE.setUser(user, true);
-  window.COE.setEdit(true);
-  window.COE.toast('Mode Éditeur activé');
-}
-
-let openEditorAfterAuth = false;
-$('#admin-link').addEventListener('click', async e => {
-  e.preventDefault();
-  const u = auth.currentUser;
-  if (!u) { openEditorAfterAuth = true; showTab(true); $('#membres').scrollIntoView({ behavior: 'smooth' }); window.COE.toast('Connectez-vous avec votre compte administrateur.'); return; }
-  if (isAdmin(u)) { activateAdminEditor(u); return; }
-  const snap = await getDoc(doc(db, 'admins', u.uid)).catch(() => null);
-  if (snap && snap.exists()) { adminIds.add(u.uid); activateAdminEditor(u); }
-  else window.COE.toast('Compte non administrateur.');
-});
-
-$('#login-form').addEventListener('submit', async e => {
-  e.preventDefault(); $('#l-err').textContent = '';
-  try { await signInWithEmailAndPassword(auth, $('#l-email').value.trim(), $('#l-pass').value); }
-  catch (err) { $('#l-err').textContent = err.message || 'Erreur de connexion'; }
-});
-
-$('#signup-form').addEventListener('submit', async e => {
-  e.preventDefault(); $('#s-err').textContent = '';
-  const name = $('#s-name').value.trim(), email = $('#s-email').value.trim(), phone = $('#s-phone').value.trim(), commune = $('#s-commune').value, pass = $('#s-pass').value;
-  if (!name || !commune) { $('#s-err').textContent = 'Nom et commune obligatoires.'; return; }
-  try {
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-    await updateProfile(cred.user, { displayName: name });
-    await ensureMemberRecord(cred.user);
-    await setDoc(doc(db, 'members', cred.user.uid), { name, email: normaliseEmail(email), phone, commune, role: 'Membre' }, { merge: true });
-    window.COE.toast('Bienvenue ' + name);
-  } catch (err) { $('#s-err').textContent = err.message; }
-});
-
-$('#btn-logout').addEventListener('click', () => signOut(auth));
-
-let chatUnsub = null, adminRoleUnsub = null, chatArr = [], myProfile = null;
-onAuthStateChanged(auth, async u => {
-  if (adminRoleUnsub) { adminRoleUnsub(); adminRoleUnsub = null; }
-  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
-  adminIds.clear();
-  const initAdm = isAdmin(u);
-  window.COE.setUser(u, initAdm);
-  $('#auth-card').style.display = u ? 'none' : 'block';
-  $('#profile-card').style.display = u ? 'flex' : 'none';
-  $('#chat-lock').style.display = u ? 'none' : 'flex';
-  $('#chat-ui').style.display = u ? 'flex' : 'none';
-  $('#btn-census').style.display = initAdm ? 'inline-flex' : 'none';
-  $('#btn-admins').style.display = isOwner(u) ? 'inline-flex' : 'none';
-  $('#btn-prayers').style.display = initAdm ? 'inline-flex' : 'none';
-  if (u) {
-    await ensureMemberRecord(u).catch(() => {});
-    adminRoleUnsub = onSnapshot(doc(db, 'admins', u.uid), snap => {
-      if (snap.exists()) adminIds.add(u.uid); else adminIds.delete(u.uid);
-      const adm = isAdmin(u);
-      window.COE.setUser(u, adm);
-      if (openEditorAfterAuth && adm) { openEditorAfterAuth = false; activateAdminEditor(u); }
-      $('#btn-census').style.display = adm ? 'inline-flex' : 'none';
-      $('#btn-prayers').style.display = adm ? 'inline-flex' : 'none';
-      if (chatArr.length) renderChat(u);
-    }, () => {});
-    const ps = await getDoc(doc(db, 'members', u.uid)).catch(() => null);
-    myProfile = (ps && ps.exists()) ? ps.data() : { name: u.displayName || u.email, commune: '' };
-    $('#p-avatar').textContent = (myProfile.name || '?').trim().charAt(0).toUpperCase();
-    $('#p-name').textContent = myProfile.name || u.email;
-    $('#p-meta').textContent = (isAdmin(u) ? 'Admin · ' : '') + (myProfile.commune ? myProfile.commune + ' · ' : '') + u.email;
-    const q = query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(100));
-    chatUnsub = onSnapshot(q, snap => {
-      const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() })); arr.reverse();
-      chatArr = arr; renderChat(u);
-    }, () => {});
-  }
-});
-
-function renderChat(u){
-  const box = $('#chat-msgs'), adm = isAdmin(u);
-  box.innerHTML = chatArr.map(m => {
-    const me = m.uid === u.uid;
-    let acts = '';
-    if (me) acts += '<button type="button" class="msg-act" data-msg-edit="' + esc(m.id) + '">✎</button>';
-    if (me || adm) acts += '<button type="button" class="msg-act" data-msg-del="' + esc(m.id) + '">✕</button>';
-    return '<div class="msg' + (me ? ' me' : '') + '"><div class="who">' + esc(me ? 'Vous' : (m.name || 'Membre')) + (acts ? '<span class="msg-actions">' + acts + '</span>' : '') + '</div><div class="txt">' + esc(m.text) + '</div></div>';
-  }).join('') || '<p class="chat-empty">Aucun message pour le moment.</p>';
-  box.scrollTop = box.scrollHeight;
-}
-
-$('#chat-msgs').addEventListener('click', async e => {
-  const u = auth.currentUser; if (!u) return;
-  const ed = e.target.closest('[data-msg-edit]'), del = e.target.closest('[data-msg-del]');
-  if (!ed && !del) return;
-  const id = (ed || del).dataset.msgEdit || (ed || del).dataset.msgDel;
-  if (ed) {
-    const cur = chatArr.find(x => x.id === id);
-    const nv = prompt('Modifier :', (cur && cur.text) || '');
-    if (nv && nv.trim()) await updateDoc(doc(db, 'messages', id), { text: nv.trim().slice(0, 600), editedAt: serverTimestamp() });
-  } else if (del && confirm('Supprimer ce message ?')) {
-    await deleteDoc(doc(db, 'messages', id));
-  }
-});
-
-async function sendMsg(){
-  const inp = $('#chat-input'), txt = inp.value.trim();
-  if (!txt || !auth.currentUser) return;
-  inp.value = '';
-  await addDoc(collection(db, 'messages'), {
-    uid: auth.currentUser.uid,
-    name: (myProfile && myProfile.name) || auth.currentUser.displayName || 'Membre',
-    text: txt.slice(0, 600),
-    createdAt: serverTimestamp()
-  });
-}
-$('#chat-send').addEventListener('click', sendMsg);
-$('#chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
-
-$('#btn-census').addEventListener('click', async () => {
-  $('#census-modal').classList.add('active');
-  const snap = await getDocs(collection(db, 'members'));
-  const rows = []; snap.forEach(d => rows.push(d.data()));
-  $('#census-total').textContent = rows.length;
-  $('#census-body').innerHTML = '<table class="tbl"><thead><tr><th>Nom</th><th>Rôle</th><th>Commune</th><th>Téléphone</th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.role || 'Membre') + '</td><td>' + esc(r.commune || '—') + '</td><td>' + esc(r.phone || '—') + '</td></tr>').join('') + '</tbody></table>';
-});
-$('#census-close').addEventListener('click', () => $('#census-modal').classList.remove('active'));
-
-$('#btn-admins').addEventListener('click', async () => {
-  if (!isOwner(auth.currentUser)) return;
-  $('#admins-modal').classList.add('active');
-  const [mSnap, aSnap] = await Promise.all([getDocs(collection(db, 'members')), getDocs(collection(db, 'admins'))]);
-  const aSet = new Set(aSnap.docs.map(d => d.id));
-  const list = mSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
-  $('#admins-body').innerHTML = '<table class="tbl"><thead><tr><th>Membre</th><th>Statut</th><th>Action</th></tr></thead><tbody>' +
-    list.map(m => {
-      const own = isOwner({ email: m.email });
-      const prom = aSet.has(m.uid);
-      const act = own ? 'Principal' : prom
-        ? '<button type="button" class="btn btn-sm" data-rm-adm="' + esc(m.uid) + '">Retirer</button>'
-        : '<button type="button" class="btn btn-green btn-sm" data-add-adm="' + esc(m.uid) + '">Nommer</button>';
-      return '<tr><td>' + esc(m.name || m.email) + '</td><td>' + (own || prom ? 'Admin' : 'Membre') + '</td><td>' + act + '</td></tr>';
-    }).join('') + '</tbody></table>';
-});
-$('#admins-body').addEventListener('click', async e => {
-  const a = e.target.closest('[data-add-adm]'), r = e.target.closest('[data-rm-adm]');
-  if (a) { await setDoc(doc(db, 'admins', a.dataset.addAdm), { grantedAt: serverTimestamp() }); $('#admins-status').textContent = 'Admin ajouté'; }
-  if (r) { await deleteDoc(doc(db, 'admins', r.dataset.rmAdm)); $('#admins-status').textContent = 'Admin retiré'; }
-});
-$('#admins-close').addEventListener('click', () => $('#admins-modal').classList.remove('active'));
-
-$('#btn-prayers').addEventListener('click', async () => {
-  $('#prayers-modal').classList.add('active');
-  const snap = await getDocs(query(collection(db, 'prayer_requests'), orderBy('createdAt', 'desc'), limit(100)));
-  const rows = []; snap.forEach(d => { const p = d.data(); rows.push('<tr><td>' + esc(p.name || 'Anonyme') + '</td><td>' + esc(p.message || '') + '</td><td>' + (p.private ? 'Privé' : 'Public') + '</td></tr>'); });
-  $('#prayers-body').innerHTML = '<table class="tbl"><thead><tr><th>Nom</th><th>Intention</th><th>Statut</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
-});
-$('#prayers-close').addEventListener('click', () => $('#prayers-modal').classList.remove('active'));
-
-onAuthStateChanged(auth, u => {
-  const btn = $('#community-video-submit');
-  if (btn) { btn.disabled = !u; $('#community-video-status').textContent = u ? 'Connecté : publication autorisée.' : 'Connectez-vous pour publier une vidéo.'; }
-});
-
-const feed = $('#community-video-feed');
-if (feed) {
-  onSnapshot(query(collection(db, 'community_videos'), orderBy('createdAt', 'desc'), limit(30)), snap => {
-    if (!snap.size) { feed.innerHTML = '<p class="note">Aucune vidéo communautaire publiée.</p>'; return; }
-    feed.innerHTML = '';
-    snap.forEach(d => {
-      const v = d.data(), art = document.createElement('article'); art.className = 'video-post';
-      art.innerHTML = '<video src="' + esc(v.url) + '" controls preload="none" playsinline></video><div class="video-post-body"><h4>' + esc(v.title || 'Vidéo') + '</h4><p class="note" style="margin-top:4px">' + esc(v.description || '') + '</p><small class="note">Par ' + esc(v.name || 'Membre') + '</small></div>';
-      feed.appendChild(art);
-    });
-  }, () => {});
-}
-
-$('#community-video-form')?.addEventListener('submit', async e => {
-  e.preventDefault();
-  const file = $('#community-video-file').files[0];
-  if (!auth.currentUser || !file || !file.type.startsWith('video/') || file.size > 100 * 1024 * 1024) return;
-  const { getStorage, ref, uploadBytes, getDownloadURL } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js");
-  const path = 'community-videos/' + auth.currentUser.uid + '/' + Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-  const sRef = ref(getStorage(app), path);
-  await uploadBytes(sRef, file, { contentType: file.type });
-  const url = await getDownloadURL(sRef);
-  await addDoc(collection(db, 'community_videos'), { uid: auth.currentUser.uid, name: auth.currentUser.displayName || auth.currentUser.email, title: $('#community-video-title').value.trim(), description: $('#community-video-description').value.trim(), url, createdAt: serverTimestamp() });
-  e.target.reset();
-  $('#community-video-status').textContent = 'Vidéo publiée';
-});
-
-$('#prayer-form')?.addEventListener('submit', async e => {
-  e.preventDefault();
-  const msg = $('#prayer-text').value.trim(); if (!msg) return;
-  await addDoc(collection(db, 'prayer_requests'), { name: $('#prayer-name').value.trim() || 'Anonyme', message: msg, private: $('#prayer-private').checked, uid: auth.currentUser?.uid || null, createdAt: serverTimestamp() });
-  e.target.reset();
-  $('#prayer-status').textContent = 'Intention transmise à l’équipe pastorale';
-});
-
-const tfItems = [['La Bible contient 66 livres.', true], ['Noé a construit une arche.', true], ['David a vaincu Goliath avec une épée.', false], ['Jésus est né à Bethléhem.', true]];
-let tfIdx = 0, tfScore = 0, tfDone = false;
-function showTf(){ $('#tf-question').textContent = tfItems[tfIdx % tfItems.length][0]; $('#tf-feedback').textContent = ''; tfDone = false; }
-function ansTf(v){ if (tfDone) return; tfDone = true; if (v === tfItems[tfIdx % tfItems.length][1]) { tfScore++; $('#tf-feedback').textContent = 'Bonne réponse.'; } else $('#tf-feedback').textContent = 'Réessayez à la prochaine.'; $('#tf-score').textContent = tfScore; }
-$('#tf-true')?.addEventListener('click', () => ansTf(true));
-$('#tf-false')?.addEventListener('click', () => ansTf(false));
-$('#tf-next')?.addEventListener('click', () => { tfIdx++; showTf(); });
-showTf();
-
-const syms = ['✝️', '📖', '🕊️', '⭐', '🙏', '🌿', '🐟', '👑'];
-function setupMem(){
-  const grid = $('#memory-grid'); if (!grid) return;
-  const deck = [...syms, ...syms].sort(() => Math.random() - .5);
-  let first = null, lock = false, found = 0;
-  grid.innerHTML = '';
-  $('#memory-status').textContent = 'Paires trouvées : 0/8';
-  deck.forEach(sym => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'memory-card'; b.textContent = '?';
-    b.addEventListener('click', () => {
-      if (lock || b.classList.contains('done') || b === first) return;
-      b.textContent = sym; b.classList.add('open');
-      if (!first) { first = b; return; }
-      if (first.textContent === b.textContent) { first.classList.add('done'); b.classList.add('done'); found++; first = null; $('#memory-status').textContent = 'Paires trouvées : ' + found + '/8'; }
-      else { lock = true; const f = first; first = null; setTimeout(() => { f.textContent = '?'; b.textContent = '?'; f.classList.remove('open'); b.classList.remove('open'); lock = false; }, 700); }
-    });
-    grid.appendChild(b);
-  });
-}
-$('#memory-reset')?.addEventListener('click', setupMem);
-setupMem();
-  (function(){
-  var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
-  if (!burger || !nav) return;
-
-  function applyMenuState(forceOpen) {
-    var nextOpen = typeof forceOpen === 'boolean'
-      ? forceOpen
-      : !(nav.classList.contains('open') || nav.classList.contains('is-open'));
-
-    nav.classList.toggle('open', nextOpen);
-    nav.classList.toggle('is-open', nextOpen);
-    nav.style.display = nextOpen ? 'flex' : '';
-    burger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-    burger.textContent = nextOpen ? '✕' : '☰';
-  }
-
-  burger.onclick = function(ev) {
-    if (ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-    }
-    applyMenuState();
-  };
-
-  nav.addEventListener('click', function(ev) {
-    if (ev.target && ev.target.closest('a')) {
-      applyMenuState(false);
-    }
-  });
-
-  document.addEventListener('click', function(ev) {
-    var isOpen = nav.classList.contains('open') || nav.classList.contains('is-open');
-    if (isOpen && !ev.target.closest('#nav') && !ev.target.closest('#burger')) {
-      applyMenuState(false);
-    }
-  });
-
-  window.addEventListener('resize', function() {
-    if (window.innerWidth > 1160) {
-      nav.classList.remove('open', 'is-open');
-      nav.style.display = '';
-      burger.setAttribute('aria-expanded', 'false');
-      burger.textContent = '☰';
-    }
-  });
-})();
-</script>
-</body>
-</html>
+      ? ('Endpoint distant actif : ' + esc(S
